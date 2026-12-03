@@ -1,0 +1,34 @@
+# Paul Smith Publications website
+
+The public website for paulsmithpublications.com: Websites, Software, Dashboards, the Package, How it works, About and Contact.
+
+Plain PHP pages, one stylesheet, no database and no build step.
+
+## What's where
+
+| Path | What it is |
+| --- | --- |
+| `includes/config.php` | Email, phone, client login link, token prices, budget options. Change details here. |
+| `includes/header.php`, `includes/footer.php` | Menu and footer shared by every page |
+| `*.php` in the root | One file per page (`websites.php` is served at `/websites`) |
+| `contact.php` | Enquiry form. Sends to hello@, with an automatic thank-you from notifications@ |
+| `assets/css/style.css` | All the styling. Colours are at the top (slate navy `#24344F`, cream `#F3EEDC`) |
+| `assets/img/` | Photos and favicon |
+| `.htaccess` | Clean addresses, https, blocks the `includes` folder |
+
+## Putting it on the preview site (cPanel)
+
+1. In cPanel, open **Git Version Control** and choose **Create**.
+2. Turn on **Clone a Repository** and paste the repository's clone address.
+3. Set **Repository Path** to the preview site's folder (the document root of `preview.paulsmithpublications.com`, shown under **Domains**).
+4. Choose the branch to show and press **Create**. To update later, open the repository there and press **Update from Remote**.
+
+The site needs PHP 8.1 or newer and the PHP `mail()` function, which cPanel provides. The `notifications@` and `hello@` mailboxes must exist.
+
+## Try it on a computer
+
+```
+php -S localhost:8000 router.php
+```
+
+Then open http://localhost:8000. Emails are not sent from a local computer unless it has mail set up.
