@@ -116,3 +116,53 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-example .psp-list li::before { top: 14px; }
 .kit-card--dark .psp-example__number { color: var(--kit-on-main-soft); }
 .psp-example .kit-btn-row { margin-top: auto; }
+
+/* ==========================================================================
+   Round 2 (Mr Smith, 4 Dec 2026, from his 1920px screen): larger menu and
+   small text, centred logo, taller banners, wider page on big screens.
+   ========================================================================== */
+:root { --kit-max-width: 1320px; }
+.kit-topbar { font-size: 13px; }
+.kit-nav__list a, .kit-page .kit-nav__list a { font-size: 15px; letter-spacing: .12em; }
+.kit-nav__sub a, .kit-page .kit-nav__sub a { font-size: 16px; }
+.kit-btn { font-size: 15px; }
+.kit-btn--small { font-size: 13px; }
+.kit-label { font-size: 14px; }
+.kit-card__meta, .kit-page .kit-text-link { font-size: inherit; }
+.kit-field__label { font-size: 14px; }
+.kit-details__label { font-size: 13px; }
+.kit-footer__heading { font-size: 14px; }
+.kit-footer a.kit-back-to-top { font-size: 14px; }
+
+/* Logo: "Publications" centred under "Paul Smith" */
+.kit-logo, .kit-page a.kit-logo { align-items: center; }
+.kit-logo__name { font-size: 30px; }
+.kit-logo__sub { font-size: 12px; margin-right: -.4em; }   /* cancels the spacing after the last letter */
+
+/* Taller banners (round 2) */
+.kit-hero { min-height: clamp(600px, 50vw, 880px); }
+.kit-hero--page { min-height: clamp(460px, 36vw, 660px); }
+.kit-hero__text { font-size: 22px; }
+
+/* Big screens: a touch larger overall */
+@media (min-width: 1500px) {
+  :root { --kit-body-size: 19px; }
+  .kit-nav__list a, .kit-page .kit-nav__list a { font-size: 16px; }
+  .kit-hero__content { max-width: 960px; }
+  .kit-hero__text { font-size: 24px; max-width: 760px; }
+}
+@media (max-width: 960px) {
+  .kit-logo__name { font-size: 24px; }
+  .kit-logo__sub { font-size: 11px; }
+}
+@media (max-width: 600px) {
+  .kit-hero { min-height: 540px; }
+  .kit-hero--page { min-height: 420px; }
+  .kit-hero__text { font-size: 18px; }
+}
+/* Keep menu items on one line; slightly smaller between tablet and desktop */
+.kit-nav__list a { white-space: nowrap; }
+@media (min-width: 961px) and (max-width: 1180px) {
+  .kit-nav__list a, .kit-page .kit-nav__list a { font-size: 13px; letter-spacing: .08em; }
+  .kit-header__inner { gap: 20px; }
+}
