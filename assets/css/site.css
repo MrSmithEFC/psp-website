@@ -443,3 +443,18 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 }
 .psp-charged:hover .psp-circuit__pad, .psp-charged:focus-within .psp-circuit__pad { fill: rgba(243, 238, 220, .25); stroke: rgba(255, 253, 246, .5); }
 .psp-spark { background: conic-gradient(from var(--psp-spin), transparent 0deg, transparent 300deg, rgba(150, 185, 235, .5) 335deg, rgba(255, 253, 246, .8) 355deg, transparent 360deg); }
+
+/* Middle ground (Mr Smith, 4 Dec 2026): backlight between the bright and dim
+   versions; circuit a little dimmer than the dim version. */
+.psp-navy .kit-card:hover,
+.psp-examples-band .psp-example:hover {
+  background: rgba(243, 238, 220, .10);
+  border-color: rgba(243, 238, 220, .58);
+  box-shadow: 0 0 0 1px rgba(243, 238, 220, .12), 0 0 40px -6px rgba(243, 238, 220, .42), 0 0 72px -12px rgba(140, 170, 220, .2);
+}
+.psp-navy .psp-cream-card:hover { box-shadow: 0 0 40px -6px rgba(243, 238, 220, .45); }
+.psp-circuit { opacity: .2; }
+.psp-charged:hover .psp-circuit, .psp-charged:focus-within .psp-circuit { opacity: .6; }
+.psp-circuit__pulse { stroke: rgba(248, 243, 226, .7); stroke-width: 1.6; filter: drop-shadow(0 0 3px rgba(248, 243, 226, .45)); }
+.psp-charged:hover .psp-circuit__pad, .psp-charged:focus-within .psp-circuit__pad { fill: rgba(243, 238, 220, .2); stroke: rgba(255, 253, 246, .4); }
+.psp-spark { background: conic-gradient(from var(--psp-spin), transparent 0deg, transparent 305deg, rgba(150, 185, 235, .4) 335deg, rgba(255, 253, 246, .65) 355deg, transparent 360deg); }
