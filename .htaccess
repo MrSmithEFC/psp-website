@@ -4,8 +4,9 @@ ErrorDocument 404 /404.php
 
 RewriteEngine On
 
-# Always use https
+# Always use https (the hosting's load balancer reports https in X-Forwarded-Proto)
 RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # Block private folders and files
