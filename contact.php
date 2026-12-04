@@ -39,31 +39,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!$errors) {
         if (!$spam) {
+            require_once __DIR__ . '/includes/mailer.php';
             $clean = fn(string $s) => str_replace(["\r", "\n"], ' ', $s);
-            $body = "New enquiry from the website\n\n"
-                . "Name: {$old['name']}\n"
-                . "Business: " . ($old['business'] ?: '-') . "\n"
-                . "Email: {$old['email']}\n"
-                . "Phone: " . ($old['phone'] ?: '-') . "\n"
-                . "Interested in: " . ($old['services'] ? implode(', ', $old['services']) : '-') . "\n"
-                . "Rough budget: " . ($old['budget'] ?: '-') . "\n\n"
-                . "Message:\n{$old['message']}\n";
-            $headers = [
-                'From' => $config['site_name'] . ' <' . $config['from_email'] . '>',
-                'Reply-To' => $clean($old['name']) . ' <' . $old['email'] . '>',
-                'Content-Type' => 'text/plain; charset=UTF-8',
+            $h = fn(string $s) => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
+            $rows = [
+                'Name'          => $old['name'],
+                'Business'      => $old['business'] ?: '-',
+                'Email'         => $old['email'],
+                'Phone'         => $old['phone'] ?: '-',
+                'Interested in' => $old['services'] ? implode(', ', $old['services']) : '-',
+                'Rough budget'  => $old['budget'] ?: '-',
             ];
-            $sent = mail($config['email'], '=?UTF-8?B?' . base64_encode('Website enquiry: ' . $clean($old['name'])) . '?=', $body, $headers, '-f' . $config['from_email']);
+            $text = "New enquiry from the website\n\n";
+            foreach ($rows as $k => $v) $text .= "$k: $v\n";
+            $text .= "\nMessage:\n{$old['message']}\n";
+            $html = email_html(
+                'New enquiry',
+                '<p style="margin:0 0 16px;">Someone has filled in the form on the website. Press Reply to answer them directly.</p>',
+                $rows + ['Message' => $old['message']],
+                '',
+                $config
+            );
+            $sent = send_email($config, $config['email'], 'Website enquiry: ' . $clean($old['name']), $html, $text,
+                $clean($old['name']) . ' <' . $old['email'] . '>');
 
             if ($sent) {
-                $reply = "Hi {$clean($old['name'])},\n\n"
-                    . "Thanks for getting in touch with Paul Smith Publications. We've got your message and will reply within one working day to arrange your free consultation.\n\n"
+                $first = $clean(explode(' ', $old['name'])[0]);
+                $replyText = "Hi $first,\n\n"
+                    . "Thanks for getting in touch with Paul Smith Publications. We've got your message and will reply within one working day to arrange your free consultation, by phone or video call, whichever suits you.\n\n"
                     . "Best wishes,\nPaul Smith Publications\n{$config['email']} · {$config['phone_display']}\n";
-                mail($old['email'], '=?UTF-8?B?' . base64_encode('Thanks for your enquiry') . '?=', $reply, [
-                    'From' => $config['site_name'] . ' <' . $config['from_email'] . '>',
-                    'Reply-To' => $config['site_name'] . ' <' . $config['email'] . '>',
-                    'Content-Type' => 'text/plain; charset=UTF-8',
-                ], '-f' . $config['from_email']);
+                $replyHtml = email_html(
+                    'Thanks for getting in touch',
+                    '<p style="margin:0 0 16px;">Hi ' . $h($first) . ',</p>'
+                    . '<p style="margin:0 0 16px;">Thanks for getting in touch with Paul Smith Publications. We\'ve got your message and will reply within one working day to arrange your free consultation, by phone or video call, whichever suits you.</p>'
+                    . '<p style="margin:0 0 8px;">Here\'s a copy of what you sent us:</p>',
+                    ['Interested in' => $rows['Interested in'], 'Message' => $old['message']],
+                    '<p style="margin:0;">Best wishes,<br><strong>Paul Smith Publications</strong></p>',
+                    $config
+                );
+                send_email($config, $old['email'], 'Thanks for your enquiry', $replyHtml, $replyText,
+                    $config['site_name'] . ' <' . $config['email'] . '>');
             } else {
                 $errors[] = 'Sorry, your message could not be sent just now. Please email us at ' . $config['email'] . ' or call ' . $config['phone_display'] . '.';
             }
