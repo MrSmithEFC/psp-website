@@ -4,6 +4,9 @@ $config = require __DIR__ . '/config.php';
 require_once __DIR__ . '/parts.php';
 $current = $page['nav'] ?? '';
 $cur = fn(string $key) => $current === $key ? ' aria-current="page"' : '';
+// Version stamp from each file's last change, so browsers and the host's cache
+// fetch a fresh copy automatically whenever the file is updated.
+$v = fn(string $file) => (string)@filemtime(dirname(__DIR__) . $file);
 ?><!doctype html>
 <html lang="en-GB">
 <head>
@@ -14,11 +17,11 @@ $cur = fn(string $key) => $current === $key ? ' aria-current="page"' : '';
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="/assets/css/kit-theme.css?v=1">
-    <link rel="stylesheet" href="/assets/css/kit.css?v=1">
-    <link rel="stylesheet" href="/assets/css/site.css?v=1">
+    <link rel="stylesheet" href="/assets/css/kit-theme.css?v=<?= $v('/assets/css/kit-theme.css') ?>">
+    <link rel="stylesheet" href="/assets/css/kit.css?v=<?= $v('/assets/css/kit.css') ?>">
+    <link rel="stylesheet" href="/assets/css/site.css?v=<?= $v('/assets/css/site.css') ?>">
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <script src="/assets/js/kit.js?v=1" defer></script>
+    <script src="/assets/js/kit.js?v=<?= $v('/assets/js/kit.js') ?>" defer></script>
 </head>
 <body class="kit-page">
 <div id="top"></div>
