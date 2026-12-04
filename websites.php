@@ -35,6 +35,29 @@ page_hero('Websites', 'A website that works as hard as you do', 'Fast, clear web
 </div>
 </section>
 
+<section class="kit-section" id="examples">
+<div class="kit-container">
+    <?php section_head('Website examples', 'A website for every kind of business', 'Here are some of the businesses we build for, and what a website could do for each of them. Every site is planned around your own customers, so these are starting points, not templates.'); ?>
+    <div class="kit-grid kit-grid--3 psp-examples">
+        <?php foreach (require __DIR__ . '/includes/examples.php' as $i => [$type, $line, $features]): ?>
+        <article class="kit-card kit-corners psp-example">
+            <span class="kit-corners__marks" aria-hidden="true"></span>
+            <span class="psp-example__number" aria-hidden="true"><?= str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
+            <h3 class="kit-h3 kit-card__title"><?= e($type) ?></h3>
+            <p class="psp-example__line"><?= e($line) ?></p>
+            <?php psp_list($features); ?>
+        </article>
+        <?php endforeach; ?>
+        <article class="kit-card kit-card--dark psp-example">
+            <span class="psp-example__number" aria-hidden="true">26</span>
+            <h3 class="kit-h3 kit-card__title">Your business</h3>
+            <p class="psp-example__line">Don't see your business here? We build for many more. Tell us what you do and we'll show you what your website could do.</p>
+            <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn kit-btn--on-dark" href="/contact">Tell us what you do</a></div>
+        </article>
+    </div>
+</div>
+</section>
+
 <section class="kit-intro">
     <div class="kit-container kit-intro__inner">
         <h2 class="kit-h2">Want it to do more?</h2>
