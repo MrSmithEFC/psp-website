@@ -278,3 +278,30 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
    and heading above them are centred too in the side-by-side sections. */
 .kit-wave { margin-left: auto; margin-right: auto; }
 .kit-split__body > .kit-label, .kit-split__body > .kit-h2 { display: block; text-align: center; }
+
+/* Website examples: glowing navy section with cream-outlined cards (option D, chosen 4 Dec 2026) */
+.psp-examples-band {
+  background: radial-gradient(ellipse at 50% 0%, #3A5279 0%, var(--kit-main) 55%, #1B2840 100%);
+  color: var(--kit-on-main);
+}
+.psp-examples-band .kit-section-head .kit-h2 { color: var(--kit-on-main); text-shadow: 0 0 28px var(--psp-glow); }
+.psp-examples-band .kit-section-head .kit-h2::after { background: var(--kit-on-main); }
+.psp-examples-band .kit-label,
+.psp-examples-band .kit-section-head__intro { color: var(--kit-on-main-soft); }
+.psp-examples-band .psp-example {
+  background: rgba(243, 238, 220, .05);
+  border: 1px solid rgba(243, 238, 220, .35);
+  box-shadow: none;
+  color: var(--kit-on-main);
+}
+.psp-examples-band .psp-example:hover { background: rgba(243, 238, 220, .09); box-shadow: 0 0 34px -8px rgba(243, 238, 220, .35); }
+.psp-examples-band .psp-example .kit-card__title { color: var(--kit-on-main); }
+.psp-examples-band .psp-example__number { color: var(--kit-on-main-soft); }
+.psp-examples-band .psp-list li { border-bottom-color: var(--kit-on-main-line); }
+.psp-examples-band .psp-list li::before { border-color: var(--kit-on-main); }
+.psp-examples-band .kit-corners__marks::before,
+.psp-examples-band .kit-corners__marks::after { border-color: var(--kit-on-main); }
+/* The last "Your business" card is solid cream so it stands out */
+.psp-examples-band .psp-example--invite { background: var(--kit-page-bg); border-color: var(--kit-page-bg); color: var(--kit-text); }
+.psp-examples-band .psp-example--invite .kit-card__title { color: var(--kit-heading); }
+.psp-examples-band .psp-example--invite .psp-example__number { color: var(--kit-text-soft); }

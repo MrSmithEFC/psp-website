@@ -35,7 +35,7 @@ page_hero('Websites', 'A website that works as hard as you do', 'Fast, clear web
 </div>
 </section>
 
-<section class="kit-section" id="examples">
+<section class="kit-section psp-examples-band" id="examples">
 <div class="kit-container">
     <?php section_head('Website examples', 'A website for every kind of business', 'Here are some of the businesses we build for, and what a website could do for each of them. Every site is planned around your own customers, so these are starting points, not templates.'); ?>
     <div class="kit-grid kit-grid--3 psp-examples">
@@ -48,11 +48,11 @@ page_hero('Websites', 'A website that works as hard as you do', 'Fast, clear web
             <?php psp_list($features); ?>
         </article>
         <?php endforeach; ?>
-        <article class="kit-card kit-card--dark psp-example">
+        <article class="kit-card psp-example psp-example--invite">
             <span class="psp-example__number" aria-hidden="true">26</span>
             <h3 class="kit-h3 kit-card__title">Your business</h3>
             <p class="psp-example__line">Don't see your business here? We build for many more. Tell us what you do and we'll show you what your website could do.</p>
-            <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn kit-btn--on-dark" href="/contact">Tell us what you do</a></div>
+            <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn" href="/contact">Tell us what you do</a></div>
         </article>
     </div>
 </div>
