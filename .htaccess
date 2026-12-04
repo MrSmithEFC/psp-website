@@ -4,10 +4,8 @@ ErrorDocument 404 /404.php
 
 RewriteEngine On
 
-# Always use https (the hosting's load balancer reports https in X-Forwarded-Proto)
-RewriteCond %{HTTPS} !=on
-RewriteCond %{HTTP:X-Forwarded-Proto} !https
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# https is forced by the hosting's own SSL setting, not here:
+# a redirect here loops behind StackCP's load balancer.
 
 # Block private folders and files
 RewriteRule ^(includes|\.git)(/|$) - [F,L]
