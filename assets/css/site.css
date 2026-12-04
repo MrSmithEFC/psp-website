@@ -365,3 +365,14 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .kit-legal__toc .kit-legal__toc-title, .kit-legal__toc a, .kit-page .kit-legal__toc a { color: var(--kit-on-main); }
 .kit-legal__toc a:hover { border-bottom-color: var(--kit-on-main); }
 .psp-navy .kit-details .kit-icon { color: var(--kit-on-main); }
+
+/* Brighter hover glow (Mr Smith, 4 Dec 2026: "a couple of levels" brighter) */
+.psp-navy .kit-card:hover,
+.psp-examples-band .psp-example:hover {
+  background: rgba(243, 238, 220, .14);
+  border-color: rgba(243, 238, 220, .65);
+  box-shadow: 0 0 0 1px rgba(243, 238, 220, .25), 0 0 46px -4px rgba(243, 238, 220, .55), 0 0 90px -10px rgba(140, 170, 220, .35);
+}
+.psp-navy .psp-cream-card:hover { background: #FFFDF6; box-shadow: 0 0 46px -4px rgba(243, 238, 220, .6); }
+.kit-card:hover { box-shadow: 0 2px 4px rgba(23, 35, 56, .06), 0 26px 56px -12px rgba(36, 52, 79, .42), 0 0 0 1px rgba(36, 52, 79, .10); }
+.psp-navy .kit-card:hover { box-shadow: 0 0 0 1px rgba(243, 238, 220, .25), 0 0 46px -4px rgba(243, 238, 220, .55), 0 0 90px -10px rgba(140, 170, 220, .35); }
