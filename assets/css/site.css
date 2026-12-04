@@ -376,3 +376,53 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-navy .psp-cream-card:hover { background: #FFFDF6; box-shadow: 0 0 46px -4px rgba(243, 238, 220, .6); }
 .kit-card:hover { box-shadow: 0 2px 4px rgba(23, 35, 56, .06), 0 26px 56px -12px rgba(36, 52, 79, .42), 0 0 0 1px rgba(36, 52, 79, .10); }
 .psp-navy .kit-card:hover { box-shadow: 0 0 0 1px rgba(243, 238, 220, .25), 0 0 46px -4px rgba(243, 238, 220, .55), 0 0 90px -10px rgba(140, 170, 220, .35); }
+
+/* ==========================================================================
+   Circuit-board "electric charge" on hover (navy cards). Drawn by site.js.
+   ========================================================================== */
+@property --psp-spin { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+.psp-charged { isolation: isolate; overflow: hidden; }
+.psp-charged > *:not(.psp-circuit):not(.psp-spark):not(.kit-corners__marks) { position: relative; z-index: 1; }
+
+.psp-circuit {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+  opacity: .35; transition: opacity .5s ease;
+}
+.psp-circuit__trace { fill: none; stroke: rgba(243, 238, 220, .16); stroke-width: 1.4; }
+.psp-circuit__pad { fill: #24344F; stroke: rgba(243, 238, 220, .28); stroke-width: 1.4; transition: fill .4s ease, stroke .4s ease; }
+.psp-circuit__pulse {
+  fill: none; stroke: #F8F3E2; stroke-width: 2.4; stroke-linecap: round;
+  stroke-dasharray: 9 91; stroke-dashoffset: 100;
+  filter: drop-shadow(0 0 4px rgba(248, 243, 226, .95)) drop-shadow(0 0 10px rgba(150, 185, 235, .8));
+  opacity: 0; transition: opacity .35s ease;
+  animation: psp-current 2.2s linear infinite; animation-play-state: paused;
+}
+@keyframes psp-current { to { stroke-dashoffset: 0; } }
+
+/* Spark running round the edge of the card */
+.psp-spark {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  border-radius: inherit; padding: 1.5px;
+  background: conic-gradient(from var(--psp-spin), transparent 0deg, transparent 290deg, rgba(150, 185, 235, .9) 330deg, #FFFDF6 355deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity .35s ease;
+  animation: psp-spin 2.6s linear infinite; animation-play-state: paused;
+}
+@keyframes psp-spin { to { --psp-spin: 360deg; } }
+
+.psp-charged:hover .psp-circuit, .psp-charged:focus-within .psp-circuit { opacity: 1; }
+.psp-charged:hover .psp-circuit__pulse, .psp-charged:focus-within .psp-circuit__pulse { opacity: 1; animation-play-state: running; }
+.psp-charged:hover .psp-circuit__pad, .psp-charged:focus-within .psp-circuit__pad { fill: #F3EEDC; stroke: #FFFDF6; }
+.psp-charged:hover .psp-spark, .psp-charged:focus-within .psp-spark { opacity: 1; animation-play-state: running; }
+
+/* Photos in charged cards sit above the circuit */
+.psp-charged .kit-card__photo { position: relative; z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .psp-circuit__pulse, .psp-spark { animation: none; }
+}
+/* Keep the lit pads soft so they never compete with the words */
+.psp-charged:hover .psp-circuit__pad, .psp-charged:focus-within .psp-circuit__pad { fill: rgba(243, 238, 220, .45); stroke: rgba(255, 253, 246, .8); }
