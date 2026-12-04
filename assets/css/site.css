@@ -1,0 +1,61 @@
+/* ==========================================================================
+   PSP site: small additions on top of the layout kit.
+   The kit files (kit-theme.css, kit.css, kit.js) are left unchanged, so a
+   newer kit can be dropped in later. Only PSP's own extras live here.
+   ========================================================================== */
+
+/* Real photos inside the kit's photo shapes */
+img.kit-photo { display: block; object-fit: cover; height: auto; background: var(--kit-page-bg-alt); }
+
+/* Tick list used on the service pages */
+.psp-list { list-style: none; margin: 0 0 18px; padding: 0; }
+.psp-list li { position: relative; padding: 7px 0 7px 30px; border-bottom: 1px solid var(--kit-border-colour); }
+.psp-list li:last-child { border-bottom: 0; }
+.psp-list li::before {
+  content: ""; position: absolute; left: 4px; top: 15px;
+  width: 12px; height: 6px;
+  border-left: 1.5px solid var(--kit-accent); border-bottom: 1.5px solid var(--kit-accent);
+  transform: rotate(-45deg);
+}
+.kit-card--dark .psp-list li { border-bottom-color: var(--kit-on-main-line); }
+.kit-card--dark .psp-list li::before { border-color: var(--kit-on-main); }
+
+/* "Before and after" cards: the list sits where the card text would */
+.psp-compare .kit-card .psp-list { margin: 0; }
+
+/* Lead paragraph inside a split */
+.psp-lead { font-size: 18px; line-height: 1.75; }
+
+/* Price list beside text in a split: no extra top margin */
+.kit-split .kit-prices { margin: 0; }
+
+/* Enquiry form */
+.psp-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.psp-checks { border: 0; margin: 0; padding: 0; min-width: 0; }
+.psp-checks legend { padding: 0; margin-bottom: 8px; }
+.psp-checks__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; }
+.kit-info--error { border-left-color: var(--kit-error); }
+.kit-info--error .kit-info__title { color: var(--kit-error); }
+.kit-info ul { margin: 0; padding-left: 1.2em; }
+.kit-req { color: var(--kit-error); }
+
+@media (max-width: 600px) {
+  .psp-checks__grid { grid-template-columns: 1fr; }
+}
+
+/* Contact: give the form a little more room than the details panel on wide screens */
+@media (min-width: 961px) {
+  .kit-contact { grid-template-columns: 3fr 2fr; }
+}
+
+/* PSP has five steps, so show all five in one row on wider screens */
+@media (min-width: 821px) {
+  .kit-steps { grid-template-columns: repeat(5, 1fr); }
+}
+
+/* Client login link in the top bar: light text on the dark bar */
+.kit-page .kit-topbar a { color: var(--kit-on-main); text-decoration: underline; text-underline-offset: 3px; }
+
+/* The code photo behind the banners is busy, so the dark wash is a little
+   stronger than the kit's default to keep the words easy to read. */
+:root { --kit-overlay: rgba(23, 35, 56, .72); }
