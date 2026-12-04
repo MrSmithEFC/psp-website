@@ -53,7 +53,7 @@ require __DIR__ . '/includes/header.php';
         <div class="kit-split__body">
             <span class="kit-label">Tokens</span>
             <h2 class="kit-h2">Simple, fair tokens</h2>
-            <?= wave('kit-wave--left') ?>
+            <?= wave() ?>
             <p class="psp-lead">One token is 30 minutes of work. You buy tokens up front, see each one used, and get a summary every evening. No surprise invoices.</p>
             <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn kit-btn--outline" href="/how-it-works">How tokens work</a></div>
         </div>
@@ -69,7 +69,7 @@ require __DIR__ . '/includes/header.php';
         <div class="kit-split__body">
             <span class="kit-label">About</span>
             <h2 class="kit-h2">The architect behind it</h2>
-            <?= wave('kit-wave--left') ?>
+            <?= wave() ?>
             <p>Paul Smith Publications is led by Paul Smith, a systems architect. We see how a service is built and design yours properly before anything is written. Then we build it with Claude, the AI assistant, which means you get quality work quicker.</p>
             <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn kit-btn--outline" href="/about">More about us</a></div>
         </div>

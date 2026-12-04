@@ -9,7 +9,7 @@ page_hero('Software', 'Software shaped around your business', 'Not the other way
         <div class="kit-split__body">
             <span class="kit-label">Software</span>
             <h2 class="kit-h2">Built for you</h2>
-            <?= wave('kit-wave--left') ?>
+            <?= wave() ?>
             <p>Booking systems, client portals, quoting tools, stock and job tracking: anything you'd normally rent from a separate service, built to fit how you actually work.</p>
             <p>We start by mapping your business: who does what, what information moves where, and what slows you down. Then we design the software around that, so it's simple to use from day one.</p>
         </div>

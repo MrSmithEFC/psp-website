@@ -10,7 +10,7 @@ page_hero('About', 'The architect behind it', 'We design it properly first, then
         <div class="kit-split__body">
             <span class="kit-label">About</span>
             <h2 class="kit-h2">Design first</h2>
-            <?= wave('kit-wave--left') ?>
+            <?= wave() ?>
             <p>Paul Smith Publications is led by Paul Smith, a systems architect. Show us a service your business relies on and we can see how it's built: what information it holds, how the parts talk to each other, and where it falls short for you.</p>
             <p>That means your website, software and dashboard are planned as one system before anything is written, so they fit together and grow with you.</p>
         </div>

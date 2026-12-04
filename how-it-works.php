@@ -15,7 +15,7 @@ page_hero('How it works', 'From first chat to first build', 'Five simple steps, 
         <div class="kit-split__body">
             <span class="kit-label">Tokens</span>
             <h2 class="kit-h2">Tokens</h2>
-            <?= wave('kit-wave--left') ?>
+            <?= wave() ?>
             <p class="psp-lead">One token is 30 minutes of work. Larger packs cost less per token.</p>
             <?php psp_list([
                 'Buy tokens up front in your client account.',

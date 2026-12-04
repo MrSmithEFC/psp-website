@@ -9,7 +9,7 @@ page_hero('Websites', 'A website that works as hard as you do', 'Fast, clear web
         <div class="kit-split__body">
             <span class="kit-label">Websites</span>
             <h2 class="kit-h2">Who it's for</h2>
-            <?= wave('kit-wave--left') ?>
+            <?= wave() ?>
             <p>Businesses that need a proper home online: somewhere customers can understand what you do, trust you, and get in touch or book in a couple of taps.</p>
             <p>Whether you're starting from nothing or replacing a site that's tired and hard to change, we plan it around what your customers need to do, then build it.</p>
         </div>

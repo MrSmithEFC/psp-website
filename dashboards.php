@@ -9,7 +9,7 @@ page_hero('Dashboards', 'Everything you run, in one place', 'One login for every
         <div class="kit-split__body">
             <span class="kit-label">Dashboards</span>
             <h2 class="kit-h2">The problem</h2>
-            <?= wave('kit-wave--left') ?>
+            <?= wave() ?>
             <p>Most small businesses end up paying for a different service for every job. A salon might pay one company for bookings, another for payments, another for reminders, another for reviews and another for marketing.</p>
             <p>That's five logins, five monthly bills, and information that never quite matches up.</p>
         </div>

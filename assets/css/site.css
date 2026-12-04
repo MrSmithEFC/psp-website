@@ -273,3 +273,8 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 @media (prefers-reduced-motion: reduce) {
   .kit-card:hover { transform: none; }
 }
+
+/* Wavy dividers are always centred (Mr Smith, 4 Dec 2026), so the small label
+   and heading above them are centred too in the side-by-side sections. */
+.kit-wave { margin-left: auto; margin-right: auto; }
+.kit-split__body > .kit-label, .kit-split__body > .kit-h2 { display: block; text-align: center; }
