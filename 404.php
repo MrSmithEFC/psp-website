@@ -3,7 +3,7 @@ http_response_code(404);
 $page = ['title' => 'Page not found', 'description' => 'This page could not be found.', 'nav' => ''];
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="kit-404" aria-labelledby="nf-title">
+<section class="kit-404 psp-navy" aria-labelledby="nf-title">
     <div class="kit-container">
         <div class="kit-panel kit-404__panel">
             <p class="kit-404__code" aria-hidden="true">404</p>

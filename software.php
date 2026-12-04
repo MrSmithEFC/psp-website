@@ -18,7 +18,7 @@ page_hero('Software', 'Software shaped around your business', 'Not the other way
 </div>
 </section>
 
-<section class="kit-section kit-section--alt">
+<section class="kit-section psp-navy">
 <div class="kit-container kit-container--narrow">
     <?php section_head('Our own products', 'Built by PSP', 'We also build our own products, which clients can use or buy.'); ?>
     <article class="kit-card kit-corners">

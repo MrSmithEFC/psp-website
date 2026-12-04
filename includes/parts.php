@@ -25,7 +25,7 @@ function page_hero(string $label, string $title, string $text, ?string $image = 
 </section>
 <?php }
 
-function cta_band(bool $light = false): void { ?>
+function cta_band(bool $light = true): void { ?>
 <section class="kit-cta<?= $light ? ' kit-cta--light' : '' ?>" aria-label="Call to action">
     <div class="kit-container">
         <span class="kit-label<?= $light ? '' : ' kit-label--on-dark' ?>">Free consultation</span>

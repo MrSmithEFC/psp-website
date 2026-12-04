@@ -96,7 +96,7 @@ $page = ['title' => 'Contact', 'description' => 'Book a free consultation by pho
 require __DIR__ . '/includes/header.php';
 page_hero('Get in touch', 'Tell us what you need', 'Book a free consultation by phone or video call. We\'ll reply within one working day.', 'hero.jpg');
 ?>
-<section class="kit-section">
+<section class="kit-section psp-navy">
 <div class="kit-container">
     <div class="kit-contact">
         <div class="kit-panel">

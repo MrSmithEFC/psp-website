@@ -18,7 +18,7 @@ page_hero('Websites', 'A website that works as hard as you do', 'Fast, clear web
 </div>
 </section>
 
-<section class="kit-section kit-section--alt">
+<section class="kit-section psp-navy">
 <div class="kit-container kit-container--narrow">
     <?php section_head('', 'What\'s included'); ?>
     <div class="kit-card kit-corners">
@@ -35,7 +35,15 @@ page_hero('Websites', 'A website that works as hard as you do', 'Fast, clear web
 </div>
 </section>
 
-<section class="kit-section psp-examples-band" id="examples">
+<section class="kit-intro">
+    <div class="kit-container kit-intro__inner">
+        <h2 class="kit-h2">Want it to do more?</h2>
+        <?= wave() ?>
+        <p class="kit-intro__text">Add the software behind it and a dashboard to run it all from. That's <a class="kit-text-link" href="/package">the package</a>.</p>
+        <div class="kit-btn-row"><a class="kit-btn" href="/contact">Get in touch</a></div>
+    </div>
+</section>
+<section class="kit-section psp-navy psp-examples-band" id="examples">
 <div class="kit-container">
     <?php section_head('Website examples', 'A website for every kind of business', 'Here are some of the businesses we build for, and what a website could do for each of them. Every site is planned around your own customers, so these are starting points, not templates.'); ?>
     <div class="kit-grid kit-grid--3 psp-examples">
@@ -48,7 +56,7 @@ page_hero('Websites', 'A website that works as hard as you do', 'Fast, clear web
             <?php psp_list($features); ?>
         </article>
         <?php endforeach; ?>
-        <article class="kit-card psp-example psp-example--invite">
+        <article class="kit-card psp-example psp-example--invite psp-cream-card">
             <span class="psp-example__number" aria-hidden="true">26</span>
             <h3 class="kit-h3 kit-card__title">Your business</h3>
             <p class="psp-example__line">Don't see your business here? We build for many more. Tell us what you do and we'll show you what your website could do.</p>
@@ -58,12 +66,4 @@ page_hero('Websites', 'A website that works as hard as you do', 'Fast, clear web
 </div>
 </section>
 
-<section class="kit-intro">
-    <div class="kit-container kit-intro__inner">
-        <h2 class="kit-h2">Want it to do more?</h2>
-        <?= wave() ?>
-        <p class="kit-intro__text">Add the software behind it and a dashboard to run it all from. That's <a class="kit-text-link" href="/package">the package</a>.</p>
-        <div class="kit-btn-row"><a class="kit-btn" href="/contact">Get in touch</a></div>
-    </div>
-</section>
 <?php cta_band(); require __DIR__ . '/includes/footer.php'; ?>

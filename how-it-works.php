@@ -9,7 +9,7 @@ page_hero('How it works', 'From first chat to first build', 'Five simple steps, 
 </div>
 </section>
 
-<section class="kit-section kit-section--alt">
+<section class="kit-section psp-navy">
 <div class="kit-container">
     <div class="kit-split">
         <div class="kit-split__body">

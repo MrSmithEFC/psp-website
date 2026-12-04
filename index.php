@@ -18,7 +18,7 @@ require __DIR__ . '/includes/header.php';
     </div>
 </section>
 
-<section class="kit-section kit-section--alt">
+<section class="kit-section psp-navy">
 <div class="kit-container">
     <?php section_head('What we build', 'Three services'); ?>
     <div class="kit-grid kit-grid--3">
@@ -31,12 +31,12 @@ require __DIR__ . '/includes/header.php';
 </div>
 </section>
 
-<section class="kit-cta" aria-labelledby="together-title">
+<section class="kit-cta kit-cta--light" aria-labelledby="together-title">
     <div class="kit-container">
-        <span class="kit-label kit-label--on-dark">The Package</span>
+        <span class="kit-label">The Package</span>
         <h2 class="kit-h2" id="together-title">Better together</h2>
         <p class="kit-cta__text">Your website, the software behind it and the dashboard you run it from, planned as one system. Everything connects, nothing is duplicated, and you have one point of contact.</p>
-        <div class="kit-btn-row"><a class="kit-btn kit-btn--on-dark" href="/package">Explore the package</a></div>
+        <div class="kit-btn-row"><a class="kit-btn" href="/package">Explore the package</a></div>
     </div>
 </section>
 
@@ -47,7 +47,7 @@ require __DIR__ . '/includes/header.php';
 </div>
 </section>
 
-<section class="kit-section kit-section--alt">
+<section class="kit-section psp-navy">
 <div class="kit-container">
     <div class="kit-split">
         <div class="kit-split__body">

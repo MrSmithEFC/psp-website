@@ -3,7 +3,7 @@ $page = ['title' => 'The Package', 'description' => 'Your website, software and 
 require __DIR__ . '/includes/header.php';
 page_hero('The Package', 'One plan. One system. One point of contact.', 'Your website, the software behind it and the dashboard you run it from, planned and built together.', 'package.jpg');
 ?>
-<section class="kit-section kit-section--alt">
+<section class="kit-section psp-navy">
 <div class="kit-container">
     <?php section_head('', 'How the three fit together'); ?>
     <div class="kit-grid kit-grid--3">

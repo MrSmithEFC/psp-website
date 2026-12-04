@@ -305,3 +305,63 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-examples-band .psp-example--invite { background: var(--kit-page-bg); border-color: var(--kit-page-bg); color: var(--kit-text); }
 .psp-examples-band .psp-example--invite .kit-card__title { color: var(--kit-heading); }
 .psp-examples-band .psp-example--invite .psp-example__number { color: var(--kit-text-soft); }
+
+/* ==========================================================================
+   NAVY SECTIONS (Mr Smith, 4 Dec 2026): no white boxes anywhere. Any section
+   with class psp-navy gets the glowing navy background, and the cards, panels
+   and price lists inside it become cream-outlined. Cream text on navy is about
+   11:1 contrast.
+   ========================================================================== */
+.psp-navy {
+  background: radial-gradient(ellipse at 50% 0%, #3A5279 0%, var(--kit-main) 55%, #1B2840 100%);
+  color: var(--kit-on-main);
+}
+.psp-navy .kit-h2, .psp-navy .kit-h3, .psp-navy .kit-card__title, .psp-navy .kit-panel__title,
+.psp-navy .kit-prices__title, .psp-navy .kit-price__amount, .psp-navy .kit-404__code { color: var(--kit-on-main); }
+.psp-navy .kit-h2 { text-shadow: 0 0 28px var(--psp-glow); }
+.psp-navy .kit-section-head .kit-h2::after, .psp-navy .kit-prices__title::after { background: var(--kit-on-main); }
+.psp-navy .kit-label, .psp-navy .kit-section-head__intro, .psp-navy .kit-price__time,
+.psp-navy .kit-prices__notes, .psp-navy .kit-field__hint, .psp-navy .kit-details__label,
+.psp-navy .psp-example__number { color: var(--kit-on-main-soft); }
+.psp-navy .kit-wave { color: var(--kit-on-main); }
+.psp-navy a:not(.kit-btn), .psp-navy .kit-text-link { color: var(--kit-on-main); border-bottom-color: var(--kit-on-main); }
+.psp-navy .kit-card, .psp-navy .kit-panel, .psp-navy .kit-prices {
+  background: rgba(243, 238, 220, .05);
+  border: 1px solid rgba(243, 238, 220, .35);
+  box-shadow: none;
+  color: var(--kit-on-main);
+}
+.psp-navy .kit-card:hover { background: rgba(243, 238, 220, .09); box-shadow: 0 0 34px -8px rgba(243, 238, 220, .35); }
+.psp-navy .kit-card__meta { border-top-color: var(--kit-on-main-line); }
+.psp-navy .kit-card__icon { color: var(--kit-on-main); }
+.psp-navy .psp-list li, .psp-navy .kit-details li { border-bottom-color: var(--kit-on-main-line); }
+.psp-navy .psp-list li::before { border-color: var(--kit-on-main); }
+.psp-navy .kit-price__leader { border-bottom-color: rgba(243, 238, 220, .4); }
+.psp-navy .kit-corners__marks::before, .psp-navy .kit-corners__marks::after { border-color: var(--kit-on-main); }
+/* Buttons on navy: cream filled, cream outline */
+.psp-navy .kit-btn, .kit-page .psp-navy a.kit-btn { background: var(--kit-on-main); color: var(--kit-main); border-color: var(--kit-on-main); }
+.psp-navy .kit-btn--outline, .kit-page .psp-navy a.kit-btn--outline { background: transparent; color: var(--kit-on-main); border-color: var(--kit-on-main); }
+.psp-navy .kit-btn:hover, .kit-page .psp-navy a.kit-btn:hover { background: #FFFDF6; color: var(--kit-main); box-shadow: 0 0 26px -4px rgba(243, 238, 220, .45); }
+/* Form on navy: cream labels, cream fields with navy writing */
+.psp-navy .kit-field__label, .psp-navy legend { color: var(--kit-on-main); }
+.psp-navy .kit-input, .psp-navy .kit-select, .psp-navy .kit-textarea { background: var(--kit-page-bg); color: var(--kit-text); border-color: transparent; }
+.psp-navy .kit-input:focus, .psp-navy .kit-select:focus, .psp-navy .kit-textarea:focus { outline: 3px solid rgba(243, 238, 220, .55); outline-offset: 2px; }
+.psp-navy .kit-check input { accent-color: var(--kit-page-bg); }
+.psp-navy .kit-info { background: rgba(243, 238, 220, .08); border-color: rgba(243, 238, 220, .35); border-left-color: var(--kit-on-main); color: var(--kit-on-main); }
+.psp-navy .kit-info .kit-info__title { color: var(--kit-on-main); }
+.psp-navy .kit-info--error { border-left-color: #F2A7A7; }
+.psp-navy .kit-req { color: #F2A7A7; }
+/* A solid cream card inside a navy section, to stand out (e.g. "After", "Your business") */
+.psp-navy .psp-cream-card { background: var(--kit-page-bg); border-color: var(--kit-page-bg); color: var(--kit-text); }
+.psp-navy .psp-cream-card .kit-card__title, .psp-navy .psp-cream-card .kit-h3 { color: var(--kit-heading); }
+.psp-navy .psp-cream-card .psp-example__number { color: var(--kit-text-soft); }
+.psp-navy .psp-cream-card .psp-list li { border-bottom-color: var(--kit-border-colour); }
+.psp-navy .psp-cream-card .psp-list li::before { border-color: var(--kit-accent); }
+.psp-navy .psp-cream-card .kit-btn, .kit-page .psp-navy .psp-cream-card a.kit-btn { background: var(--kit-main); color: var(--kit-on-main); border-color: var(--kit-main); }
+.psp-navy .psp-cream-card:hover { background: var(--kit-page-bg); }
+
+/* Legal pages: the "On this page" box is navy instead of white */
+.kit-legal__toc { background: radial-gradient(ellipse at 50% 0%, #3A5279 0%, var(--kit-main) 70%); border-color: var(--kit-main); color: var(--kit-on-main); }
+.kit-legal__toc .kit-legal__toc-title, .kit-legal__toc a, .kit-page .kit-legal__toc a { color: var(--kit-on-main); }
+.kit-legal__toc a:hover { border-bottom-color: var(--kit-on-main); }
+.psp-navy .kit-details .kit-icon { color: var(--kit-on-main); }

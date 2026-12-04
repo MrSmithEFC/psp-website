@@ -18,7 +18,7 @@ page_hero('Dashboards', 'Everything you run, in one place', 'One login for every
 </div>
 </section>
 
-<section class="kit-section kit-section--alt">
+<section class="kit-section psp-navy">
 <div class="kit-container">
     <?php section_head('', 'Before and after'); ?>
     <div class="kit-grid kit-grid--2 psp-compare">
@@ -27,7 +27,7 @@ page_hero('Dashboards', 'Everything you run, in one place', 'One login for every
             <h3 class="kit-h3 kit-card__title">Before</h3>
             <?php psp_list(['A booking service', 'A payments service', 'A reminders service', 'A reviews service', 'A marketing service']); ?>
         </article>
-        <article class="kit-card kit-card--dark">
+        <article class="kit-card psp-cream-card">
             <h3 class="kit-h3 kit-card__title">After</h3>
             <?php psp_list(['One dashboard, one login', 'All your information in one place', 'Built for your business and owned by you']); ?>
         </article>
