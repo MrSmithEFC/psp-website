@@ -426,3 +426,20 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 }
 /* Keep the lit pads soft so they never compete with the words */
 .psp-charged:hover .psp-circuit__pad, .psp-charged:focus-within .psp-circuit__pad { fill: rgba(243, 238, 220, .45); stroke: rgba(255, 253, 246, .8); }
+
+/* Toned down (Mr Smith, 4 Dec 2026): the brighter glow plus the circuit was too much */
+.psp-navy .kit-card:hover,
+.psp-examples-band .psp-example:hover {
+  background: rgba(243, 238, 220, .07);
+  border-color: rgba(243, 238, 220, .5);
+  box-shadow: 0 0 30px -10px rgba(243, 238, 220, .28);
+}
+.psp-navy .psp-cream-card:hover { background: var(--kit-page-bg); box-shadow: 0 0 30px -10px rgba(243, 238, 220, .3); }
+.psp-circuit { opacity: .25; }
+.psp-charged:hover .psp-circuit, .psp-charged:focus-within .psp-circuit { opacity: .8; }
+.psp-circuit__pulse {
+  stroke: rgba(248, 243, 226, .85); stroke-width: 1.8;
+  filter: drop-shadow(0 0 3px rgba(248, 243, 226, .6));
+}
+.psp-charged:hover .psp-circuit__pad, .psp-charged:focus-within .psp-circuit__pad { fill: rgba(243, 238, 220, .25); stroke: rgba(255, 253, 246, .5); }
+.psp-spark { background: conic-gradient(from var(--psp-spin), transparent 0deg, transparent 300deg, rgba(150, 185, 235, .5) 335deg, rgba(255, 253, 246, .8) 355deg, transparent 360deg); }
