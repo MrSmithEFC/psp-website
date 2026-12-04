@@ -166,3 +166,110 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
   .kit-nav__list a, .kit-page .kit-nav__list a { font-size: 13px; letter-spacing: .08em; }
   .kit-header__inner { gap: 20px; }
 }
+
+/* ==========================================================================
+   Round 3 (Mr Smith, 4 Dec 2026): bigger text again, motion, backlight glow
+   ========================================================================== */
+:root {
+  --kit-body-size: 19px;
+  --kit-body-size-phone: 17px;
+  --psp-glow: rgba(243, 238, 220, .16);        /* warm cream light on dark areas */
+  --psp-glow-navy: rgba(36, 52, 79, .14);      /* soft navy halo on light areas */
+}
+.kit-topbar { font-size: 14px; }
+.kit-nav__list a, .kit-page .kit-nav__list a { font-size: 16px; }
+.kit-btn { font-size: 16px; }
+.kit-btn--small { font-size: 14px; }
+.kit-label { font-size: 15px; }
+.kit-page .kit-h1 { font-size: clamp(38px, 5.4vw, 72px); }
+.kit-page .kit-h2 { font-size: clamp(30px, 3.9vw, 50px); }
+.kit-page .kit-h3 { font-size: clamp(22px, 2.2vw, 28px); }
+.kit-hero__text { font-size: 23px; }
+.kit-section-head__intro, .kit-intro__text, .kit-cta__text, .psp-lead { font-size: 21px; }
+.kit-step__text { font-size: 18px; }
+.kit-price { font-size: 19px; }
+.kit-footer { font-size: 17px; }
+.kit-field__label, .kit-footer__heading, .kit-footer a.kit-back-to-top { font-size: 15px; }
+.kit-check { font-size: 18px; }
+.kit-field__hint { font-size: 16px; }
+.psp-example .psp-list { font-size: 17px; }
+.kit-logo__name { font-size: 32px; }
+.kit-logo__sub { font-size: 13px; }
+
+@media (min-width: 1500px) {
+  :root { --kit-body-size: 20px; }
+  .kit-nav__list a, .kit-page .kit-nav__list a { font-size: 17px; }
+  .kit-hero__text { font-size: 26px; }
+  .kit-section-head__intro, .kit-intro__text, .kit-cta__text, .psp-lead { font-size: 22px; }
+}
+@media (min-width: 961px) and (max-width: 1240px) {
+  .kit-nav__list a, .kit-page .kit-nav__list a { font-size: 14px; letter-spacing: .08em; }
+  .kit-header__inner { gap: 18px; }
+  .kit-logo__name { font-size: 26px; }
+}
+@media (max-width: 600px) {
+  .kit-hero__text { font-size: 19px; }
+  .kit-section-head__intro, .kit-intro__text, .kit-cta__text, .psp-lead { font-size: 18px; }
+  .kit-logo__name { font-size: 24px; }
+}
+
+/* ---- Motion: things float in as you scroll (see assets/js/site.js) ---- */
+.psp-reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity .9s ease var(--psp-delay, 0s), transform .9s cubic-bezier(.2, .7, .2, 1) var(--psp-delay, 0s);
+}
+.psp-reveal.psp-in { opacity: 1; transform: none; }
+
+/* The banner words rise in when the page opens */
+@keyframes psp-rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .kit-hero__content > * { animation: psp-rise 1s cubic-bezier(.2, .7, .2, 1) both; }
+  .kit-hero__content > :nth-child(2) { animation-delay: .12s; }
+  .kit-hero__content > :nth-child(3) { animation-delay: .24s; }
+  .kit-hero__content > :nth-child(4) { animation-delay: .36s; }
+  .kit-hero__content > :nth-child(5) { animation-delay: .48s; }
+}
+
+/* ---- Backlight: a soft, warm glow for a richer look ---- */
+/* Banner: a pool of light behind the words */
+.kit-hero--photo .kit-hero__inner::before {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 50%;
+  width: min(1100px, 120%); height: 130%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at center, rgba(243, 238, 220, .17) 0%, rgba(243, 238, 220, .06) 38%, transparent 68%);
+  pointer-events: none;
+}
+.kit-hero--photo .kit-h1 { text-shadow: 0 0 34px rgba(243, 238, 220, .35), 0 2px 18px rgba(10, 18, 32, .55); }
+.kit-hero--photo .kit-hero__text { text-shadow: 0 1px 12px rgba(10, 18, 32, .6); }
+.kit-hero--plain { background: radial-gradient(ellipse at 50% 40%, var(--kit-card-bg) 0%, var(--kit-page-bg-alt) 70%); }
+
+/* Dark bands: light glowing from the centre */
+.kit-cta:not(.kit-cta--light), .kit-card--dark {
+  background: radial-gradient(ellipse at 50% 0%, #3A5279 0%, var(--kit-main) 55%, #1B2840 100%);
+}
+.kit-cta:not(.kit-cta--light) .kit-h2 { text-shadow: 0 0 28px var(--psp-glow); }
+.kit-cta--light { background: radial-gradient(ellipse at 50% 30%, var(--kit-card-bg) 0%, var(--kit-page-bg-alt) 72%); }
+
+/* Cards, panels and price list: a soft halo, brighter on hover */
+.kit-card, .kit-panel, .kit-prices {
+  box-shadow: 0 1px 2px rgba(23, 35, 56, .05), 0 10px 30px -12px var(--psp-glow-navy);
+  transition: box-shadow .45s ease, transform .45s ease, opacity .9s ease var(--psp-delay, 0s);
+}
+.kit-card:hover {
+  box-shadow: 0 2px 4px rgba(23, 35, 56, .06), 0 22px 48px -14px rgba(36, 52, 79, .30), 0 0 0 1px rgba(36, 52, 79, .06);
+  transform: translateY(-4px);
+}
+.kit-card.psp-reveal:not(.psp-in) { transform: translateY(34px); }
+
+/* Photos: a gentle glow around them */
+.kit-split__media img.kit-photo, .kit-card__photo { box-shadow: 0 18px 44px -18px rgba(23, 35, 56, .45); }
+
+/* Buttons: a little light on hover */
+.kit-btn { transition: background-color .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease; }
+.kit-btn:hover { box-shadow: 0 6px 22px -6px rgba(36, 52, 79, .45); }
+.kit-btn--on-dark:hover, .kit-btn--outline-on-dark:hover { box-shadow: 0 0 26px -4px rgba(243, 238, 220, .45); }
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-card:hover { transform: none; }
+}

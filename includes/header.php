@@ -22,6 +22,7 @@ $v = fn(string $file) => (string)@filemtime(dirname(__DIR__) . $file);
     <link rel="stylesheet" href="/assets/css/site.css?v=<?= $v('/assets/css/site.css') ?>">
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
     <script src="/assets/js/kit.js?v=<?= $v('/assets/js/kit.js') ?>" defer></script>
+    <script src="/assets/js/site.js?v=<?= $v('/assets/js/site.js') ?>" defer></script>
 </head>
 <body class="kit-page">
 <div id="top"></div>
