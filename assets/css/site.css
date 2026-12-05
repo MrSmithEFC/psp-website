@@ -936,3 +936,64 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-build-full .kit-btn-row { display: flex; flex-direction: row; justify-content: center; }
 .psp-navy .psp-build-full #psp-build-consult { background: transparent; color: var(--kit-on-main); border-color: var(--kit-on-main); }
 .psp-navy .psp-build-full #psp-build-consult:hover { background: var(--kit-on-main); color: var(--kit-main); }
+
+/* ==========================================================================
+   Header redesign (Mr Smith, 5 Dec 2026): the navy logo block runs the full
+   height of the header bar, with a third line "Websites · Software · Dashboards";
+   the menu sits centred on the block and spreads to the right-hand edge.
+   Menu: Home · Services · How it works · About · Contact · [Build your own].
+   ========================================================================== */
+.kit-header__inner { padding-top: 0; padding-bottom: 0; align-items: stretch; }
+.kit-logo.psp-logo-box, .kit-page a.kit-logo.psp-logo-box {
+  justify-content: center; align-items: center; text-align: center;
+  padding: 16px 30px 15px;
+  border-radius: 0; border-top: 0; border-bottom: 0;
+}
+.psp-logo-box .kit-logo__name { line-height: 1; }
+.psp-logo-box .kit-logo__sub { margin-top: 7px; }
+.psp-logo__line {
+  position: relative; z-index: 1;
+  display: block; margin-top: 9px; padding-top: 8px;
+  border-top: 1px solid rgba(243, 238, 220, .35);
+  font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  color: #F3EEDC; white-space: nowrap; margin-right: -.2em;
+}
+.psp-logo__line i { font-style: normal; margin: 0 .55em; opacity: .7; }
+.psp-logo-box .kit-logo__name, .psp-logo-box .kit-logo__sub { position: relative; z-index: 1; }
+
+@media (min-width: 961px) {
+  .kit-nav { flex: 1; margin-left: 48px; justify-content: space-between; align-items: center; }
+  .kit-nav__list { flex: 1; justify-content: space-between; max-width: 720px; }
+  .kit-nav__cta { margin-left: 32px; }
+}
+@media (min-width: 961px) and (max-width: 1240px) {
+  .kit-logo.psp-logo-box, .kit-page a.kit-logo.psp-logo-box { padding: 14px 20px 13px; }
+  .kit-nav { margin-left: 28px; }
+  .kit-nav__cta { margin-left: 20px; }
+  .psp-logo__line { font-size: 9px; letter-spacing: .14em; }
+}
+@media (max-width: 960px) {
+  .kit-header__inner { padding-top: 0; padding-bottom: 0; align-items: center; }
+  .kit-logo.psp-logo-box, .kit-page a.kit-logo.psp-logo-box { align-self: stretch; padding: 12px 18px 11px; }
+  .psp-logo__line { font-size: 9px; letter-spacing: .14em; margin-top: 7px; padding-top: 6px; }
+}
+@media (max-width: 380px) {
+  .psp-logo__line { font-size: 8px; letter-spacing: .1em; }
+}
+@media (min-width: 961px) and (max-width: 1240px) {
+  .kit-nav__list { gap: 16px; }
+  .kit-nav__list a, .kit-page .kit-nav__list a { font-size: 13px; letter-spacing: .07em; }
+  .kit-nav { margin-left: 22px; }
+  .kit-nav__cta { margin-left: 16px; padding-left: 14px; padding-right: 14px; }
+  .psp-logo-box .kit-logo__name { font-size: 21px; }
+  .psp-logo__line { font-size: 8.5px; letter-spacing: .12em; }
+}
+@media (min-width: 961px) and (max-width: 1100px) {
+  .kit-nav__list { gap: 12px; }
+  .kit-nav__list a, .kit-page .kit-nav__list a { font-size: 12px; letter-spacing: .05em; }
+}
+@media (min-width: 1241px) and (max-width: 1360px) {
+  .kit-nav { margin-left: 30px; }
+  .kit-nav__cta { margin-left: 20px; }
+  .kit-nav__list { gap: 20px; }
+}

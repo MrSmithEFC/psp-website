@@ -45,6 +45,7 @@ $v = fn(string $file) => (string)@filemtime(dirname(__DIR__) . $file);
         <a class="kit-logo psp-logo-box" href="/" aria-label="<?= e($config['site_name']) ?>: home">
             <span class="kit-logo__name">Paul Smith</span>
             <span class="kit-logo__sub">Publications</span>
+            <span class="psp-logo__line">Websites<i aria-hidden="true">·</i>Software<i aria-hidden="true">·</i>Dashboards</span>
         </a>
         <nav id="kit-nav" class="kit-nav" aria-label="Main menu">
             <ul class="kit-nav__list">
@@ -61,12 +62,11 @@ $v = fn(string $file) => (string)@filemtime(dirname(__DIR__) . $file);
                         <li><a href="/package">The Package</a></li>
                     </ul>
                 </li>
-                <li class="kit-nav__item"><a href="/build-your-own"<?= $cur('build') ?>>Build your own</a></li>
                 <li class="kit-nav__item"><a href="/how-it-works"<?= $cur('how-it-works') ?>>How it works</a></li>
                 <li class="kit-nav__item"><a href="/about"<?= $cur('about') ?>>About</a></li>
                 <li class="kit-nav__item"><a href="/contact"<?= $cur('contact') ?>>Contact</a></li>
             </ul>
-            <a class="kit-btn kit-btn--small kit-nav__cta" href="/contact">Get in touch</a>
+            <a class="kit-btn kit-btn--small kit-nav__cta" href="/build-your-own"<?= $cur('build') ?>>Build your own</a>
         </nav>
     </div>
 </header>
