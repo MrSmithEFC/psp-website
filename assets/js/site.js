@@ -164,3 +164,29 @@
     });
   }
 })();
+
+/* Dashboard gallery: click a screen to see it full size.
+   Without JavaScript the link simply opens the image. */
+(function () {
+  var links = document.querySelectorAll('[data-psp-zoom]');
+  if (!links.length || typeof HTMLDialogElement !== 'function') return;
+  var dlg = document.createElement('dialog');
+  dlg.className = 'psp-zoom';
+  dlg.innerHTML = '<div class="psp-zoom__bar"><span class="psp-zoom__title"></span>' +
+    '<button type="button" class="psp-zoom__close">Close</button></div>' +
+    '<div class="psp-zoom__frame"><img alt=""></div>';
+  document.body.appendChild(dlg);
+  var img = dlg.querySelector('img'), title = dlg.querySelector('.psp-zoom__title');
+  dlg.querySelector('.psp-zoom__close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  Array.prototype.forEach.call(links, function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      img.src = a.getAttribute('href');
+      img.alt = 'Dashboard screen: ' + a.getAttribute('data-caption');
+      title.textContent = a.getAttribute('data-caption');
+      dlg.querySelector('.psp-zoom__frame').scrollTop = 0;
+      dlg.showModal();
+    });
+  });
+})();

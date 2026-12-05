@@ -23,9 +23,9 @@ require __DIR__ . '/includes/header.php';
     <?php section_head('What we build', 'Three services'); ?>
     <div class="kit-grid kit-grid--3">
         <?php
-        service_card('Websites', 'Fast, clear websites that win you enquiries and are easy to keep up to date.', '/websites', 'websites.jpg');
-        service_card('Software', 'Tools built for the way you work, from booking systems to internal apps.', '/software', 'software.jpg');
-        service_card('Dashboards', 'One login for everything you run. Replace separate subscriptions with one place that\'s yours.', '/dashboards', 'dashboards.jpg');
+        service_card('Websites', 'Fast, clear websites that win you enquiries and are easy to keep up to date.', '/websites', 'websites.jpg', 'A website that works as hard as you do');
+        service_card('Software', 'Tools built for the way you work, from booking systems to internal apps.', '/software', 'software.jpg', 'Software shaped around your business');
+        service_card('Dashboards', 'One login for everything you run. Replace separate subscriptions with one place that\'s yours.', '/dashboards', 'dashboards.jpg', 'Everything you run, in one place');
         ?>
     </div>
 </div>

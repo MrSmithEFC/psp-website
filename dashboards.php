@@ -42,6 +42,13 @@ page_hero('Dashboards', 'Everything you run, in one place', 'One login for every
 </div>
 </section>
 
+<section class="kit-section psp-navy">
+<div class="kit-container">
+    <?php section_head('Take a look around', 'More from inside the dashboard', 'Real screens from our dashboard, shown with made-up sample data. Click any screen to see it full size.'); ?>
+    <?php dash_gallery(); ?>
+</div>
+</section>
+
 <section class="kit-intro">
     <div class="kit-container kit-intro__inner">
         <h2 class="kit-h2">Better with the rest</h2>

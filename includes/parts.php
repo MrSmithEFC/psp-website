@@ -71,10 +71,15 @@ function token_prices(array $config): void { ?>
 <?php }
 
 /** Service card with a photo, for the three-across grid. */
-function service_card(string $title, string $text, string $href, string $image): void { ?>
+function service_card(string $title, string $text, string $href, string $image, string $slogan = ''): void { ?>
 <article class="kit-card kit-corners">
     <span class="kit-corners__marks" aria-hidden="true"></span>
+    <?php if ($slogan): ?><div class="psp-slogan-photo">
+        <img class="kit-photo kit-card__photo kit-photo--3x2" src="/assets/img/<?= e($image) ?>" alt="" width="1200" height="800" loading="lazy">
+        <p class="psp-slogan-photo__text"><?= e($slogan) ?></p>
+    </div><?php else: ?>
     <img class="kit-photo kit-card__photo kit-photo--3x2" src="/assets/img/<?= e($image) ?>" alt="" width="1200" height="800" loading="lazy">
+    <?php endif; ?>
     <h3 class="kit-h3 kit-card__title"><?= e($title) ?></h3>
     <p class="kit-card__text"><?= e($text) ?></p>
     <div class="kit-card__meta"><a class="kit-text-link" href="<?= e($href) ?>">Find out more</a></div>
@@ -226,5 +231,25 @@ function dashboard_demo(): void { ?>
         </div>
     </div>
     <div class="psp-dash__toast"><span>&#10003;</span> New booking: Lucy, Saturday 2pm</div>
+</div>
+<?php }
+
+/** Gallery of real dashboard screens, click to enlarge (data in includes/dash-gallery.php). */
+function dash_gallery(): void {
+    $items = require __DIR__ . '/dash-gallery.php';
+    $cols = count($items) % 3 === 0 || count($items) > 4 ? 3 : 2; ?>
+<div class="kit-grid psp-gallery psp-gallery--<?= $cols ?>">
+<?php foreach ($items as $it): $full = '/assets/img/dash/' . $it['img'] . '.jpg'; ?>
+    <figure class="kit-card psp-shot">
+        <a class="psp-shot__link" href="<?= e($full) ?>" data-psp-zoom data-caption="<?= e($it['title']) ?>" aria-label="Enlarge: <?= e($it['title']) ?>">
+            <img src="/assets/img/dash/<?= e($it['img']) ?>-thumb.jpg" alt="Dashboard screen: <?= e($it['title']) ?>" width="960" height="600" loading="lazy">
+            <span class="psp-shot__zoom" aria-hidden="true">Click to enlarge</span>
+        </a>
+        <figcaption>
+            <h3 class="kit-h3 kit-card__title"><?= e($it['title']) ?></h3>
+            <p><?= e($it['text']) ?></p>
+        </figcaption>
+    </figure>
+<?php endforeach; ?>
 </div>
 <?php }
