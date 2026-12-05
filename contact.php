@@ -1,13 +1,17 @@
 <?php
 session_start();
 $config = require __DIR__ . '/includes/config.php';
+require_once __DIR__ . '/includes/example-lookup.php';
+
+// Which example website sent them here (from ?example=NN-TT, then kept in a hidden field)
+$liked = example_lookup((string)($_POST['example'] ?? $_GET['example'] ?? ''));
 
 if (empty($_SESSION['csrf'])) {
     $_SESSION['csrf'] = bin2hex(random_bytes(16));
 }
 
 $errors = [];
-$old = ['name' => '', 'business' => '', 'email' => '', 'phone' => '', 'services' => [], 'budget' => '', 'message' => ''];
+$old = ['name' => '', 'business' => '', 'email' => '', 'phone' => '', 'services' => $liked ? ['Websites'] : [], 'budget' => '', 'message' => ''];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $old = [
@@ -50,6 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'Interested in' => $old['services'] ? implode(', ', $old['services']) : '-',
                 'Rough budget'  => $old['budget'] ?: '-',
             ];
+            if ($liked) $rows['Example liked'] = $liked['label'];
             $text = "New enquiry from the website\n\n";
             foreach ($rows as $k => $v) $text .= "$k: $v\n";
             $text .= "\nMessage:\n{$old['message']}\n";
@@ -60,7 +65,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 '',
                 $config
             );
-            $sent = send_email($config, $config['email'], 'Website enquiry: ' . $clean($old['name']), $html, $text,
+            $subject = 'Website enquiry: ' . $clean($old['name']) . ($liked ? ' (liked example ' . $liked['code'] . ')' : '');
+            $sent = send_email($config, $config['email'], $subject, $html, $text,
                 $clean($old['name']) . ' <' . $old['email'] . '>');
 
             if ($sent) {
@@ -107,7 +113,15 @@ page_hero('Get in touch', 'Tell us what you need', 'Book a free consultation by 
             <?php if ($errors): ?>
             <div class="kit-info kit-info--error" role="alert"><p class="kit-info__title">Please check the form</p><ul><?php foreach ($errors as $err): ?><li><?= e($err) ?></li><?php endforeach; ?></ul></div>
             <?php endif; ?>
+            <?php if ($liked && !isset($_GET['sent'])): ?>
+            <div class="psp-liked" role="note">
+                <p class="psp-liked__label">You liked</p>
+                <p class="psp-liked__name"><?= e($liked['category']) ?> - <?= e($liked['name']) ?></p>
+                <p class="psp-liked__text">Great choice. Tell us a little about your business and we'll show you how it can be yours.<?php if ($liked['url']): ?> <a class="kit-text-link" href="<?= e($liked['url']) ?>">Have another look</a><?php endif; ?></p>
+            </div>
+            <?php endif; ?>
             <form class="kit-form" method="post" action="/contact" novalidate>
+                <?php if ($liked): ?><input type="hidden" name="example" value="<?= e($liked['code']) ?>"><?php endif; ?>
                 <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
                 <input type="hidden" name="t" value="<?= time() ?>">
                 <div class="psp-hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
