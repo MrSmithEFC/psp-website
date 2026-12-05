@@ -1064,3 +1064,40 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-about-note { max-width: 760px; margin: 0 auto; font-size: 1.08em; }
 .psp-about-sign { font-family: var(--kit-font-heading); letter-spacing: .12em; text-transform: uppercase; font-size: 20px; margin-top: 28px; }
 .psp-placeholder { padding: 12px 16px; border: 2px dashed #B5832B; background: rgba(181, 131, 43, .1); color: #6B4A12; font-weight: 600; }
+
+/* ==========================================================================
+   Header, round 4 (Mr Smith, 5 Dec 2026): a right-hand panel mirrors the logo
+   block, same width and full header height, flush to the right edge. On pages
+   with a photo banner the photo runs up behind the header and shows through
+   that panel; elsewhere the panel is the same navy as the logo. The cream band
+   between them holds the menu and the Build your own button, centred.
+   Wide screens only (1440px and up); narrower screens keep the previous layout
+   because the menu would not fit between two panels.
+   ========================================================================== */
+@media (min-width: 1440px) {
+  .kit-page .kit-header { background: var(--kit-main); border-bottom: 0; }
+  .psp-header--flush .kit-header__inner { height: 116px; padding: 0 330px 0 0; }
+  .kit-page .kit-header a.kit-logo.psp-logo-box { width: 330px; flex: 0 0 330px; margin-bottom: 0; box-shadow: 0 -3px 0 0 var(--kit-main); }
+  .psp-header--flush .kit-nav {
+    flex: 1; margin: 0; padding: 0 36px; align-self: stretch;
+    background: var(--kit-page-bg); justify-content: center; gap: 0;
+  }
+  .psp-header--flush .kit-nav__list { flex: 0 1 auto; margin: 0; gap: 36px; max-width: none; }
+  .psp-header--flush .kit-nav__cta { margin-left: 44px; }
+
+  /* Photo banner pages: pull the banner up behind the header */
+  .kit-page:has(main > .kit-hero--photo:first-child) .kit-header { background: transparent; }
+  main > .kit-hero--photo:first-child { box-sizing: content-box; margin-top: -116px; padding-top: 116px; }
+}
+@media (min-width: 1440px) and (max-width: 1600px) {
+  .psp-header--flush .kit-nav__list { gap: 26px; }
+  .psp-header--flush .kit-nav__list a, .kit-page .psp-header--flush .kit-nav__list a { font-size: 14px; letter-spacing: .1em; }
+  .psp-header--flush .kit-nav__cta { margin-left: 30px; }
+}
+@media (min-width: 1440px) { .psp-header--flush .kit-header__inner { gap: 0; } }
+@media (min-width: 1440px) and (max-width: 1520px) {
+  .psp-header--flush .kit-nav { padding: 0 22px; }
+  .psp-header--flush .kit-nav__list { gap: 20px; }
+  .psp-header--flush .kit-nav__list a, .kit-page .psp-header--flush .kit-nav__list a { font-size: 13.5px; letter-spacing: .08em; }
+  .psp-header--flush .kit-nav__cta { margin-left: 22px; }
+}
