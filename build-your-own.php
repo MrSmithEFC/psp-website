@@ -29,9 +29,9 @@ foreach ($templates as $t) {
 }
 
 // The exact permission wording. It is shown by the tick box and copied word for word into the lead email.
-$consentText = "I own this website, or have the owner's permission, and I'm happy for Paul Smith Publications to read all of its public pages, with help from Claude (an AI assistant), to put my content into the example I chose and to prepare a free review of how well it shows up on Google and in AI search tools. "
+$consentText = "I own this website, or have the owner's permission, and I'm happy for Paul Smith Publications to read all of its public pages, with help from Claude (an AI assistant), to put my content into the example I chose and to prepare a free health check of how well it shows up on Google and in AI search tools. "
     . "I also own, or have the right to use, the photos and images on it, and I'm happy for them to be used in my preview and my new website. "
-    . "The preview and review are for me only and aren't published.";
+    . "The preview and health check are for me only and aren't published.";
 
 $chosen = example_lookup((string)($_POST['example'] ?? $_GET['example'] ?? ''));
 require_once __DIR__ . '/includes/lead-source.php';
@@ -346,9 +346,9 @@ page_hero('Build your own', 'See your project come together', 'Three simple step
             <?php psp_list([
                 'We read the public pages of your current website: your words, services, prices and contact details.',
                 'We put them into the example website you picked, with your dashboard in the same colours.',
-                'We also check your current website against Google and AI search tools, and send you a free review of what would help you get found.',
+                'We also check your current website against Google and AI search tools, and send you a free website health check: your scores and the top problems we found.',
                 'We send you a private link so you can see exactly how your business would look.',
-                'If you like it, we book your free consultation and plan it with you. No obligation.',
+                'At your free consultation we go through the full findings with you and plan your project. No obligation.',
             ]); ?>
         </div>
     </div>
@@ -383,7 +383,10 @@ page_hero('Build your own', 'See your project come together', 'Three simple step
                 'Your dashboard with your add-ons connected to your own contacts',
                 'Training, so you know how to use it, and support when you need it',
             ]); ?>
-            <div class="kit-btn-row"><a class="kit-btn" id="psp-build-consult" href="/contact">Book your free consultation</a></div>
+            <div class="psp-build-journey">
+                <p><b>Your free website health check is on its way.</b> It gives your scores for Google and AI search and the top problems we found. These can all be fixed and improved.</p>
+            </div>
+            <div class="kit-btn-row"><a class="kit-btn" id="psp-build-journey" href="<?= e($config['buy_tokens_url']) ?>">Start your journey now</a><a class="kit-btn kit-btn--outline-on-dark" id="psp-build-consult" href="/contact">Book your free consultation</a></div>
         </div>
     </div>
 </div>
