@@ -174,7 +174,8 @@
     d.getElementById('psp-build-fonts').textContent = 'Fonts: ' + t.hf + ' for headings and ' + t.bf + ' for everything else.';
 
     d.getElementById('psp-build-example').value = code;
-    d.getElementById('psp-build-formname').textContent = label;
+    d.getElementById('psp-build-formname').textContent = t.n;
+    var fc = d.getElementById('psp-build-formcat'); if (fc) fc.textContent = catName[code.slice(0, 2)] || '';
     d.getElementById('psp-build-formchoice').hidden = false;
 
     if (scroll) d.getElementById('stage-2').scrollIntoView({ behavior: 'smooth', block: 'start' });

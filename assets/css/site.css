@@ -1290,3 +1290,6 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-liked__label { font-size: 12px; margin-bottom: 6px; }
 .psp-liked__name { margin: 0; font-size: 24px; line-height: 1.25; letter-spacing: .08em; }
 .psp-liked__cat { margin: 4px 0 12px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+/* "You liked" / "Your chosen website" boxes: no accent line at all, plain even border like the panels */
+.psp-liked { border: 1px solid rgba(243, 238, 220, .35); border-top-width: 1px; border-left-width: 1px; background: rgba(243, 238, 220, .05); padding: 18px 20px; }
+.psp-liked__cat:last-child { margin-bottom: 0; }

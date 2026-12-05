@@ -293,7 +293,8 @@ page_hero('Build your own', 'See your project come together', 'Three simple step
             <?php endif; ?>
             <div class="psp-liked" id="psp-build-formchoice" role="note"<?= $chosen ? '' : ' hidden' ?>>
                 <p class="psp-liked__label">Your chosen website</p>
-                <p class="psp-liked__name" id="psp-build-formname"><?= $chosen ? e($chosen['category'] . ' - ' . $chosen['name']) : '' ?></p>
+                <p class="psp-liked__name" id="psp-build-formname"><?= $chosen ? e($chosen['name']) : '' ?></p>
+                <p class="psp-liked__cat" id="psp-build-formcat"><?= $chosen ? e($chosen['category']) : '' ?></p>
             </div>
             <form class="kit-form" id="psp-build-form" method="post" action="/build-your-own#stage-3" novalidate>
                 <input type="hidden" name="example" id="psp-build-example" value="<?= e($chosen['code'] ?? '') ?>">
