@@ -17,7 +17,7 @@ function psp_menu_icon(string $k): string
         'steps' => '<path d="M4 20h4v-4h4v-4h4V8h4"/><circle cx="20" cy="5" r="1.5"/>',
         'faq'   => '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
     ];
-    return '<span class="psp-mega__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
+    return '<span class="psp-mega__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
         . ($paths[$k] ?? '') . '</g></svg></span>';
 }
 

@@ -1555,3 +1555,55 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 }
 @media (min-width: 961px) { .psp-mega__side .psp-mega__name { white-space: normal; font-size: 15px; letter-spacing: .07em; } }
 @media (min-width: 1181px) { .kit-page .kit-nav__sub.psp-mega--wide { width: 950px; grid-template-columns: minmax(0, 1fr) 350px; } }
+
+/* ==========================================================================
+   Drop-down menus, round 3 (Mr Smith, 5 Dec 2026): bigger, with a soft light
+   behind the panel like the glowing cards elsewhere on the site, and crisper
+   words. The panel is now placed on whole pixels (no percentage shifts), which
+   is what made the letters look as if pixels were missing.
+   ========================================================================== */
+@media (min-width: 961px) {
+  body.kit-page .kit-nav__list .kit-nav__item > .psp-mega {
+    left: 50%; margin-left: -150px; width: 500px; transform: translateY(8px);
+    box-shadow: 0 0 0 1px rgba(243, 238, 220, .22), 0 0 46px -4px rgba(243, 238, 220, .5),
+                0 0 110px -10px rgba(140, 170, 220, .38), 0 30px 70px -20px rgba(10, 18, 32, .75);
+  }
+  body.kit-page .kit-nav__list .kit-nav__item > .psp-mega--wide { margin-left: -228px; width: 760px; grid-template-columns: minmax(0, 1fr) 280px; }
+  body.kit-page .kit-nav__list .kit-nav__item:hover > .psp-mega,
+  body.kit-page .kit-nav__list .kit-nav__item--open > .psp-mega,
+  body.kit-page .kit-nav__list .kit-nav__item:focus-within > .psp-mega { transform: none; }
+  .psp-mega__name { font-weight: 600; -webkit-font-smoothing: antialiased; }
+  .psp-mega__line { font-weight: 500; }
+  .psp-mega__label { font-weight: 600; }
+}
+@media (min-width: 1181px) {
+  body.kit-page .kit-nav__list .kit-nav__item > .psp-mega { margin-left: -165px; width: 550px; }
+  body.kit-page .kit-nav__list .kit-nav__item > .psp-mega--wide { margin-left: -380px; width: 1000px; grid-template-columns: minmax(0, 1fr) 370px; }
+  .psp-mega__main, .psp-mega__side { padding: 30px 30px 28px; }
+  .psp-mega__label { font-size: 13.5px; }
+  .psp-mega__zig { width: 150px; height: 10px; }
+  .psp-mega__name { font-size: 17.5px; letter-spacing: .09em; }
+  .psp-mega__side .psp-mega__name { font-size: 17px; letter-spacing: .06em; }
+  .psp-mega__line, .psp-mega--wide .psp-mega__side .psp-mega__line { font-size: 15.5px; }
+  .psp-mega__ic { width: 56px; height: 56px; padding: 14px; }
+  .kit-page .kit-nav__list .psp-mega a.psp-mega__item { gap: 18px; padding: 13px 14px; }
+  .psp-mega__foot, .psp-mega:not(.psp-mega--wide) .psp-mega__foot { font-size: 15.5px; }
+  .psp-mega__more, .kit-page .kit-nav__list .psp-mega__more a { font-size: 15px; }
+  .kit-page .kit-nav__list .psp-mega a.psp-mega__btn { font-size: 13px; padding: 15px 26px; }
+}
+@media (min-width: 1700px) {
+  body.kit-page .kit-nav__list .kit-nav__item > .psp-mega { margin-left: -180px; width: 600px; }
+  body.kit-page .kit-nav__list .kit-nav__item > .psp-mega--wide { margin-left: -430px; width: 1120px; grid-template-columns: minmax(0, 1fr) 400px; }
+  .psp-mega__name { font-size: 19px; }
+  .psp-mega__side .psp-mega__name { font-size: 18px; }
+  .psp-mega__line, .psp-mega--wide .psp-mega__side .psp-mega__line { font-size: 16.5px; }
+  .psp-mega__foot, .psp-mega:not(.psp-mega--wide) .psp-mega__foot { font-size: 16.5px; }
+  .psp-mega__ic { width: 60px; height: 60px; padding: 15px; }
+  .psp-mega__label { font-size: 14px; }
+  .psp-mega__more, .kit-page .kit-nav__list .psp-mega__more a { font-size: 16px; }
+}
+/* no zoom on the icon when pointed at (it blurred the drawing); a brighter ring instead */
+.psp-mega__item:hover .psp-mega__ic, .psp-mega__item:focus-visible .psp-mega__ic { transform: none; }
+.kit-page .kit-nav__list .psp-mega__main a.psp-mega__item:hover,
+.kit-page .kit-nav__list .psp-mega__main a.psp-mega__item:focus-visible { transform: none; }
+.psp-mega__main .psp-mega__item:hover .psp-mega__ic { box-shadow: inset 0 0 0 1.5px rgba(217, 188, 138, .9), inset 0 0 0 4px #24344F, inset 0 0 0 5px rgba(184, 147, 90, .5), 0 8px 18px -6px rgba(23, 35, 56, .65); }
