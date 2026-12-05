@@ -1467,3 +1467,9 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 @media (prefers-reduced-motion: reduce) {
   .kit-page .kit-nav__sub.psp-mega, .kit-nav__list > li > a::after, .kit-nav__list > li > a::before { transition: none; }
 }
+/* Circuit board behind the NAVY side of the drop-downs (Mr Smith, 5 Dec 2026).
+   The cream side stays plain so the words are easy to read. No edge spark here. */
+.psp-mega__side { position: relative; }
+.psp-mega__side .psp-spark { display: none; }
+.psp-mega__side.psp-charged { overflow: hidden; }
+.psp-mega__side > .psp-circuit + .psp-mega__foot { margin-top: 0; padding-top: 0; border-top: 0; }

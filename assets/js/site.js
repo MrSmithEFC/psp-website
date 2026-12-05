@@ -96,7 +96,7 @@
     return svg;
   }
 
-  document.querySelectorAll('.psp-navy .kit-card:not(.psp-cream-card), .psp-logo-box, .psp-navy .kit-prices, .psp-about-plan-wrap, .psp-light-card, .kit-step > div').forEach(function (card) {
+  document.querySelectorAll('.psp-navy .kit-card:not(.psp-cream-card), .psp-logo-box, .psp-mega__side, .psp-navy .kit-prices, .psp-about-plan-wrap, .psp-light-card, .kit-step > div').forEach(function (card) {
     card.classList.add('psp-charged');
     if (card.classList.contains('psp-about-plan-wrap')) {
       var plan = board(planTraces, planPads, 800, 1000, '5');
