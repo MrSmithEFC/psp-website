@@ -1293,3 +1293,7 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 /* "You liked" / "Your chosen website" boxes: no accent line at all, plain even border like the panels */
 .psp-liked { border: 1px solid rgba(243, 238, 220, .35); border-top-width: 1px; border-left-width: 1px; background: rgba(243, 238, 220, .05); padding: 18px 20px; }
 .psp-liked__cat:last-child { margin-bottom: 0; }
+/* 404: helpful links */
+.psp-404-links { list-style: none; margin: 18px auto 26px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; }
+.psp-404-links a { color: #F3EEDC; font-family: Cinzel, Georgia, serif; letter-spacing: .14em; text-transform: uppercase; font-size: .85em; text-decoration: none; border-bottom: 1px solid rgba(243, 238, 220, .4); padding-bottom: 2px; }
+.psp-404-links a:hover, .psp-404-links a:focus-visible { border-bottom-color: #F3EEDC; }

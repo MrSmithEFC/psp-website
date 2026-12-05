@@ -9,10 +9,18 @@ require __DIR__ . '/includes/header.php';
             <p class="kit-404__code" aria-hidden="true">404</p>
             <h1 class="kit-h2" id="nf-title">Page not found</h1>
             <?= wave() ?>
-            <p>Sorry, we couldn't find that page.</p>
+            <p>Sorry, we couldn't find that page. It may have moved, or the address may have a small typing mistake. These should help you find your way:</p>
+            <ul class="psp-404-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/package">Our services</a></li>
+                <li><a href="/websites#examples">Example websites</a></li>
+                <li><a href="/build-your-own">Build your own</a></li>
+                <li><a href="/faq">Questions and answers</a></li>
+                <li><a href="/contact">Contact us</a></li>
+            </ul>
             <div class="kit-btn-row">
-                <a class="kit-btn" href="/">Back to the home page</a>
-                <a class="kit-btn kit-btn--outline" href="/contact">Contact</a>
+                <a class="kit-btn kit-btn--on-dark" href="/">Back to the home page</a>
+                <a class="kit-btn kit-btn--outline" href="/contact">Tell us what you were looking for</a>
             </div>
         </div>
     </div>

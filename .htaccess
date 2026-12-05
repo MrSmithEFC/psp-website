@@ -1,6 +1,8 @@
 Options -Indexes
 DirectoryIndex index.php index.html
 ErrorDocument 404 /404.php
+# Blocked or folder-only addresses show the same friendly page
+ErrorDocument 403 /404.php
 
 RewriteEngine On
 
