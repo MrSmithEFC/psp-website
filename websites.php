@@ -40,7 +40,7 @@ page_hero('Websites', 'A website that works as hard as you do', 'Fast, clear web
         <h2 class="kit-h2">Want it to do more?</h2>
         <?= wave() ?>
         <p class="kit-intro__text">Add the software behind it and a dashboard to run it all from. That's <a class="kit-text-link" href="/package">the package</a>.</p>
-        <div class="kit-btn-row"><a class="kit-btn" href="/contact">Get in touch</a></div>
+        <div class="kit-btn-row"><a class="kit-btn" href="/contact">Get in touch</a><a class="kit-btn kit-btn--outline" href="/build-your-own">Build your own</a></div>
     </div>
 </section>
 <section class="kit-section psp-navy psp-examples-band" id="examples">
@@ -64,7 +64,7 @@ page_hero('Websites', 'A website that works as hard as you do', 'Fast, clear web
             <span class="psp-example__number" aria-hidden="true">26</span>
             <h3 class="kit-h3 kit-card__title">Your business</h3>
             <p class="psp-example__line">Don't see your business here? We build for many more. Tell us what you do and we'll show you what your website could do.</p>
-            <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn" href="/contact">Tell us what you do</a></div>
+            <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn" href="/contact">Tell us what you do</a><a class="kit-btn kit-btn--outline" href="/build-your-own">Build your own</a></div>
         </article>
     </div>
 </div>

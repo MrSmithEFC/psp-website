@@ -34,6 +34,7 @@ function cta_band(bool $light = true): void { ?>
         <div class="kit-btn-row">
             <a class="kit-btn<?= $light ? '' : ' kit-btn--on-dark' ?>" href="/contact">Book a free consultation</a>
             <a class="kit-btn<?= $light ? ' kit-btn--outline' : ' kit-btn--outline-on-dark' ?>" href="/how-it-works">How it works</a>
+            <a class="kit-btn<?= $light ? ' kit-btn--outline' : ' kit-btn--outline-on-dark' ?>" href="/build-your-own">Build your own</a>
         </div>
     </div>
 </section>

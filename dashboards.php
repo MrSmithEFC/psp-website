@@ -54,7 +54,7 @@ page_hero('Dashboards', 'Everything you run, in one place', 'One login for every
         <h2 class="kit-h2">Better with the rest</h2>
         <?= wave() ?>
         <p class="kit-intro__text">A dashboard is the control room for your website and software. See <a class="kit-text-link" href="/package">the package</a>.</p>
-        <div class="kit-btn-row"><a class="kit-btn" href="/contact">Get in touch</a></div>
+        <div class="kit-btn-row"><a class="kit-btn" href="/contact">Get in touch</a><a class="kit-btn kit-btn--outline" href="/build-your-own">Build your own</a></div>
     </div>
 </section>
 <?php cta_band(); require __DIR__ . '/includes/footer.php'; ?>

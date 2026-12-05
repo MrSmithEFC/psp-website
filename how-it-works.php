@@ -35,7 +35,7 @@ page_hero('How it works', 'From first chat to first build', 'Five simple steps, 
         <h2 class="kit-h2">Already a client?</h2>
         <?= wave() ?>
         <p class="kit-intro__text">Log in to see your tokens, balance and daily summaries.</p>
-        <div class="kit-btn-row"><a class="kit-btn" href="<?= e($config['client_login']) ?>">Client login</a></div>
+        <div class="kit-btn-row"><a class="kit-btn" href="<?= e($config['client_login']) ?>">Client login</a><a class="kit-btn kit-btn--outline" href="/build-your-own">Build your own</a></div>
     </div>
 </section>
 <?php cta_band(); require __DIR__ . '/includes/footer.php'; ?>

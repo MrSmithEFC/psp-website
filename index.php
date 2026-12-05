@@ -13,6 +13,7 @@ require __DIR__ . '/includes/header.php';
             <div class="kit-btn-row">
                 <a class="kit-btn kit-btn--on-dark" href="/contact">Book a free consultation</a>
                 <a class="kit-btn kit-btn--outline-on-dark" href="#how">See how it works</a>
+                <a class="kit-btn kit-btn--outline-on-dark" href="/build-your-own">Build your own</a>
             </div>
         </div>
     </div>
@@ -43,7 +44,7 @@ require __DIR__ . '/includes/header.php';
         <span class="kit-label">The Package</span>
         <h2 class="kit-h2" id="together-title">Better together</h2>
         <p class="kit-cta__text">Your website, the software behind it and the dashboard you run it from, planned as one system. Everything connects, nothing is duplicated, and you have one point of contact.</p>
-        <div class="kit-btn-row"><a class="kit-btn" href="/package">Explore the package</a></div>
+        <div class="kit-btn-row"><a class="kit-btn" href="/package">Explore the package</a><a class="kit-btn kit-btn--outline" href="/build-your-own">Build your own</a></div>
     </div>
 </section>
 
@@ -62,7 +63,7 @@ require __DIR__ . '/includes/header.php';
             <h2 class="kit-h2">Simple, fair tokens</h2>
             <?= wave() ?>
             <p class="psp-lead">One token is 30 minutes of work. You buy tokens up front, see each one used, and get a summary every evening. No surprise invoices.</p>
-            <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn kit-btn--outline" href="/how-it-works">How tokens work</a></div>
+            <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn kit-btn--outline" href="/how-it-works">How tokens work</a><a class="kit-btn kit-btn--outline" href="/build-your-own">Build your own</a></div>
         </div>
         <div><?php token_prices($config); ?></div>
     </div>
@@ -78,7 +79,7 @@ require __DIR__ . '/includes/header.php';
             <h2 class="kit-h2">The architect behind it</h2>
             <?= wave() ?>
             <p>Paul Smith Publications is led by Paul Smith, a systems architect. We see how a service is built and design yours properly before anything is written. Then we build it with Claude, the AI assistant, which means you get quality work quicker.</p>
-            <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn kit-btn--outline" href="/about">More about us</a></div>
+            <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn kit-btn--outline" href="/about">More about us</a><a class="kit-btn kit-btn--outline" href="/build-your-own">Build your own</a></div>
         </div>
     </div>
 </div>

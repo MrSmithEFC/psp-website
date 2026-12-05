@@ -48,7 +48,7 @@ page_hero('The Package', 'One plan. One system. One point of contact.', 'Your we
                 'One point of contact who understands how all of it fits.',
             ]); ?>
             <p>You can still start with one part and add the others later. We'll plan it so they join up when you do.</p>
-            <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn" href="/contact">Talk to us about the package</a></div>
+            <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn" href="/contact">Talk to us about the package</a><a class="kit-btn kit-btn--outline" href="/build-your-own">Build your own</a></div>
         </div>
     </div>
 </div>
