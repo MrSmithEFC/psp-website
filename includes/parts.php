@@ -175,7 +175,7 @@ function photo_teaser(): void { ?>
             <span class="psp-switch__track"><span class="psp-switch__knob"></span></span>
             <span class="psp-switch__text">Show photos</span>
         </button>
-        <p class="psp-teaser__real">See a real salon site we built: <a class="kit-text-link" href="https://amberandsilkhair.com" target="_blank" rel="noopener">Amber &amp; Silk<span class="kit-sr-only"> (opens in a new tab)</span></a></p>
+        <p class="psp-teaser__real">See the real site: <a class="kit-text-link" href="https://amberandsilkhair.com" target="_blank" rel="noopener">Amber &amp; Silk<span class="kit-sr-only"> (opens in a new tab)</span></a></p>
     </div>
 </div>
 <?php }
