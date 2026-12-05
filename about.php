@@ -6,7 +6,7 @@ page_hero('About', 'The architect behind it', 'We design it properly first, then
 <section class="kit-section">
 <div class="kit-container">
     <div class="kit-split">
-        <div class="kit-split__media"><div class="psp-about-plan-wrap"><img class="kit-photo kit-photo--4x5 psp-about-plan" src="/assets/img/about-architecture.svg" alt="A blueprint of a business: how it works at the top, joined into one system, with the website, software and dashboard built from it" width="800" height="1000" loading="lazy"></div></div>
+        <div class="kit-split__media"><div class="psp-about-plan-wrap"><img class="kit-photo kit-photo--4x5 psp-about-plan" src="/assets/img/about-architecture.svg?v=<?= @filemtime(__DIR__ . '/assets/img/about-architecture.svg') ?>" alt="A blueprint of a business: how it works at the top, joined into one system, with the website, software and dashboard built from it" width="800" height="1000" loading="lazy"></div></div>
         <div class="kit-split__body">
             <span class="kit-label">Who we are</span>
             <h2 class="kit-h2">The architecture of a business</h2>
