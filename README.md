@@ -12,7 +12,9 @@ Plain PHP pages, one stylesheet, no database and no build step.
 | `includes/header.php`, `includes/footer.php` | Menu and footer shared by every page |
 | `*.php` in the root | One file per page (`websites.php` is served at `/websites`) |
 | `contact.php` | Enquiry form. Sends to hello@, with an automatic thank-you from notifications@ |
-| `assets/css/style.css` | All the styling. Colours are at the top (slate navy `#24344F`, cream `#F3EEDC`) |
+| `assets/css/kit-theme.css` | PSP layout kit theme: every colour, font and spacing as `--kit-…` variables (slate navy `#24344F`, cream `#F3EEDC`) |
+| `assets/css/kit.css`, `assets/js/kit.js` | PSP layout kit layouts and small script. Leave unchanged so a newer kit can be dropped in |
+| `assets/css/site.css` | PSP's own small additions on top of the kit (loaded last) |
 | `assets/img/` | Photos and favicon |
 | `.htaccess` | Clean addresses, https, blocks the `includes` folder |
 
@@ -32,3 +34,17 @@ php -S localhost:8000 router.php
 ```
 
 Then open http://localhost:8000. Emails are not sent from a local computer unless it has mail set up.
+
+## Build your own page: instant previews (optional)
+
+`/build-your-own` lets a visitor pick an example (step 1), see the dashboard in its colours (step 2)
+and send their current website (step 3). Every request is emailed to hello@ as a lead.
+
+For the instant preview, create this file in the hosting HOME folder, one level ABOVE the website
+folder (so it is never public and never in Git or an upload zip):
+
+    psp-website-secrets.php
+    <?php return ['anthropic_api_key' => 'PASTE KEY HERE', 'preview_daily_limit' => 40, 'preview_per_visitor' => 3];
+
+Without it the page still works; visitors are told their preview will be made by hand.
+Daily counts are kept in `psp-website-data/` beside it (created automatically, no IP addresses stored).

@@ -1,0 +1,30 @@
+<?php
+// Example websites by business type, shown on the Websites page.
+// Each: [business type, one-line example, three things the site would do].
+return [
+    ['Construction and building contractors', 'A site that shows your finished projects and wins bigger jobs.', ['Project gallery with before and after photos', 'Accreditations, insurance and guarantees', 'Quote request form with photo upload']],
+    ['Trades: plumbers, electricians, roofers, heating and gas engineers', 'Get found locally and take call-outs straight from your phone.', ['Tap-to-call and emergency call-out button', 'Areas covered and Gas Safe or NICEIC details', 'Online booking for services and repairs']],
+    ['Restaurants, cafés and takeaways', 'Menus, bookings and orders without paying a middleman.', ['Menu that is easy to update, with allergens', 'Table booking and click-and-collect ordering', 'Opening times, map and reviews']],
+    ['Hairdressers and barbers', 'Let clients book their next cut at any time of day.', ['Online booking by stylist and service', 'Price list and gallery of work', 'Reminders by text or email']],
+    ['Beauty salons, nail and aesthetics clinics', 'Show your treatments beautifully and fill your diary.', ['Treatment menu with prices and timings', 'Online booking with deposits', 'Consultation and consent forms']],
+    ['Retail and online shops', 'Sell online as well as in store, from one stock list.', ['Online shop with secure card payments', 'Stock that matches what is on your shelves', 'Delivery, collection and returns information']],
+    ['Estate agents and lettings', 'Showcase properties and capture valuations and viewings.', ['Property listings with photos, floor plans and maps', 'Free valuation request form', 'Viewing booking and landlord pages']],
+    ['Dentists and orthodontists', 'Reassure new patients and make booking simple.', ['Treatments and fees explained clearly', 'New patient registration online', 'Appointment requests and emergency information']],
+    ['Solicitors and law firms', 'Build trust and bring in the right enquiries.', ['Practice areas and team profiles', 'Transparent pricing pages where required', 'Secure enquiry and document upload']],
+    ['Accountants and bookkeepers', 'Explain your services and win clients year round.', ['Services and fixed-fee packages', 'Tax deadline reminders and guides', 'Secure client document upload']],
+    ['Gyms, personal trainers and fitness studios', 'Sell memberships and fill your classes.', ['Class timetable with online booking', 'Memberships and packs to buy online', 'Trainer profiles and client results']],
+    ['Hotels, B&Bs and holiday lets', 'Take bookings direct and keep the commission.', ['Room pages with photos and availability', 'Direct booking with deposits', 'Local guide, directions and reviews']],
+    ['Health practitioners: physio, chiropractor, osteopath, therapists', 'Help patients understand your care and book in.', ['Conditions treated and what to expect', 'Online appointment booking', 'Intake forms before the first visit']],
+    ['Car garages, mechanics and car dealers', 'Book in MOTs and services and show your stock.', ['MOT and service booking', 'Cars for sale with photos and finance details', 'Reminders when an MOT is due']],
+    ['Cleaning services, domestic and commercial', 'Turn visitors into regular customers.', ['Instant quote calculator', 'Booking for one-off and regular cleans', 'Areas covered and checks you carry out']],
+    ['Landscapers and gardeners', 'Show off your work and plan the season ahead.', ['Garden project gallery', 'Quote request with photos of the garden', 'Regular maintenance plans']],
+    ['Photographers and videographers', 'A portfolio that sells your style and books shoots.', ['Fast, full-screen portfolio galleries', 'Packages and booking enquiries', 'Private client galleries for proofs']],
+    ['Wedding and event services: planners, venues, florists, DJs', 'Inspire couples and check your dates are free.', ['Galleries of past weddings and events', 'Availability checker and enquiry form', 'Packages, brochures and testimonials']],
+    ['Coaches and consultants: business, life, career', 'Position yourself as the expert and book calls.', ['Clear programmes and who they are for', 'Discovery call booking', 'Articles, guides and client stories']],
+    ['Tutors, driving instructors and training providers', 'Fill your diary and take payment up front.', ['Lessons or courses with online booking', 'Pass rates, results and reviews', 'Pay-as-you-go or block booking payments']],
+    ['Pet services: groomers, vets, dog walkers, kennels', 'Make life easy for busy pet owners.', ['Online booking for appointments and stays', 'Pet profiles, vaccination records and forms', 'Prices, areas covered and reviews']],
+    ['Removals, storage and courier or transport firms', 'Give instant quotes and take bookings.', ['Moving or delivery quote form', 'Storage unit sizes and prices', 'Booking calendar and service areas']],
+    ['Interior designers and home improvement: kitchens, bathrooms, windows', 'Show your best rooms and book home visits.', ['Room-by-room project galleries', 'Home visit and design consultation booking', 'Product ranges, finishes and finance options']],
+    ['Charities, churches and community groups', 'Share what you do and make it easy to support you.', ['Online donations and fundraising pages', 'Events calendar and news', 'Volunteer sign-up forms']],
+    ['Tattoo and piercing studios', 'Show each artist\'s style and take deposits for bookings.', ['Artist portfolios and styles', 'Booking requests with design ideas and deposits', 'Aftercare advice and age policy']],
+];

@@ -1,35 +1,41 @@
 <?php
 $page = ['title' => 'How it works', 'description' => 'From a free consultation to a written plan, tokens and work beginning.', 'nav' => 'how-it-works'];
 require __DIR__ . '/includes/header.php';
-require __DIR__ . '/includes/parts.php';
 page_hero('How it works', 'From first chat to first build', 'Five simple steps, and you can see where your money goes at every one.', 'hero.jpg');
 ?>
-<section class="section">
-  <div class="wrap">
-    <?php include __DIR__ . '/includes/steps.php'; ?>
-  </div>
+<section class="kit-section">
+<div class="kit-container">
+    <?php steps(); ?>
+</div>
 </section>
-<section class="band band-light">
-  <div class="wrap grid-2">
-    <div class="stack">
-      <h2>Tokens</h2>
-      <p class="lead">One token is 30 minutes of work. Larger packs cost less per token.</p>
-      <ul class="list">
-        <li>Buy tokens up front in your client account.</li>
-        <li>See the tokens used each day and your balance.</li>
-        <li>Get a summary email every evening with what was done.</li>
-        <li>We'll let you know before you run low.</li>
-      </ul>
-      <p class="small">Tokens last 12 months from purchase and the oldest are used first.</p>
+
+<section class="kit-section psp-navy">
+<div class="kit-container">
+    <div class="kit-split">
+        <div class="kit-split__body">
+            <span class="kit-label">Tokens</span>
+            <h2 class="kit-h2">Tokens</h2>
+            <?= wave() ?>
+            <p class="psp-lead">One token is 30 minutes of work. Larger packs cost less per token.</p>
+            <?php psp_list([
+                'Buy tokens up front in your client account.',
+                'See the tokens used each day and your balance.',
+                'Get a summary email every evening with what was done.',
+                'We\'ll let you know before you run low.',
+            ]); ?>
+        </div>
+        <div><?php token_prices($config); ?></div>
     </div>
-    <?php include __DIR__ . '/includes/packs.php'; ?>
-  </div>
+</div>
 </section>
-<section class="section">
-  <div class="wrap narrow center stack">
-    <h2>Already a client?</h2>
-    <p class="lead">Log in to see your tokens, balance and daily summaries.</p>
-    <a class="btn btn-dark" href="<?= e($config['client_login']) ?>">Client login</a>
-  </div>
+
+<section class="kit-intro">
+    <div class="kit-container kit-intro__inner">
+        <span class="kit-label">Clients</span>
+        <h2 class="kit-h2">Already a client?</h2>
+        <?= wave() ?>
+        <p class="kit-intro__text">Log in to see your tokens, balance and daily summaries.</p>
+        <div class="kit-btn-row"><a class="kit-btn" href="<?= e($config['client_login']) ?>">Client login</a><a class="kit-btn kit-btn--outline" href="/build-your-own">Build your own</a></div>
+    </div>
 </section>
 <?php cta_band(); require __DIR__ . '/includes/footer.php'; ?>
