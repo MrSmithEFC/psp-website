@@ -1,6 +1,6 @@
 Salon photos for the home page photo switch demo.
 All from Pixabay (Pixabay Content License, free to use, no attribution required).
-salon-banner.jpg   = the hero photo on amberandsilkhair.com (Pixabay, supplied by Mr Smith), widened with a soft background
+salon-banner-amber.jpg = the hero photo on amberandsilkhair.com (Pixabay, supplied by Mr Smith), widened with a soft background
 salon-interior.jpg = examples/images/04-01/contact-interior.jpg
 salon-styling.jpg  = examples/images/04-03/cat-hair.jpg
 salon-colour.jpg   = examples/images/04-03/cat-colour.jpg
