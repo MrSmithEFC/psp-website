@@ -1101,3 +1101,16 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
   .psp-header--flush .kit-nav__list a, .kit-page .psp-header--flush .kit-nav__list a { font-size: 13.5px; letter-spacing: .08em; }
   .psp-header--flush .kit-nav__cta { margin-left: 22px; }
 }
+
+/* Header, round 5 (Mr Smith, 5 Dec 2026): the right-hand panel is a CLIENT AREA
+   block mirroring the logo block (same width, navy, Cinzel, rule, third line,
+   circuit glow). Shown on wide screens; narrower screens keep the top-bar link. */
+.psp-client-box { display: none; }
+@media (min-width: 1440px) {
+  .psp-header--flush .kit-header__inner { padding-right: 0; }
+  .kit-page .kit-header a.kit-logo.psp-client-box { display: inline-flex; width: 330px; flex: 0 0 330px; }
+  .kit-page:has(main > .kit-hero--photo:first-child) .kit-header { background: var(--kit-main); }
+  main > .kit-hero--photo:first-child { box-sizing: border-box; margin-top: 0; padding-top: 0; }
+  .psp-topbar-login { display: none; }
+}
+@media (max-width: 1439px) { .kit-page .kit-header a.kit-logo.psp-client-box { display: none; } }

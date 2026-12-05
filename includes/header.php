@@ -33,8 +33,8 @@ $v = fn(string $file) => (string)@filemtime(dirname(__DIR__) . $file);
 <div class="kit-topbar">
     <div class="kit-container kit-topbar__inner">
         <span>Free consultation by phone or video call</span>
-        <span class="kit-topbar__sep" aria-hidden="true">|</span>
-        <a href="<?= e($config['client_login']) ?>">Client login</a>
+        <span class="kit-topbar__sep psp-topbar-login" aria-hidden="true">|</span>
+        <a class="psp-topbar-login" href="<?= e($config['client_login']) ?>">Client login</a>
     </div>
 </div>
 <header class="kit-header psp-header--flush">
@@ -68,6 +68,11 @@ $v = fn(string $file) => (string)@filemtime(dirname(__DIR__) . $file);
             </ul>
             <a class="kit-btn kit-btn--small kit-nav__cta" href="/build-your-own"<?= $cur('build') ?>>Build your own</a>
         </nav>
+        <a class="kit-logo psp-logo-box psp-client-box" href="<?= e($config['client_login']) ?>">
+            <span class="kit-logo__name">Client Area</span>
+            <span class="kit-logo__sub">Sign in</span>
+            <span class="psp-logo__line">Tokens<i aria-hidden="true">·</i>Dashboard</span>
+        </a>
     </div>
 </header>
 <main id="main">
