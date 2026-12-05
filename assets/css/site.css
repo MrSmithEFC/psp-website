@@ -1126,3 +1126,53 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-about-plan-wrap .psp-spark { opacity: .8; animation-play-state: running; }
 .psp-about-plan-wrap:hover .psp-circuit { opacity: .75; }
 @media (prefers-reduced-motion: reduce) { .psp-about-plan-wrap .psp-circuit__pulse { opacity: 0; } }
+
+/* ===== Light cards on cream (Mr Smith, 5 Dec 2026): a slightly deeper cream panel
+   (never white), light border, thin navy rule along the top, small line icon,
+   equal heights, and a gentle navy circuit glow on hover. ===== */
+.psp-light-grid { align-items: stretch; max-width: none; }
+.kit-grid--2.psp-light-grid { max-width: 1000px; margin: 0 auto; }
+.psp-light-card {
+  position: relative; display: flex; flex-direction: column;
+  padding: 28px 28px 26px;
+  background: #EDE6CF;
+  border: 1px solid rgba(36, 52, 79, .18); border-top: 3px solid #24344F;
+  border-radius: var(--kit-radius-small, 4px);
+  transition: border-color .4s ease, box-shadow .4s ease;
+}
+.kit-section--alt .psp-light-card { background: #F6F1E1; }
+.psp-light-card:hover { border-color: rgba(36, 52, 79, .35); border-top-color: #24344F; box-shadow: 0 10px 30px -14px rgba(36, 52, 79, .45); }
+.psp-light-card__title { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+.psp-light-card__icon { flex: 0 0 26px; width: 26px; height: 26px; stroke: #24344F; fill: none; stroke-width: 1.6; }
+.psp-light-card p { margin: 0; }
+/* the circuit, in faint navy instead of cream */
+.psp-light-card .psp-circuit { opacity: .0; transition: opacity .4s ease; }
+.psp-light-card:hover .psp-circuit { opacity: .55; }
+.psp-light-card .psp-circuit__trace { stroke: rgba(36, 52, 79, .14); }
+.psp-light-card .psp-circuit__pad { fill: #EDE6CF; stroke: rgba(36, 52, 79, .25); }
+.psp-light-card:hover .psp-circuit__pad { fill: rgba(36, 52, 79, .15); stroke: rgba(36, 52, 79, .4); }
+.psp-light-card .psp-circuit__pulse { stroke: rgba(36, 52, 79, .55); filter: drop-shadow(0 0 3px rgba(58, 82, 121, .5)); }
+.psp-light-card .psp-spark { display: none; }
+@media (max-width: 960px) { .kit-grid--4.psp-light-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .kit-grid--4.psp-light-grid, .kit-grid--2.psp-light-grid { grid-template-columns: 1fr; } }
+
+/* The five "How it works" steps: each step's words sit in a light card under its
+   numbered circle, matching the light cards on the About page. */
+.kit-steps { align-items: stretch; }
+@media (min-width: 961px) { .kit-step { display: flex; flex-direction: column; align-items: center; } }
+.kit-step > div {
+  flex: 1; width: 100%; box-sizing: border-box;
+  padding: 20px 16px 22px; margin-top: 6px;
+  background: #EDE6CF; border: 1px solid rgba(36, 52, 79, .18); border-top: 3px solid #24344F;
+  border-radius: var(--kit-radius-small, 4px);
+  transition: border-color .4s ease, box-shadow .4s ease;
+}
+.kit-section--alt .kit-step > div { background: #F6F1E1; }
+.kit-step > div:hover { border-color: rgba(36, 52, 79, .35); border-top-color: #24344F; box-shadow: 0 10px 30px -14px rgba(36, 52, 79, .45); }
+@media (max-width: 960px) {
+  .kit-step { display: grid; align-items: start; }
+  .kit-step > div { margin-top: 0; padding: 16px 16px 18px; }
+}
+@media (min-width: 961px) { .kit-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; } }
+.kit-step > div .kit-step__title { font-size: 20px; letter-spacing: .06em; hyphens: none; overflow-wrap: normal; word-break: normal; }
+@media (min-width: 961px) and (max-width: 1240px) { .kit-step > div .kit-step__title { font-size: 17px; letter-spacing: .04em; } .kit-step > div { padding-left: 10px; padding-right: 10px; } }

@@ -46,34 +46,49 @@ page_hero('About', 'The architect behind it', 'We design it properly first, then
 <section class="kit-section">
 <div class="kit-container">
     <?php section_head('Why it matters', 'One system, not a pile of subscriptions', ''); ?>
-    <div class="kit-grid kit-grid--2 psp-about-points">
-        <div>
-            <h3 class="kit-h3">Everything joined up</h3>
+    <div class="kit-grid kit-grid--2 psp-light-grid">
+        <article class="psp-light-card">
+            <h3 class="kit-h3 psp-light-card__title"><svg class="kit-icon psp-light-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 12h8M5 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>Everything joined up</h3>
             <p>When your website, bookings, payments, customer records and reports are designed together, information is entered once and appears everywhere it's needed. No copying between apps, and no figures that don't match.</p>
-        </div>
-        <div>
-            <h3 class="kit-h3">Built around you</h3>
+        </article>
+        <article class="psp-light-card">
+            <h3 class="kit-h3 psp-light-card__title"><svg class="kit-icon psp-light-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Built around you</h3>
             <p>Off-the-shelf tools make you work their way. A system designed for your business works your way, and can change when the way you work changes.</p>
-        </div>
-        <div>
-            <h3 class="kit-h3">Yours to keep</h3>
+        </article>
+        <article class="psp-light-card">
+            <h3 class="kit-h3 psp-light-card__title"><svg class="kit-icon psp-light-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg>Yours to keep</h3>
             <p>What we build for you is yours. You're not renting your own business back each month from a string of providers.</p>
-        </div>
-        <div>
-            <h3 class="kit-h3">Clear costs</h3>
+        </article>
+        <article class="psp-light-card">
+            <h3 class="kit-h3 psp-light-card__title"><svg class="kit-icon psp-light-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M7 15h4"/></svg>Clear costs</h3>
             <p>You see the plan and its cost in tokens before anything starts, and every token used afterwards, with a summary each evening. You only ever pay for time spent.</p>
-        </div>
+        </article>
     </div>
 </div>
 </section>
 
-<section class="kit-intro kit-section--alt">
-    <div class="kit-container kit-intro__inner">
-        <span class="kit-label">Our standards</span>
-        <h2 class="kit-h2">Planned, built, tested, supported</h2>
-        <?= wave() ?>
-        <p class="kit-intro__text">Paul designs every system and personally oversees every piece of work. Nothing is built until you've agreed the plan and its cost. Everything is tested on computers, tablets and phones before it goes live, and checked for speed, accessibility and security. Afterwards we stay with you: improving what we've built, adding new features when you need them, and keeping it running smoothly as your business grows.</p>
+<section class="kit-section kit-section--alt">
+<div class="kit-container">
+    <?php section_head('Our standards', 'Planned, built, tested, supported', 'Paul designs every system and personally oversees every piece of work.'); ?>
+    <div class="kit-grid kit-grid--4 psp-light-grid">
+        <article class="psp-light-card">
+            <h3 class="kit-h3 psp-light-card__title"><svg class="kit-icon psp-light-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg>Planned</h3>
+            <p>Nothing is built until you've agreed the plan and its cost, so you always know what you're getting.</p>
+        </article>
+        <article class="psp-light-card">
+            <h3 class="kit-h3 psp-light-card__title"><svg class="kit-icon psp-light-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M6 20V10l6-5 6 5v10M10 20v-5h4v5"/></svg>Built</h3>
+            <p>Built carefully to the plan, with your website, software and dashboard working as one.</p>
+        </article>
+        <article class="psp-light-card">
+            <h3 class="kit-h3 psp-light-card__title"><svg class="kit-icon psp-light-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l4 4 10-10"/><path d="M3 3h18v18H3z" opacity=".5"/></svg>Tested</h3>
+            <p>Tested on computers, tablets and phones before it goes live, and checked for speed, accessibility and security.</p>
+        </article>
+        <article class="psp-light-card">
+            <h3 class="kit-h3 psp-light-card__title"><svg class="kit-icon psp-light-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13a8 8 0 0 1 16 0M4 13v4h3v-5H4M20 13v4h-3v-5h3M17 17c0 2-2 3-5 3"/></svg>Supported</h3>
+            <p>We stay with you afterwards: improving what we've built and adding features as your business grows.</p>
+        </article>
     </div>
+</div>
 </section>
 
 <section class="kit-section">

@@ -78,7 +78,7 @@
     return svg;
   }
 
-  document.querySelectorAll('.psp-navy .kit-card:not(.psp-cream-card), .psp-logo-box, .psp-navy .kit-prices, .psp-about-plan-wrap').forEach(function (card) {
+  document.querySelectorAll('.psp-navy .kit-card:not(.psp-cream-card), .psp-logo-box, .psp-navy .kit-prices, .psp-about-plan-wrap, .psp-light-card').forEach(function (card) {
     card.classList.add('psp-charged');
     card.insertBefore(board(), card.firstChild);
     var spark = document.createElement('span');
