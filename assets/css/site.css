@@ -1114,3 +1114,15 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
   .psp-topbar-login { display: none; }
 }
 @media (max-width: 1439px) { .kit-page .kit-header a.kit-logo.psp-client-box { display: none; } }
+
+/* About: the blueprint drawing sits over a live circuit board (Mr Smith, 5 Dec 2026).
+   The current runs all the time here, not just on hover; it stays still for
+   visitors whose device asks for less motion. */
+.psp-about-plan-wrap { position: relative; border-radius: var(--kit-radius); overflow: hidden; background: radial-gradient(ellipse at 50% 0%, #3A5279 0%, #24344F 60%, #172338 100%); box-shadow: 0 18px 44px -18px rgba(23, 35, 56, .45); }
+.psp-about-plan-wrap .psp-about-plan { display: block; width: 100%; background: transparent; box-shadow: none; border-radius: 0; }
+.psp-about-plan-wrap .psp-circuit { opacity: .55; }
+.psp-about-plan-wrap .psp-circuit__pulse { opacity: .9; animation-play-state: running; }
+.psp-about-plan-wrap .psp-circuit__pad { fill: rgba(243, 238, 220, .18); stroke: rgba(255, 253, 246, .45); }
+.psp-about-plan-wrap .psp-spark { opacity: .8; animation-play-state: running; }
+.psp-about-plan-wrap:hover .psp-circuit { opacity: .75; }
+@media (prefers-reduced-motion: reduce) { .psp-about-plan-wrap .psp-circuit__pulse { opacity: 0; } }
