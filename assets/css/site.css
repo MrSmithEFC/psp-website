@@ -489,3 +489,11 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
   .psp-logo-box .kit-logo__name { font-size: 21px; }
   .kit-logo.psp-logo-box, .kit-page a.kit-logo.psp-logo-box { padding: 8px 16px 7px; }
 }
+
+/* Token packs box: circuit board behind it too (Mr Smith, 5 Dec 2026) */
+.psp-navy .kit-prices.psp-charged { position: relative; }
+.psp-navy .kit-prices.psp-charged:hover {
+  background: rgba(243, 238, 220, .10);
+  border-color: rgba(243, 238, 220, .58);
+  box-shadow: 0 0 0 1px rgba(243, 238, 220, .12), 0 0 40px -6px rgba(243, 238, 220, .42), 0 0 72px -12px rgba(140, 170, 220, .2);
+}
