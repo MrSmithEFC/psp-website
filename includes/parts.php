@@ -159,13 +159,13 @@ function photo_teaser(): void { ?>
         <div class="psp-mini">
             <div class="psp-mini__nav"><b>Amber Hair Studio</b><i>Home</i><i>Prices</i><i>Book</i></div>
             <div class="psp-mini__hero">
-                <div class="psp-mini__slot psp-mini__slot--hero"><img src="/assets/img/about.jpg" alt="" loading="lazy"><span>Photo</span></div>
+                <div class="psp-mini__slot psp-mini__slot--hero"><img src="/assets/img/teaser/salon-banner.jpg" alt="" loading="lazy"><span>Photo</span></div>
                 <div class="psp-mini__words"><strong>Look good, feel great</strong><small>Book your next appointment online</small><u>Book now</u></div>
             </div>
             <div class="psp-mini__row">
-                <div class="psp-mini__slot"><img src="/assets/img/websites.jpg" alt="" loading="lazy"><span>Photo</span></div>
-                <div class="psp-mini__slot"><img src="/assets/img/software.jpg" alt="" loading="lazy"><span>Photo</span></div>
-                <div class="psp-mini__slot"><img src="/assets/img/dashboards.jpg" alt="" loading="lazy"><span>Photo</span></div>
+                <div class="psp-mini__slot"><img src="/assets/img/teaser/salon-interior.jpg" alt="" loading="lazy"><span>Photo</span></div>
+                <div class="psp-mini__slot"><img src="/assets/img/teaser/salon-styling.jpg" alt="" loading="lazy"><span>Photo</span></div>
+                <div class="psp-mini__slot"><img src="/assets/img/teaser/salon-colour.jpg" alt="" loading="lazy"><span>Photo</span></div>
             </div>
         </div>
     </div>
@@ -175,6 +175,7 @@ function photo_teaser(): void { ?>
             <span class="psp-switch__track"><span class="psp-switch__knob"></span></span>
             <span class="psp-switch__text">Show photos</span>
         </button>
+        <p class="psp-teaser__real">See a real salon site we built: <a class="kit-text-link" href="https://amberandsilkhair.com" target="_blank" rel="noopener">Amber &amp; Silk<span class="kit-sr-only"> (opens in a new tab)</span></a></p>
     </div>
 </div>
 <?php }

@@ -1,0 +1,7 @@
+Salon photos for the home page photo switch demo.
+All from Pixabay (Pixabay Content License, free to use, no attribution required),
+reused from the hair and beauty example websites:
+salon-banner.jpg   = examples/images/04-02/home-hero.jpg
+salon-interior.jpg = examples/images/04-01/contact-interior.jpg
+salon-styling.jpg  = examples/images/04-03/cat-hair.jpg
+salon-colour.jpg   = examples/images/04-03/cat-colour.jpg
