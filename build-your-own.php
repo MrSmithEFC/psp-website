@@ -34,10 +34,11 @@ $consentText = "I own this website, or have the owner's permission, and I'm happ
     . "The preview and review are for me only and aren't published.";
 
 $chosen = example_lookup((string)($_POST['example'] ?? $_GET['example'] ?? ''));
+require_once __DIR__ . '/includes/lead-source.php';
 
 if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(16));
 $errors = [];
-$old = ['name' => '', 'business' => '', 'email' => '', 'phone' => '', 'site' => '', 'notes' => '', 'consent' => false];
+$old = ['name' => '', 'business' => '', 'email' => '', 'phone' => '', 'site' => '', 'notes' => '', 'heard_about' => '', 'consent' => false];
 
 // The page's script sends the form in the background and shows the preview on the page.
 $wantsJson = str_contains((string)($_SERVER['HTTP_ACCEPT'] ?? ''), 'application/json');
@@ -51,6 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'phone'    => trim((string)($_POST['phone'] ?? '')),
         'site'     => trim((string)($_POST['site'] ?? '')),
         'notes'    => trim((string)($_POST['notes'] ?? '')),
+        'heard_about' => (string)($_POST['heard_about'] ?? ''),
         'consent'  => ($_POST['consent'] ?? '') === 'yes',
     ];
     // Accept "mybusiness.co.uk" as well as a full address
@@ -102,6 +104,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'Notes'           => $old['notes'] ?: '-',
                 'Instant preview' => $preview ? 'Shown on the website (details below)' : ($previewNote ? 'Not shown: ' . $previewNote : 'Not shown (JavaScript off)'),
             ];
+            $source = lead_source_from_post($config['heard_about']);   // where they first came from
+            $rows += lead_source_rows($source);
             if ($preview) {
                 $rows['Their business name'] = $preview['business_name'];
                 $rows['Headline used'] = $preview['headline'];
@@ -284,6 +288,7 @@ page_hero('Build your own', 'See your project come together', 'Three simple step
                 <input type="hidden" name="example" id="psp-build-example" value="<?= e($chosen['code'] ?? '') ?>">
                 <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
                 <input type="hidden" name="t" value="<?= time() ?>">
+                <?php lead_source_fields(); ?>
                 <div class="psp-hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
                 <div class="kit-field">
                     <label class="kit-field__label" for="site">Your current website <span class="kit-req" aria-hidden="true">*</span></label>
@@ -309,6 +314,15 @@ page_hero('Build your own', 'See your project come together', 'Three simple step
                         <label class="kit-field__label" for="phone">Phone</label>
                         <input class="kit-input" id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" value="<?= e($old['phone']) ?>">
                     </div>
+                </div>
+                <div class="kit-field">
+                    <label class="kit-field__label" for="heard_about">How did you hear about us?</label>
+                    <select class="kit-select" id="heard_about" name="heard_about">
+                        <option value="">Choose one (optional)</option>
+                        <?php foreach ($config['heard_about'] as $hv): ?>
+                        <option<?= $old['heard_about'] === $hv ? ' selected' : '' ?>><?= e($hv) ?></option>
+                        <?php endforeach; ?>
+                    </select>
                 </div>
                 <div class="kit-field">
                     <label class="kit-field__label" for="notes">Anything else we should know?</label>
