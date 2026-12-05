@@ -1183,3 +1183,12 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-about-plan-wrap .psp-circuit__pad { fill: rgba(243, 238, 220, .3); stroke: rgba(255, 253, 246, .65); }
 .psp-about-plan-wrap .psp-circuit__pulse { opacity: 1; stroke: #FFFDF6; stroke-width: 2.4; filter: drop-shadow(0 0 4px rgba(248, 243, 226, .9)) drop-shadow(0 0 9px rgba(150, 185, 235, .7)); }
 @media (prefers-reduced-motion: reduce) { .psp-about-plan-wrap .psp-circuit__pulse { opacity: 0; } }
+
+/* About blueprint circuit, take 3 (Mr Smith, 5 Dec 2026): its own board across the
+   whole panel, routed between the drawing's boxes; steady pulses, no edge spark. */
+.psp-about-plan-wrap .psp-circuit, .psp-about-plan-wrap:hover .psp-circuit { opacity: 1; }
+.psp-about-plan-wrap .psp-circuit__trace { stroke: rgba(243, 238, 220, .24); stroke-width: 2; }
+.psp-about-plan-wrap .psp-circuit__pad,
+.psp-about-plan-wrap:hover .psp-circuit__pad { fill: #2C3F5E; stroke: rgba(255, 253, 246, .55); stroke-width: 2; }
+.psp-about-plan-wrap .psp-circuit__pulse { opacity: 1; animation-play-state: running; stroke: #FFFDF6; stroke-width: 3.5; stroke-dasharray: 4 96; filter: drop-shadow(0 0 5px rgba(248, 243, 226, .9)) drop-shadow(0 0 12px rgba(150, 185, 235, .75)); }
+@media (prefers-reduced-motion: reduce) { .psp-about-plan-wrap .psp-circuit__pulse { opacity: 0; animation: none; } }

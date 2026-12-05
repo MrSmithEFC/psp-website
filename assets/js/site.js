@@ -51,14 +51,32 @@
   ];
   var pads = [[120,140],[260,40],[70,260],[210,180],[330,230],[150,370],[290,300],[330,150],[110,290],[360,280],[180,90]];
 
-  function board() {
+  // A board of its own for the About blueprint (800 x 1000, same shape as the
+  // drawing). Traces run through the open spaces between the drawing's boxes.
+  var planTraces = [
+    'M0 100 H180 V240 H250',
+    'M240 0 V120 H150 V60',
+    'M560 0 V60 H620 V170 H560',
+    'M800 260 H620 V380 H520',
+    'M800 420 H720 V300',
+    'M0 420 H140 V500 H310',
+    'M800 520 H700 V500 H560',
+    'M0 900 H200 V720 H260',
+    'M800 780 H600 V720 H540',
+    'M400 1000 V880 H300 V860',
+    'M0 620 H60 V560 H100'
+  ];
+  var planPads = [[250,240],[180,240],[150,60],[560,170],[620,60],[520,380],[620,380],[720,300],[310,500],[140,500],[560,500],[260,720],[200,720],[540,720],[600,720],[300,860],[100,560]];
+
+  function board(tr, pd, w, h, r) {
+    tr = tr || traces; pd = pd || pads; w = w || 400; h = h || 400; r = r || '3.2';
     var svg = document.createElementNS(SVGNS, 'svg');
-    svg.setAttribute('viewBox', '0 0 400 400');
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
     svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
     svg.setAttribute('class', 'psp-circuit');
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('focusable', 'false');
-    traces.forEach(function (d, i) {
+    tr.forEach(function (d, i) {
       var base = document.createElementNS(SVGNS, 'path');
       base.setAttribute('d', d); base.setAttribute('class', 'psp-circuit__trace');
       svg.appendChild(base);
@@ -69,9 +87,9 @@
       pulse.style.animationDuration = (1.8 + (i % 3) * 0.5) + 's';
       svg.appendChild(pulse);
     });
-    pads.forEach(function (p) {
+    pd.forEach(function (p) {
       var c = document.createElementNS(SVGNS, 'circle');
-      c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); c.setAttribute('r', '3.2');
+      c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); c.setAttribute('r', r);
       c.setAttribute('class', 'psp-circuit__pad');
       svg.appendChild(c);
     });
@@ -80,6 +98,15 @@
 
   document.querySelectorAll('.psp-navy .kit-card:not(.psp-cream-card), .psp-logo-box, .psp-navy .kit-prices, .psp-about-plan-wrap, .psp-light-card').forEach(function (card) {
     card.classList.add('psp-charged');
+    if (card.classList.contains('psp-about-plan-wrap')) {
+      var plan = board(planTraces, planPads, 800, 1000, '5');
+      plan.querySelectorAll('.psp-circuit__pulse').forEach(function (el, i) {
+        el.style.animationDuration = (3.2 + (i % 4) * 0.7) + 's';
+        el.style.animationDelay = (i * -0.9) + 's';
+      });
+      card.insertBefore(plan, card.firstChild);
+      return; // no edge spark here: it looked like a flicker round the drawing
+    }
     card.insertBefore(board(), card.firstChild);
     var spark = document.createElement('span');
     spark.className = 'psp-spark';
