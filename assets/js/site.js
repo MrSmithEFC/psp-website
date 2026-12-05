@@ -254,3 +254,32 @@
     });
   });
 })();
+
+/* Drop-down menus: nudge each panel onto whole screen pixels, so the icons and
+   words inside are drawn crisply (a panel that starts half a pixel across makes
+   thin lines look as if pixels are missing). Mr Smith, 5 Dec 2026. */
+(function () {
+  var panels = document.querySelectorAll('.psp-mega');
+  if (!panels.length) return;
+  function snap() {
+    var wide = window.matchMedia('(min-width: 961px)').matches;
+    panels.forEach(function (el) {
+      el.style.marginLeft = ''; el.style.marginTop = '';
+      if (!wide) return;
+      var cs = getComputedStyle(el);
+      var ml = parseFloat(cs.marginLeft) || 0, mt = parseFloat(cs.marginTop) || 0;
+      var r = el.getBoundingClientRect();
+      var dx = Math.round(r.left) - r.left, dy = Math.round(r.top) - r.top;
+      if (dx) el.style.marginLeft = (ml + dx) + 'px';
+      if (dy) el.style.marginTop = (mt + dy) + 'px';
+    });
+  }
+  snap();
+  window.addEventListener('load', snap);
+  window.addEventListener('resize', snap);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(snap);
+  document.querySelectorAll('.kit-nav__item').forEach(function (li) {
+    li.addEventListener('pointerenter', snap);
+    li.addEventListener('focusin', snap);
+  });
+})();

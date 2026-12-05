@@ -7,17 +7,19 @@
  */
 function psp_menu_icon(string $k): string
 {
+    // Drawn on a 24 x 24 grid with 2px lines on whole-pixel positions, and shown
+    // at exactly 24 x 24, so every line lands on the screen's pixels (crisp).
     $paths = [
-        'web'   => '<rect x="3" y="4" width="18" height="14" rx="1.5"/><path d="M3 8h18M8 21h8M12 18v3"/>',
-        'code'  => '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
-        'dash'  => '<rect x="3" y="3" width="8" height="10" rx="1"/><rect x="13" y="3" width="8" height="6" rx="1"/><rect x="13" y="11" width="8" height="10" rx="1"/><rect x="3" y="15" width="8" height="6" rx="1"/>',
-        'pack'  => '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
-        'calc'  => '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 7h8M8.5 12h1M11.5 12h1M14.5 12h1M8.5 15.5h1M11.5 15.5h1M14.5 15.5h1M8.5 18h1M11.5 18h4"/>',
-        'coin'  => '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5"/><path d="M12 9.5v5M10.5 11h3"/>',
-        'steps' => '<path d="M4 20h4v-4h4v-4h4V8h4"/><circle cx="20" cy="5" r="1.5"/>',
-        'faq'   => '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
+        'web'   => '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 9h18M8 21h8M12 17v4"/>',
+        'code'  => '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+        'dash'  => '<rect x="3" y="3" width="7" height="8" rx="1"/><rect x="14" y="3" width="7" height="4" rx="1"/><rect x="14" y="11" width="7" height="10" rx="1"/><rect x="3" y="15" width="7" height="6" rx="1"/>',
+        'pack'  => '<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',
+        'calc'  => '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8v4H8zM9 14h.01M12 14h.01M15 14h.01M9 18h.01M12 18h.01M15 18h.01"/>',
+        'coin'  => '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>',
+        'steps' => '<path d="M3 20h5v-5h5v-5h5V5h3"/>',
+        'faq'   => '<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 1c0 2-3 2-3 4M12 18h.01"/>',
     ];
-    return '<span class="psp-mega__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+    return '<span class="psp-mega__ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" shape-rendering="geometricPrecision"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
         . ($paths[$k] ?? '') . '</g></svg></span>';
 }
 

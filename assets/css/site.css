@@ -1607,3 +1607,20 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .kit-page .kit-nav__list .psp-mega__main a.psp-mega__item:hover,
 .kit-page .kit-nav__list .psp-mega__main a.psp-mega__item:focus-visible { transform: none; }
 .psp-mega__main .psp-mega__item:hover .psp-mega__ic { box-shadow: inset 0 0 0 1.5px rgba(217, 188, 138, .9), inset 0 0 0 4px #24344F, inset 0 0 0 5px rgba(184, 147, 90, .5), 0 8px 18px -6px rgba(23, 35, 56, .65); }
+/* Icons: drawn at exactly 24 x 24 in the middle of an even-sized disc, so the
+   lines sit on whole screen pixels and look crisp (Mr Smith, 5 Dec 2026). A
+   lighter gold so the drawing stands out on the navy disc: 6.3 to 1. */
+.psp-mega__ic, .psp-mega__ic svg { box-sizing: border-box; }
+.psp-mega .psp-mega__ic { display: flex; align-items: center; justify-content: center; padding: 0; width: 52px; height: 52px; color: #D4B47E; }
+.psp-mega .psp-mega__ic svg { width: 24px; height: 24px; flex: 0 0 24px; }
+@media (min-width: 1181px) { .psp-mega .psp-mega__ic { width: 56px; height: 56px; } }
+@media (min-width: 1700px) { .psp-mega .psp-mega__ic { width: 60px; height: 60px; } }
+@media (max-width: 960px) { .psp-mega .psp-mega__ic { width: 44px; height: 44px; } }
+.psp-mega .psp-mega__side .psp-mega__ic { color: #D4B47E; }
+.psp-mega__main .psp-mega__item:hover .psp-mega__ic { color: #E6CFA3; }
+/* whole-pixel line heights so every row (and its icon) starts on a whole pixel */
+.psp-mega__label { line-height: 20px; }
+.psp-mega__name { line-height: 24px; }
+.psp-mega__line { line-height: 22px; }
+.psp-mega__foot { line-height: 22px; }
+@media (min-width: 1700px) { .psp-mega__line, .psp-mega__foot { line-height: 24px; } }
