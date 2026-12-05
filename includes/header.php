@@ -39,7 +39,7 @@ $v = fn(string $file) => (string)@filemtime(dirname(__DIR__) . $file);
         <button class="kit-menu-toggle" type="button" aria-expanded="false" aria-controls="kit-nav">
             <svg class="kit-icon kit-menu-toggle__open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="kit-icon kit-menu-toggle__close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg><span class="kit-sr-only">Menu</span>
         </button>
-        <a class="kit-logo" href="/" aria-label="<?= e($config['site_name']) ?>: home">
+        <a class="kit-logo psp-logo-box" href="/" aria-label="<?= e($config['site_name']) ?>: home">
             <span class="kit-logo__name">Paul Smith</span>
             <span class="kit-logo__sub">Publications</span>
         </a>

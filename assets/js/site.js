@@ -78,7 +78,7 @@
     return svg;
   }
 
-  document.querySelectorAll('.psp-navy .kit-card:not(.psp-cream-card)').forEach(function (card) {
+  document.querySelectorAll('.psp-navy .kit-card:not(.psp-cream-card), .psp-logo-box').forEach(function (card) {
     card.classList.add('psp-charged');
     card.insertBefore(board(), card.firstChild);
     var spark = document.createElement('span');

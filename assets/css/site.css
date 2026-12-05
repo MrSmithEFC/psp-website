@@ -458,3 +458,34 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-circuit__pulse { stroke: rgba(248, 243, 226, .7); stroke-width: 1.6; filter: drop-shadow(0 0 3px rgba(248, 243, 226, .45)); }
 .psp-charged:hover .psp-circuit__pad, .psp-charged:focus-within .psp-circuit__pad { fill: rgba(243, 238, 220, .2); stroke: rgba(255, 253, 246, .4); }
 .psp-spark { background: conic-gradient(from var(--psp-spin), transparent 0deg, transparent 305deg, rgba(150, 185, 235, .4) 335deg, rgba(255, 253, 246, .65) 355deg, transparent 360deg); }
+
+/* ==========================================================================
+   Logo in a navy box with the circuit board behind it (Mr Smith, 5 Dec 2026).
+   The circuit is drawn by site.js, the same as on the navy cards.
+   ========================================================================== */
+.kit-logo.psp-logo-box, .kit-page a.kit-logo.psp-logo-box {
+  position: relative;
+  padding: 12px 26px 11px;
+  border-radius: var(--kit-radius-small);
+  background: radial-gradient(ellipse at 50% 0%, #3A5279 0%, var(--kit-main) 60%, #1B2840 100%);
+  border: 1px solid rgba(243, 238, 220, .35);
+  color: var(--kit-on-main);
+  transition: box-shadow .4s ease, border-color .4s ease;
+}
+.psp-logo-box .kit-logo__name { color: var(--kit-on-main); text-shadow: 0 0 18px rgba(243, 238, 220, .25); font-size: 28px; }
+.psp-logo-box .kit-logo__sub { color: var(--kit-on-main-soft); }
+.psp-logo-box:hover, .psp-logo-box:focus-visible {
+  border-color: rgba(243, 238, 220, .58);
+  box-shadow: 0 0 0 1px rgba(243, 238, 220, .12), 0 0 30px -6px rgba(36, 52, 79, .55);
+}
+/* A slightly busier circuit for the small logo box: faint at rest, lit on hover */
+.psp-logo-box .psp-circuit { opacity: .3; }
+.psp-logo-box:hover .psp-circuit, .psp-logo-box:focus-visible .psp-circuit { opacity: .65; }
+@media (min-width: 961px) and (max-width: 1240px) {
+  .psp-logo-box .kit-logo__name { font-size: 23px; }
+  .kit-logo.psp-logo-box, .kit-page a.kit-logo.psp-logo-box { padding: 10px 18px 9px; }
+}
+@media (max-width: 960px) {
+  .psp-logo-box .kit-logo__name { font-size: 21px; }
+  .kit-logo.psp-logo-box, .kit-page a.kit-logo.psp-logo-box { padding: 8px 16px 7px; }
+}
