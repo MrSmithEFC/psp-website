@@ -69,7 +69,7 @@ page_hero('About', 'The architect behind it', 'We design it properly first, then
 
 <section class="kit-section kit-section--alt">
 <div class="kit-container">
-    <?php section_head('Our standards', 'Planned, built, tested, supported', 'Paul designs every system and personally oversees every piece of work.'); ?>
+    <?php section_head('Our standards', 'Planned, built, tested, supported', 'Every system is designed by Paul and built by our team, with Paul overseeing every stage from first plan to final check.'); ?>
     <div class="kit-grid kit-grid--4 psp-light-grid">
         <article class="psp-light-card">
             <h3 class="kit-h3 psp-light-card__title"><svg class="kit-icon psp-light-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg>Planned</h3>
