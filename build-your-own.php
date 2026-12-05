@@ -112,6 +112,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $rows['Headline used'] = $preview['headline'];
                 $rows['Intro used'] = $preview['intro'];
                 $rows['Services used'] = implode("\n", array_map(fn($sv) => $sv['title'] . ': ' . $sv['text'], $preview['services']));
+                $cat = $preview['business_category'] !== '' ? $preview['business_category'] . ' ' . ($categories[(int)$preview['business_category'] - 1][0] ?? '') : '-';
+                $rows['Their business'] = ($preview['business_type'] ?: '-') . "\nCategory: $cat\n" . ($preview['business_summary'] ?: '');
             }
             $text = "New \"Build your own\" request from the website\n\n";
             foreach ($rows as $k => $v) $text .= "$k: $v\n";
