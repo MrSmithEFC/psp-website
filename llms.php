@@ -11,7 +11,7 @@ $faq = require __DIR__ . '/includes/faq-data.php';
 $plain = fn(string $s) => html_entity_decode(strip_tags($s), ENT_QUOTES, 'UTF-8');
 
 echo "# {$config['site_name']}\n\n";
-echo "> {$config['site_name']} ({$config['short_name']}) is a UK business led by {$config['founder']}, a business systems architect. We design how a small or growing business should work, then build its website, software and dashboard to match, as one joined-up system the business owns, instead of a pile of separate subscriptions. Work is paid for in time tokens (1 token = 30 minutes of work).\n\n";
+echo "> {$config['site_name']} ({$config['short_name']}) is a UK business led by {$config['founder']}, a business systems architect. Working from how a small or growing business already runs, we build its website, software and dashboard around it, as one joined-up system the business owns, instead of a pile of separate subscriptions. Work is paid for in time tokens (1 token = 30 minutes of work).\n\n";
 echo "## Key facts\n\n";
 echo "- Based in the UK; works with businesses across the {$config['area_served']} by phone and video call\n";
 echo "- Services: websites, custom software, business dashboards, or all three planned together (The Package)\n";

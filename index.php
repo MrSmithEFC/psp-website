@@ -9,7 +9,7 @@ require __DIR__ . '/includes/header.php';
             <span class="kit-label">Paul Smith Publications</span>
             <h1 class="kit-h1" id="hero-title">Websites, software and dashboards, built around your business</h1>
             <?= wave() ?>
-            <p class="kit-hero__text">We design how your business should work, then build it, so you stop paying for tools that don't talk to each other.</p>
+            <p class="kit-hero__text">You know your business. We build the systems around it, so you stop paying for tools that don't talk to each other.</p>
             <div class="kit-btn-row">
                 <a class="kit-btn kit-btn--on-dark" href="/contact">Book a free consultation</a>
                 <a class="kit-btn kit-btn--outline-on-dark" href="#how">See how it works</a>

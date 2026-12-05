@@ -53,7 +53,7 @@ function psp_org_schema(array $config): array {
         'url' => $url . '/',
         'logo' => $url . '/assets/img/logo.png',
         'image' => $url . '/assets/img/og.jpg',
-        'description' => 'We design how your business should work, then build the website, software and dashboard to match, as one system you own. Work is paid for in simple time tokens.',
+        'description' => 'You know your business. We build the website, software and dashboard around it, as one system you own. Work is paid for in simple time tokens.',
         'slogan' => 'Websites, software and dashboards, built around your business',
         'email' => $config['email'],
         'founder' => ['@type' => 'Person', 'name' => $config['founder'], 'jobTitle' => $config['founder_role']],
