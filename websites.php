@@ -72,7 +72,7 @@ page_hero('Websites', 'A website that works as hard as you do', 'Fast, clear web
 
 <section class="kit-section">
 <div class="kit-container">
-    <?php section_head('Before and after', 'From tired to tidy', 'Drag the handle to see how a cluttered old website becomes a clear, modern one that wins enquiries.'); ?>
+    <?php section_head('Before and after', 'See the difference', 'Drag the handle to see a website brought up to date: clearer, easier to use and built to win enquiries.'); ?>
     <?php before_after(); ?>
 </div>
 </section>

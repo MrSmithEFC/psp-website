@@ -96,7 +96,7 @@ require __DIR__ . '/includes/header.php';
             <span class="kit-label">About</span>
             <h2 class="kit-h2">The architect behind it</h2>
             <?= wave() ?>
-            <p>Paul Smith Publications is led by Paul Smith, a systems architect. We see how a service is built and design yours properly before anything is written. Then we build it carefully, test it thoroughly and support it as your business grows.</p>
+            <p>Paul Smith Publications is led by Paul Smith, a systems architect. We see how a service is built and plan yours carefully before anything is built. Then we build it carefully, test it thoroughly and support it as your business grows.</p>
             <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn kit-btn--outline" href="/about">More about us</a><a class="kit-btn kit-btn--outline" href="/build-your-own">Build your own</a></div>
         </div>
     </div>

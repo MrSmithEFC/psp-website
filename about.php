@@ -12,7 +12,7 @@ page_hero('About', 'The architect behind it', 'We design it properly first, then
             <h2 class="kit-h2">The architecture of a business</h2>
             <?= wave() ?>
             <p>Paul Smith Publications is led by Paul Smith, a business systems architect. An architect doesn't start with bricks. He starts with how a building will be lived in, then draws the plan that makes it work. We do the same for businesses.</p>
-            <p>Before anything is built, we look at how your business really runs: how enquiries arrive, how bookings and orders are taken, who does what and when, where information is kept, and where time and money quietly leak away. From that, we design one joined-up system: your processes, tasks and schedules working together, rather than a collection of separate tools that never quite agree.</p>
+            <p>Before anything is built, we look at how your business really runs: how enquiries arrive, how bookings and orders are taken, who does what and when, where information is kept, and where time and money could be saved. From that, we design one joined-up system: your processes, tasks and schedules working together, rather than a collection of separate tools that never quite agree.</p>
             <p>We believe you have to understand something before you can build it well. Copying another business's tools is easy; designing a system that fits the way yours really works takes understanding. Only then do we build it. Your website, software and dashboard come from the same plan, so they fit together from day one and can grow as your business does.</p>
         </div>
     </div>
@@ -21,7 +21,7 @@ page_hero('About', 'The architect behind it', 'We design it properly first, then
 
 <section class="kit-section psp-navy">
 <div class="kit-container">
-    <?php section_head('What we do', 'Design first, then build', 'Most businesses end up with systems that grew by accident. We put that right in four stages.'); ?>
+    <?php section_head('What we do', 'Design first, then build', 'Most businesses add tools one at a time as they grow. We bring them together in four stages.'); ?>
     <div class="kit-grid kit-grid--4">
         <article class="kit-card">
             <h3 class="kit-h3 kit-card__title">Understand</h3>
