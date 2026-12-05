@@ -1327,3 +1327,12 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-navy .kit-icon, .psp-trust__list .kit-icon,
 .psp-navy .kit-details .kit-icon, .psp-calc__result .kit-icon { stroke: var(--psp-accent); }
 .psp-navy .kit-price__leader { border-color: var(--psp-accent); }
+/* How it works step boxes get the same faint navy circuit as the other light cards */
+.kit-step > div { position: relative; }
+.kit-step > div .psp-circuit { opacity: 0; transition: opacity .4s ease; }
+.kit-step > div:hover .psp-circuit { opacity: .55; }
+.kit-step > div .psp-circuit__trace { stroke: rgba(36, 52, 79, .14); }
+.kit-step > div .psp-circuit__pad { fill: #EDE6CF; stroke: rgba(36, 52, 79, .25); }
+.kit-step > div:hover .psp-circuit__pad { fill: rgba(36, 52, 79, .15); stroke: rgba(36, 52, 79, .4); }
+.kit-step > div .psp-circuit__pulse { stroke: rgba(36, 52, 79, .55); filter: drop-shadow(0 0 3px rgba(58, 82, 121, .5)); }
+.kit-step > div .psp-spark { display: none; }
