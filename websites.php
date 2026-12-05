@@ -27,7 +27,7 @@ page_hero('Websites', 'A website that works as hard as you do', 'Fast, clear web
             'Design in your own brand colours and style',
             'Pages that work properly on phones, tablets and computers',
             'Contact and booking forms that send straight to you',
-            'Search-engine basics, so people can find you',
+            'Set up to be found on Google and AI search',
             'Hosting and secure (SSL) set-up',
             'Simple ways to keep it up to date',
         ]); ?>
