@@ -1279,3 +1279,8 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
   }
   .psp-calc__mini strong { font-size: 1.6em; letter-spacing: .04em; }
 }
+/* trust strip: icons centred on the capital letters (Mr Smith, 5 Dec 2026) */
+.psp-trust__list li { line-height: 1; align-items: center; }
+.psp-trust__list li span { display: block; line-height: 1; padding-top: .12em; }
+.psp-trust__list .kit-icon { display: block; width: 20px; height: 20px; flex: 0 0 20px; }
+.psp-trust__list .kit-icon { width: 18px; height: 18px; flex-basis: 18px; transform: translateY(-.5px); }
