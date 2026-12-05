@@ -78,14 +78,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$errors) {
         if (!$spam && $wantsJson) {
             if (!build_preview_enabled()) {
-                $previewNote = 'Thanks! We\'ll make your preview by hand and email it to you.';
+                $previewNote = 'We\'re preparing your full preview.';
             } elseif (!build_preview_allowed((string)($_SERVER['REMOTE_ADDR'] ?? ''))) {
-                $previewNote = 'We\'ve made a lot of previews today, so we\'ll make yours by hand and email it to you.';
+                $previewNote = 'We\'re preparing your full preview.';
             } else {
                 @set_time_limit(120);
                 $r = build_preview($old['site'], $chosen['category']);
                 if ($r['ok']) $preview = $r['data'];
-                else $previewNote = $r['reason'] . ' We\'ll make your preview by hand and email it to you.';
+                else $previewNote = 'We\'re preparing your full preview.';
+                if (!$r['ok']) error_log('Build your own taster not shown: ' . $r['reason']);
             }
         }
         if (!$spam) {
@@ -102,7 +103,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'Current website' => $old['site'],
                 'Permission'      => "Yes: website, images and review. Ticked on $when from IP address " . ($_SERVER['REMOTE_ADDR'] ?? 'unknown') . ".\nWording agreed: \"$consentText\"",
                 'Notes'           => $old['notes'] ?: '-',
-                'Instant preview' => $preview ? 'Shown on the website (details below)' : ($previewNote ? 'Not shown: ' . $previewNote : 'Not shown (JavaScript off)'),
+                'Instant taster' => $preview ? 'Shown on the website (details below)' : 'Not shown (no API key yet, daily limit reached, site unreadable, or JavaScript off)',
             ];
             $source = lead_source_from_post($config['heard_about']);   // where they first came from
             $rows += lead_source_rows($source);
@@ -126,18 +127,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($sent) {
                 $first = $clean(explode(' ', $old['name'])[0]);
-                $msg = $preview
-                    ? "Thanks for building your project with Paul Smith Publications. We hope you enjoyed the quick preview. It's only a sketch: the real thing is built properly around your business. We'll be in touch within one working day to arrange your free consultation."
-                    : "Thanks for building your project with Paul Smith Publications. We'll take a look at your current website and put your own business into the example you chose, with your dashboard to match. We'll be in touch within one working day.";
+                // "Under review" email. The update email with the full preview and health check is sent later, from the dashboard, after Mr Smith approves it.
+                $msg = "Thanks for building your project with Paul Smith Publications. Your project is now under review: we're looking at your current website and putting your own business into the example you chose, with your dashboard to match. You'll hear from us within 24 hours with your full preview and your free website health check.";
                 $replyText = "Hi $first,\n\n$msg\n\nYour choices:\nExample: {$chosen['label']}\nYour website: {$old['site']}\n\nBest wishes,\nPaul Smith Publications\n{$config['email']} · {$config['phone_display']}\n";
                 $replyHtml = email_html(
-                    'Your project is on its way',
+                    'Your project is under review',
                     '<p style="margin:0 0 16px;">Hi ' . $h($first) . ',</p><p style="margin:0 0 16px;">' . $h($msg) . '</p><p style="margin:0 0 8px;">Your choices:</p>',
                     ['Example' => $chosen['label'], 'Your website' => $old['site']],
                     '<p style="margin:0;">Best wishes,<br><strong>Paul Smith Publications</strong></p>',
                     $config
                 );
-                send_email($config, $old['email'], 'Your project is on its way', $replyHtml, $replyText, $config['site_name'] . ' <' . $config['email'] . '>');
+                send_email($config, $old['email'], 'Your project is under review', $replyHtml, $replyText, $config['site_name'] . ' <' . $config['email'] . '>');
             } else {
                 $errors[] = 'Sorry, your request could not be sent just now. Please email us at ' . $config['email'] . ' or call ' . $config['phone_display'] . '.';
             }
@@ -284,7 +284,7 @@ page_hero('Build your own', 'See your project come together', 'Three simple step
         <div class="kit-panel">
             <h3 class="kit-h3 kit-panel__title">Your details</h3>
             <?php if (isset($_GET['sent'])): ?>
-            <div class="kit-info" role="status"><p class="kit-info__title">Thank you</p><p>We've got your request. We'll look at your website and be in touch within one working day. A confirmation is on its way to your inbox.</p></div>
+            <div class="kit-info" role="status"><p class="kit-info__title">Thank you</p><p>Your project is under review. Within 24 hours we'll email you your full preview and your free website health check. A confirmation is on its way to your inbox.</p></div>
             <?php endif; ?>
             <?php if ($errors): ?>
             <div class="kit-info kit-info--error" role="alert"><p class="kit-info__title">Please check the form</p><ul><?php foreach ($errors as $err): ?><li><?= e($err) ?></li><?php endforeach; ?></ul></div>
@@ -344,11 +344,10 @@ page_hero('Build your own', 'See your project come together', 'Three simple step
         <div class="kit-panel">
             <h3 class="kit-h3 kit-panel__title">What happens next</h3>
             <?php psp_list([
-                'We read the public pages of your current website: your words, services, prices and contact details.',
-                'We put them into the example website you picked, with your dashboard in the same colours.',
-                'We also check your current website against Google and AI search tools, and send you a free website health check: your scores and the top problems we found.',
-                'We send you a private link so you can see exactly how your business would look.',
-                'At your free consultation we go through the full findings with you and plan your project. No obligation.',
+                'Straight away: a quick taster of your home page in your chosen design.',
+                'Within 24 hours: we email you your full preview, with your website and dashboard, and a free website health check showing your Google and AI search scores and the top problems we found.',
+                'At your free consultation: we go through the full findings with you and plan your project. No obligation.',
+                'When you\'re ready: you buy tokens and we start building.',
             ]); ?>
         </div>
     </div>
@@ -360,7 +359,7 @@ page_hero('Build your own', 'See your project come together', 'Three simple step
         </div>
         <div class="kit-info" id="psp-build-message" role="status" hidden></div>
         <div id="psp-build-preview" hidden>
-            <?php section_head('Your preview', 'Your business, in its new look', 'A quick sketch of your home page using a few lines from your current website.'); ?>
+            <?php section_head('Your preview', 'Your business, in its new look', 'A quick taster of your home page, using a few lines from your current website.'); ?>
             <div class="psp-site" id="psp-site" aria-label="Preview of your home page">
                 <span class="psp-site__mark" aria-hidden="true">Preview</span>
                 <div class="psp-site__bar"><b id="psp-site-name"></b><span>Home</span><span>About</span><span>Services</span><span>Contact</span></div>
@@ -371,22 +370,9 @@ page_hero('Build your own', 'See your project come together', 'Three simple step
             <p class="psp-build-note psp-build-centre">Scroll up to step 2: your dashboard now carries your business name too.</p>
         </div>
         <div class="psp-build-full" id="psp-build-full" hidden>
-            <h3 class="kit-h3">What the full build includes</h3>
-            <p class="psp-build-note">The preview is a sketch. Your real website and dashboard are built properly, around your business:</p>
-            <?php psp_list([
-                'Your domain name, hosting and business email, set up and looked after',
-                'Every page written and laid out for you, not just the home page',
-                'Real photos of your work, or carefully chosen ones',
-                'Working forms, bookings and payments where you need them',
-                'Set up to be found on Google, with the right page titles and details',
-                'Tested on phones, tablets and computers',
-                'Your dashboard with your add-ons connected to your own contacts',
-                'Training, so you know how to use it, and support when you need it',
-            ]); ?>
             <div class="psp-build-journey">
-                <p><b>Your free website health check is on its way.</b> It gives your scores for Google and AI search and the top problems we found. These can all be fixed and improved.</p>
+                <p><b>We're preparing your full preview.</b> This is just a taster. We're now looking at your website properly. Within 24 hours we'll email you your full preview, with your website and dashboard, and your free website health check.</p>
             </div>
-            <div class="kit-btn-row"><a class="kit-btn" id="psp-build-journey" href="<?= e($config['buy_tokens_url']) ?>">Start your journey now</a><a class="kit-btn kit-btn--outline-on-dark" id="psp-build-consult" href="/contact">Book your free consultation</a></div>
         </div>
     </div>
 </div>

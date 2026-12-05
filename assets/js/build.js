@@ -225,11 +225,10 @@
           }
           if (res.preview) {
             renderPreview(res.preview);
-            message('<p class="kit-info__title">Thank you</p><p>Here is your quick preview. We\'ve also got your details and will be in touch within one working day.</p>');
+            message('<p class="kit-info__title">Thank you</p><p>Here is a quick taster of your home page. Your project is now under review.</p>');
           } else {
-            message('<p class="kit-info__title">Thank you</p><p>' + esc(res.note || 'We\'ve got your request.') + ' We\'ll be in touch within one working day.</p>');
+            message('<p class="kit-info__title">Thank you</p><p>Your project is now under review.</p>');
           }
-          d.getElementById('psp-build-consult').href = '/contact?example=' + encodeURIComponent(current);
           show('psp-build-full', true);
         })
         .catch(function () {
