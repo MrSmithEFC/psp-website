@@ -10,6 +10,7 @@ return [
     'client_login'   => 'https://tokens.paulsmithpublications.com',
     'budgets'        => ['Under £500', '£500 to £2,000', '£2,000 to £5,000', 'Over £5,000', 'Not sure yet'],
     'services'       => ['Websites', 'Software', 'Dashboards', 'Not sure yet'],
+    'heard_about'    => ['LinkedIn', 'Instagram', 'Facebook', 'Google', 'Recommendation', 'Other'],
     'token_packs'    => [
         ['tokens' => 1,  'price' => '£50',    'each' => null],
         ['tokens' => 10, 'price' => '£400',   'each' => '£40 each'],

@@ -190,3 +190,40 @@
     });
   });
 })();
+
+/* Where did this visitor first come from? ("first touch")
+   On the first page of a visit, note the ad tags (?utm_source=linkedin etc.), the site
+   that sent them and whether an ad click ID was present (only which network, never the ID).
+   Kept in sessionStorage, which empties when the tab closes; only sent to us if they send
+   an enquiry, as hidden fields. Skipped when the browser asks not to be tracked. */
+(function () {
+  var KEY = 'psp_first_touch';
+  var gpc = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1';
+  var store; try { store = window.sessionStorage; } catch (e) { store = null; }
+  if (gpc || !store) return;
+
+  var ft = null;
+  try { ft = JSON.parse(store.getItem(KEY) || 'null'); } catch (e) { ft = null; }
+  if (!ft) {
+    var q = new URLSearchParams(location.search), ref = '';
+    try {
+      if (document.referrer && new URL(document.referrer).host !== location.host) ref = document.referrer.split('#')[0].slice(0, 300);
+    } catch (e) {}
+    var click = q.has('gclid') || q.has('gbraid') || q.has('wbraid') ? 'google'
+      : q.has('fbclid') ? 'meta' : q.has('msclkid') ? 'microsoft'
+      : q.has('li_fat_id') ? 'linkedin' : q.has('ttclid') ? 'tiktok' : '';
+    var get = function (k) { return (q.get(k) || '').slice(0, 120); };
+    ft = {
+      source: get('utm_source'), medium: get('utm_medium'), campaign: get('utm_campaign'),
+      term: get('utm_term'), content: get('utm_content'), referrer: ref,
+      landing_page: location.pathname.slice(0, 300), first_seen_at: new Date().toISOString(), ad_click: click
+    };
+    try { store.setItem(KEY, JSON.stringify(ft)); } catch (e) {}
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-psp-ft]'), function (box) {
+    Object.keys(ft).forEach(function (k) {
+      var input = box.querySelector('input[name="ft_' + k + '"]');
+      if (input) input.value = ft[k] || '';
+    });
+  });
+})();

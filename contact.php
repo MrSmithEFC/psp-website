@@ -2,6 +2,7 @@
 session_start();
 $config = require __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/example-lookup.php';
+require_once __DIR__ . '/includes/lead-source.php';
 
 // Which example website sent them here (from ?example=NN-TT, then kept in a hidden field)
 $liked = example_lookup((string)($_POST['example'] ?? $_GET['example'] ?? ''));
@@ -11,7 +12,7 @@ if (empty($_SESSION['csrf'])) {
 }
 
 $errors = [];
-$old = ['name' => '', 'business' => '', 'email' => '', 'phone' => '', 'services' => $liked ? ['Websites'] : [], 'budget' => '', 'message' => ''];
+$old = ['name' => '', 'business' => '', 'email' => '', 'phone' => '', 'services' => $liked ? ['Websites'] : [], 'budget' => '', 'heard_about' => '', 'message' => ''];
 
 // Arriving from an example website's "Like this website?" button: /contact?example=01-01
 if ($liked) {
@@ -27,6 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'phone'    => trim((string)($_POST['phone'] ?? '')),
         'services' => array_values(array_intersect((array)($_POST['services'] ?? []), $config['services'])),
         'budget'   => (string)($_POST['budget'] ?? ''),
+        'heard_about' => (string)($_POST['heard_about'] ?? ''),
         'message'  => trim((string)($_POST['message'] ?? '')),
     ];
 
@@ -61,6 +63,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'Rough budget'  => $old['budget'] ?: '-',
             ];
             if ($liked) $rows['Example liked'] = $liked['label'];
+            $source = lead_source_from_post($config['heard_about']);   // where they first came from
+            $rows += lead_source_rows($source);
             $text = "New enquiry from the website\n\n";
             foreach ($rows as $k => $v) $text .= "$k: $v\n";
             $text .= "\nMessage:\n{$old['message']}\n";
@@ -85,7 +89,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     '<p style="margin:0 0 16px;">Hi ' . $h($first) . ',</p>'
                     . '<p style="margin:0 0 16px;">Thanks for getting in touch with Paul Smith Publications. We\'ve got your message and will reply within one working day to arrange your free consultation, by phone or video call, whichever suits you.</p>'
                     . '<p style="margin:0 0 8px;">Here\'s a copy of what you sent us:</p>',
-                    ['Interested in' => $rows['Interested in'], 'Message' => $old['message']],
+                    ['Interested in' => $old['services'] ? implode(', ', $old['services']) : '-', 'Message' => $old['message']],
                     '<p style="margin:0;">Best wishes,<br><strong>Paul Smith Publications</strong></p>',
                     $config
                 );
@@ -127,6 +131,7 @@ page_hero('Get in touch', 'Tell us what you need', 'Book a free consultation by 
             </div>
             <?php endif; ?>
             <form class="kit-form" method="post" action="/contact" novalidate>
+                <?php lead_source_fields(); ?>
                 <?php if ($liked): ?><input type="hidden" name="example" value="<?= e($liked['code']) ?>"><?php endif; ?>
                 <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
                 <input type="hidden" name="t" value="<?= time() ?>">
@@ -165,6 +170,15 @@ page_hero('Get in touch', 'Tell us what you need', 'Book a free consultation by 
                         <option value="">Choose one (optional)</option>
                         <?php foreach ($config['budgets'] as $b): ?>
                         <option<?= $old['budget'] === $b ? ' selected' : '' ?>><?= e($b) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="kit-field">
+                    <label class="kit-field__label" for="heard_about">How did you hear about us?</label>
+                    <select class="kit-select" id="heard_about" name="heard_about">
+                        <option value="">Choose one (optional)</option>
+                        <?php foreach ($config['heard_about'] as $hv): ?>
+                        <option<?= $old['heard_about'] === $hv ? ' selected' : '' ?>><?= e($hv) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
