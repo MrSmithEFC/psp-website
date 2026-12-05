@@ -997,3 +997,37 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
   .kit-nav__cta { margin-left: 20px; }
   .kit-nav__list { gap: 20px; }
 }
+
+/* Header fine-tuning (5 Dec 2026, round 2): text optically centred in the logo
+   block, roomier rule, and the block runs flush to the left edge of the page,
+   with the menu centred in the space and the button the same distance from the right. */
+.kit-logo.psp-logo-box, .kit-page a.kit-logo.psp-logo-box { padding: 13px 34px 20px; }
+.psp-logo-box .kit-logo__sub { margin-top: 8px; }
+.psp-logo__line { margin-top: 12px; padding-top: 10px; }
+@media (min-width: 961px) {
+  .psp-header--flush .kit-header__inner { max-width: none; padding-left: 0; padding-right: 40px; }
+  .psp-header--flush .kit-logo.psp-logo-box { border-left: 0; }
+  .psp-header--flush .kit-nav { margin-left: 40px; }
+  .psp-header--flush .kit-nav__list { flex: 0 1 720px; margin: 0 auto; }
+  .psp-header--flush .kit-nav__cta { margin-left: 40px; }
+}
+@media (min-width: 961px) and (max-width: 1240px) {
+  .kit-logo.psp-logo-box, .kit-page a.kit-logo.psp-logo-box { padding: 11px 22px 17px; }
+  .psp-header--flush .kit-header__inner { padding-right: 24px; }
+  .psp-header--flush .kit-nav { margin-left: 24px; }
+  .psp-header--flush .kit-nav__cta { margin-left: 20px; }
+}
+@media (max-width: 960px) {
+  .kit-logo.psp-logo-box, .kit-page a.kit-logo.psp-logo-box { padding: 10px 18px 15px; }
+  .psp-logo__line { margin-top: 9px; padding-top: 7px; }
+}
+.kit-page .psp-header--flush a.kit-logo.psp-logo-box { border-left: 0; }
+.kit-page .kit-nav__cta.kit-btn--small { font-size: 14px; }
+@media (min-width: 961px) and (max-width: 1240px) {
+  .psp-header--flush .kit-nav__list { gap: 14px; }
+  .psp-header--flush .kit-nav__list a, .kit-page .psp-header--flush .kit-nav__list a { font-size: 14px; letter-spacing: .08em; }
+  .kit-page .kit-nav__cta.kit-btn--small { font-size: 12px; }
+}
+@media (min-width: 961px) and (max-width: 1100px) {
+  .psp-header--flush .kit-nav__list a, .kit-page .psp-header--flush .kit-nav__list a { font-size: 12.5px; letter-spacing: .05em; }
+}
