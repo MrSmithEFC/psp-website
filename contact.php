@@ -7,6 +7,12 @@ require_once __DIR__ . '/includes/lead-source.php';
 // Which example website sent them here (from ?example=NN-TT, then kept in a hidden field)
 $liked = example_lookup((string)($_POST['example'] ?? $_GET['example'] ?? ''));
 
+// Arriving from the 404 page: /contact?from=404&missing=/the-address. Marked as a "404 enquiry".
+$from404 = (($_POST['from'] ?? $_GET['from'] ?? '') === '404');
+$missing = $from404 ? substr(preg_replace('/[^\x21-\x7E]/', '', (string)($_POST['missing'] ?? $_GET['missing'] ?? '')), 0, 200) : '';
+if ($missing !== '' && $missing[0] !== '/') $missing = '';
+$enquiryType = $from404 ? '404 enquiry' : ($liked ? 'Liked an example website' : 'General enquiry');
+
 if (empty($_SESSION['csrf'])) {
     $_SESSION['csrf'] = bin2hex(random_bytes(16));
 }
@@ -18,6 +24,9 @@ $old = ['name' => '', 'business' => '', 'email' => '', 'phone' => '', 'services'
 if ($liked) {
     $named = $liked['name'] !== 'Example ' . $liked['code'] ? " ({$liked['name']})" : '';
     $old['message'] = "I like example website {$liked['code']}$named and would like something like it for my business.\n\n";
+}
+if ($from404) {
+    $old['message'] = "I was looking for " . ($missing !== '' ? $missing : 'a page') . " on your website but couldn't find it. I was hoping to find:\n\n";
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -55,6 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $clean = fn(string $s) => str_replace(["\r", "\n"], ' ', $s);
             $h = fn(string $s) => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
             $rows = [
+                'Enquiry type'  => $enquiryType,      // also the lead "type" for the dashboard's Things to do
                 'Name'          => $old['name'],
                 'Business'      => $old['business'] ?: '-',
                 'Email'         => $old['email'],
@@ -63,6 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'Rough budget'  => $old['budget'] ?: '-',
             ];
             if ($liked) $rows['Example liked'] = $liked['label'];
+            if ($from404) $rows['Page not found'] = $missing !== '' ? $missing : '-';
             $source = lead_source_from_post($config['heard_about']);   // where they first came from
             $rows += lead_source_rows($source);
             $text = "New enquiry from the website\n\n";
@@ -75,7 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 '',
                 $config
             );
-            $subject = 'Website enquiry: ' . $clean($old['name']) . ($liked ? ' (liked example ' . $liked['code'] . ')' : '');
+            $subject = ($from404 ? '404 enquiry: ' : 'Website enquiry: ') . $clean($old['name']) . ($liked ? ' (liked example ' . $liked['code'] . ')' : '');
             $sent = send_email($config, $config['email'], $subject, $html, $text,
                 $clean($old['name']) . ' <' . $old['email'] . '>');
 
@@ -131,8 +142,17 @@ page_hero('Get in touch', 'Tell us what you need', 'Book a free consultation by 
                 <p class="psp-liked__text">Great choice. Tell us a little about your business and we'll show you how it can be yours.<?php if ($liked['url']): ?> <a class="kit-text-link" href="<?= e($liked['url']) ?>">Have another look</a><?php endif; ?></p>
             </div>
             <?php endif; ?>
+            <?php if ($from404 && !isset($_GET['sent'])): ?>
+            <div class="psp-liked" role="note">
+                <p class="psp-liked__label">Looking for something?</p>
+                <p class="psp-liked__name">We couldn't find that page</p>
+                <?php if ($missing !== ''): ?><p class="psp-liked__cat psp-liked__cat--path"><?= e($missing) ?></p><?php endif; ?>
+                <p class="psp-liked__text">Tell us what you hoped to find and we'll point you to it, or put it right.</p>
+            </div>
+            <?php endif; ?>
             <form class="kit-form" method="post" action="/contact" novalidate>
                 <?php lead_source_fields(); ?>
+                <?php if ($from404): ?><input type="hidden" name="from" value="404"><input type="hidden" name="missing" value="<?= e($missing) ?>"><?php endif; ?>
                 <?php if ($liked): ?><input type="hidden" name="example" value="<?= e($liked['code']) ?>"><?php endif; ?>
                 <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
                 <input type="hidden" name="t" value="<?= time() ?>">

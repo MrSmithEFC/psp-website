@@ -1,5 +1,7 @@
 <?php
 http_response_code(404);
+// The address they tried, passed to the contact form so the enquiry is marked as a 404 enquiry
+$missing = substr(preg_replace('/[^\x21-\x7E]/', '', parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/'), 0, 200);
 $page = ['title' => 'Page not found', 'description' => 'This page could not be found.', 'noindex' => true, 'nav' => ''];
 require __DIR__ . '/includes/header.php';
 ?>
@@ -16,11 +18,11 @@ require __DIR__ . '/includes/header.php';
                 <li><a href="/websites#examples">Example websites</a></li>
                 <li><a href="/build-your-own">Build your own</a></li>
                 <li><a href="/faq">Questions and answers</a></li>
-                <li><a href="/contact">Contact us</a></li>
+                <li><a href="/contact?from=404&amp;missing=<?= e(rawurlencode($missing)) ?>">Contact us</a></li>
             </ul>
             <div class="kit-btn-row">
                 <a class="kit-btn kit-btn--on-dark" href="/">Back to the home page</a>
-                <a class="kit-btn kit-btn--outline" href="/contact">Tell us what you were looking for</a>
+                <a class="kit-btn kit-btn--outline" href="/contact?from=404&amp;missing=<?= e(rawurlencode($missing)) ?>">Tell us what you were looking for</a>
             </div>
         </div>
     </div>
