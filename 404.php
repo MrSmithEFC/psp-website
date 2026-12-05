@@ -1,6 +1,6 @@
 <?php
 http_response_code(404);
-$page = ['title' => 'Page not found', 'description' => 'This page could not be found.', 'nav' => ''];
+$page = ['title' => 'Page not found', 'description' => 'This page could not be found.', 'noindex' => true, 'nav' => ''];
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="kit-404 psp-navy" aria-labelledby="nf-title">

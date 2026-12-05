@@ -83,20 +83,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $first = $clean(explode(' ', $old['name'])[0]);
                 $replyText = "Hi $first,\n\n"
                     . "Thanks for getting in touch with Paul Smith Publications. We've got your message and will reply within one working day to arrange your free consultation, by phone or video call, whichever suits you.\n\n"
-                    . "Best wishes,\nPaul Smith Publications\n{$config['email']} · {$config['phone_display']}\n";
+                    . "Best wishes,\n{$config['site_name']}\n{$config['email']}" . (!empty($config['show_phone']) ? " · {$config['phone_display']}" : '') . "\n";
                 $replyHtml = email_html(
                     'Thanks for getting in touch',
                     '<p style="margin:0 0 16px;">Hi ' . $h($first) . ',</p>'
                     . '<p style="margin:0 0 16px;">Thanks for getting in touch with Paul Smith Publications. We\'ve got your message and will reply within one working day to arrange your free consultation, by phone or video call, whichever suits you.</p>'
                     . '<p style="margin:0 0 8px;">Here\'s a copy of what you sent us:</p>',
                     ['Interested in' => $old['services'] ? implode(', ', $old['services']) : '-', 'Message' => $old['message']],
-                    '<p style="margin:0;">Best wishes,<br><strong>Paul Smith Publications</strong></p>',
+                    '<p style="margin:0;">Best wishes,<br><strong>' . e($config['site_name']) . '</strong></p>',
                     $config
                 );
                 send_email($config, $old['email'], 'Thanks for your enquiry', $replyHtml, $replyText,
                     $config['site_name'] . ' <' . $config['email'] . '>');
             } else {
-                $errors[] = 'Sorry, your message could not be sent just now. Please email us at ' . $config['email'] . ' or call ' . $config['phone_display'] . '.';
+                $errors[] = 'Sorry, your message could not be sent just now. Please email us at ' . $config['email'] . (!empty($config['show_phone']) ? ' or call ' . $config['phone_display'] : '') . '.';
             }
         }
         if (!$errors) {
@@ -108,7 +108,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$page = ['title' => 'Contact', 'description' => 'Book a free consultation by phone or video call.', 'nav' => 'contact'];
+$page = ['title' => 'Contact', 'description' => 'Book a free consultation by phone or video call with Paul Smith Publications. Tell us about your business and we will show you what is possible.', 'nav' => 'contact'];
 require __DIR__ . '/includes/header.php';
 page_hero('Get in touch', 'Tell us what you need', 'Book a free consultation by phone or video call. We\'ll reply within one working day.', 'hero.jpg');
 ?>
@@ -194,7 +194,7 @@ page_hero('Get in touch', 'Tell us what you need', 'Book a free consultation by 
             <h2 class="kit-h3 kit-panel__title">Prefer to talk?</h2>
             <ul class="kit-details">
                 <li><svg class="kit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg><div><span class="kit-details__label">Email</span><a class="kit-text-link" href="mailto:<?= e($config['email']) ?>"><?= e($config['email']) ?></a></div></li>
-                <li><svg class="kit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><span class="kit-details__label">Phone</span><a class="kit-text-link" href="tel:<?= e($config['phone_link']) ?>"><?= e($config['phone_display']) ?></a></div></li>
+                <?php if (!empty($config['show_phone'])): ?><li><svg class="kit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><span class="kit-details__label">Phone</span><a class="kit-text-link" href="tel:<?= e($config['phone_link']) ?>"><?= e($config['phone_display']) ?></a></div></li><?php endif; ?>
                 <li><svg class="kit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><span class="kit-details__label">Consultation</span>Your first consultation is free, by phone or video call, whichever suits you.</div></li>
             </ul>
         </div>

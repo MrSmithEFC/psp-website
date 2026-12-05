@@ -1,5 +1,5 @@
 <?php
-$page = ['title' => 'Dashboards', 'description' => 'One login for everything you run. Replace separate subscriptions with one place that is yours.', 'nav' => 'dashboards'];
+$page = ['title' => 'Dashboards', 'description' => 'One login for everything you run. A business dashboard built around you replaces separate subscriptions with one place that is yours to keep.', 'nav' => 'dashboards'];
 require __DIR__ . '/includes/header.php';
 page_hero('Dashboards', 'Everything you run, in one place', 'One login for everything you run. Replace separate subscriptions with one place that\'s yours.', 'dashboards.jpg');
 ?>

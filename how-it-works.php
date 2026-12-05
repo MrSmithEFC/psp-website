@@ -1,5 +1,5 @@
 <?php
-$page = ['title' => 'How it works', 'description' => 'From a free consultation to a written plan, tokens and work beginning.', 'nav' => 'how-it-works'];
+$page = ['title' => 'How it works', 'description' => 'Five simple steps from a free consultation to a written plan costed in tokens and work beginning. One token is 30 minutes of work.', 'nav' => 'how-it-works'];
 require __DIR__ . '/includes/header.php';
 page_hero('How it works', 'From first chat to first build', 'Five simple steps, and you can see where your money goes at every one.', 'hero.jpg');
 ?>
@@ -23,6 +23,7 @@ page_hero('How it works', 'From first chat to first build', 'Five simple steps, 
                 'Get a summary email every evening with what was done.',
                 'We\'ll let you know before you run low.',
             ]); ?>
+            <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn kit-btn--outline" href="/estimate">Estimate my project</a><a class="kit-btn kit-btn--outline" href="/faq">Questions and answers</a></div>
         </div>
         <div><?php token_prices($config); ?></div>
     </div>

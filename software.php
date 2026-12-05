@@ -1,5 +1,5 @@
 <?php
-$page = ['title' => 'Software', 'description' => 'Software built around the way your business works, plus our own products.', 'nav' => 'software'];
+$page = ['title' => 'Software', 'description' => 'Custom software built around the way your business works, from booking systems to internal tools, designed to join up with your website and dashboard.', 'nav' => 'software'];
 require __DIR__ . '/includes/header.php';
 page_hero('Software', 'Software shaped around your business', 'Not the other way round.', 'software.jpg');
 ?>

@@ -131,17 +131,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $first = $clean(explode(' ', $old['name'])[0]);
                 // "Under review" email. The update email with the full preview and health check is sent later, from the dashboard, after Mr Smith approves it.
                 $msg = "Thanks for building your project with Paul Smith Publications. Your project is now under review: we're looking at your current website and putting your own business into the example you chose, with your dashboard to match. You'll hear from us within 24 hours with your full preview and your free website health check.";
-                $replyText = "Hi $first,\n\n$msg\n\nYour choices:\nExample: {$chosen['label']}\nYour website: {$old['site']}\n\nBest wishes,\nPaul Smith Publications\n{$config['email']} · {$config['phone_display']}\n";
+                $replyText = "Hi $first,\n\n$msg\n\nYour choices:\nExample: {$chosen['label']}\nYour website: {$old['site']}\n\nBest wishes,\n{$config['site_name']}\n{$config['email']}" . (!empty($config['show_phone']) ? " · {$config['phone_display']}" : '') . "\n";
                 $replyHtml = email_html(
                     'Your project is under review',
                     '<p style="margin:0 0 16px;">Hi ' . $h($first) . ',</p><p style="margin:0 0 16px;">' . $h($msg) . '</p><p style="margin:0 0 8px;">Your choices:</p>',
                     ['Example' => $chosen['label'], 'Your website' => $old['site']],
-                    '<p style="margin:0;">Best wishes,<br><strong>Paul Smith Publications</strong></p>',
+                    '<p style="margin:0;">Best wishes,<br><strong>' . e($config['site_name']) . '</strong></p>',
                     $config
                 );
                 send_email($config, $old['email'], 'Your project is under review', $replyHtml, $replyText, $config['site_name'] . ' <' . $config['email'] . '>');
             } else {
-                $errors[] = 'Sorry, your request could not be sent just now. Please email us at ' . $config['email'] . ' or call ' . $config['phone_display'] . '.';
+                $errors[] = 'Sorry, your request could not be sent just now. Please email us at ' . $config['email'] . (!empty($config['show_phone']) ? ' or call ' . $config['phone_display'] : '') . '.';
             }
         }
         if (!$errors) {

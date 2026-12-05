@@ -1,5 +1,5 @@
 <?php
-$page = ['title' => 'The Package', 'description' => 'Your website, software and dashboard planned and built as one system.', 'nav' => 'package'];
+$page = ['title' => 'The Package', 'description' => 'Your website, software and dashboard planned and built as one joined-up system, with one plan, one costing and one point of contact.', 'nav' => 'package'];
 require __DIR__ . '/includes/header.php';
 page_hero('The Package', 'One plan. One system. One point of contact.', 'Your website, the software behind it and the dashboard you run it from, planned and built together.', 'package.jpg');
 ?>
@@ -48,7 +48,7 @@ page_hero('The Package', 'One plan. One system. One point of contact.', 'Your we
                 'One point of contact who understands how all of it fits.',
             ]); ?>
             <p>You can still start with one part and add the others later. We'll plan it so they join up when you do.</p>
-            <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn" href="/contact">Talk to us about the package</a><a class="kit-btn kit-btn--outline" href="/build-your-own">Build your own</a></div>
+            <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn" href="/contact">Talk to us about the package</a><a class="kit-btn kit-btn--outline" href="/build-your-own">Build your own</a><a class="kit-btn kit-btn--outline" href="/savings">See what you could save</a></div>
         </div>
     </div>
 </div>

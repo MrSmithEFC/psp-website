@@ -1,5 +1,5 @@
 <?php
-$page = ['title' => 'Websites', 'description' => 'Fast, clear websites that win you enquiries and are easy to keep up to date.', 'nav' => 'websites'];
+$page = ['title' => 'Websites', 'description' => 'Fast, clear websites that win you enquiries and are easy to keep up to date. Browse example websites for 25 kinds of business.', 'nav' => 'websites'];
 require __DIR__ . '/includes/header.php';
 page_hero('Websites', 'A website that works as hard as you do', 'Fast, clear websites that win you enquiries and are easy to keep up to date.', 'websites.jpg');
 ?>

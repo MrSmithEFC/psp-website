@@ -1192,3 +1192,90 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-about-plan-wrap:hover .psp-circuit__pad { fill: #2C3F5E; stroke: rgba(255, 253, 246, .55); stroke-width: 2; }
 .psp-about-plan-wrap .psp-circuit__pulse { opacity: 1; animation-play-state: running; stroke: #FFFDF6; stroke-width: 3.5; stroke-dasharray: 4 96; filter: drop-shadow(0 0 5px rgba(248, 243, 226, .9)) drop-shadow(0 0 12px rgba(150, 185, 235, .75)); }
 @media (prefers-reduced-motion: reduce) { .psp-about-plan-wrap .psp-circuit__pulse { opacity: 0; animation: none; } }
+
+/* ==========================================================================
+   Savings calculator, token estimator, FAQ and trust strip (5 Dec 2026)
+   ========================================================================== */
+.psp-calc { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.psp-calc__panel {
+  padding: 30px 30px 26px; background: #EDE6CF;
+  border: 1px solid rgba(36, 52, 79, .18); border-top: 3px solid #24344F; border-radius: var(--kit-radius);
+}
+.psp-calc__title { margin: 0 0 6px; }
+.psp-calc__hint { margin: 0 0 18px; font-size: .9em; opacity: .85; }
+.psp-calc__result {
+  position: sticky; top: 24px; padding: 32px 30px 28px; border-radius: var(--kit-radius);
+  background: radial-gradient(ellipse at 50% 0%, #3A5279 0%, #24344F 60%, #1B2840 100%);
+  color: #F3EEDC; box-shadow: 0 18px 44px -18px rgba(23, 35, 56, .5);
+}
+.psp-calc__label { margin: 0; font-family: Cinzel, Georgia, serif; letter-spacing: .22em; text-transform: uppercase; font-size: .78em; opacity: .85; }
+.psp-calc__big { margin: 6px 0 18px; font-family: Cinzel, Georgia, serif; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.1; text-shadow: 0 0 28px rgba(243, 238, 220, .25); }
+.psp-calc__unit { display: block; font-size: .32em; letter-spacing: .25em; text-transform: uppercase; opacity: .8; margin-top: 4px; }
+.psp-calc__rows { margin: 0 0 18px; border-top: 1px solid rgba(243, 238, 220, .25); }
+.psp-calc__rows div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(243, 238, 220, .25); }
+.psp-calc__rows dt { opacity: .85; }
+.psp-calc__rows dd { margin: 0; font-weight: 600; text-align: right; }
+.psp-calc__text { margin: 0 0 20px; }
+
+/* tool rows */
+.psp-tools { list-style: none; margin: 0; padding: 0; }
+.psp-tool { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 10px; border-bottom: 1px solid rgba(36, 52, 79, .14); border-radius: 2px; transition: background .25s ease; }
+.psp-tool:last-child { border-bottom: 0; }
+.psp-tool.is-on { background: rgba(36, 52, 79, .07); }
+.psp-tool__pick { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; flex: 1 1 auto; min-width: 0; }
+.psp-tool__pick input { width: 20px; height: 20px; margin-top: 3px; accent-color: #24344F; flex: 0 0 auto; }
+.psp-tool__name { display: block; font-weight: 600; }
+.psp-tool__eg { display: block; font-size: .85em; opacity: .75; }
+.psp-tool__cost { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; font-weight: 600; }
+.kit-page .psp-tool__input { width: 78px; padding: 6px 8px; text-align: right; background: #FBF8EE; }
+.psp-tool__per { font-weight: 400; font-size: .85em; opacity: .75; }
+
+/* estimator */
+.psp-est__q { border: 0; margin: 0 0 20px; padding: 0; }
+.psp-est__q .kit-field__label { display: block; margin-bottom: 8px; }
+.psp-est__opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 18px; }
+.psp-est__part { margin: 0 0 4px 0; padding: 18px 0 2px 18px; border-left: 3px solid rgba(36, 52, 79, .25); }
+.psp-est__part[hidden] { display: none; }
+.psp-est input[type="radio"], .psp-est input[type="checkbox"] { accent-color: #24344F; }
+
+@media (max-width: 900px) {
+  .psp-calc { grid-template-columns: 1fr; }
+  .psp-calc__result { position: static; }
+}
+@media (max-width: 520px) {
+  .psp-calc__panel { padding: 22px 16px; }
+  .psp-tool { flex-wrap: wrap; }
+  .psp-tool__cost { margin-left: 32px; }
+}
+
+/* FAQ: questions in Cinzel-free body text, groups in light panels */
+.psp-faq { border-top: 0; }
+.psp-faq .kit-faq__group { padding: 22px 28px 8px; background: #EDE6CF; border: 1px solid rgba(36, 52, 79, .18); border-top: 3px solid #24344F; border-radius: var(--kit-radius); }
+.psp-faq .kit-faq__group + .kit-faq__group { margin-top: 28px; }
+.psp-faq .kit-faq__item { border-bottom-color: rgba(36, 52, 79, .16); }
+.psp-faq .kit-faq__item:last-child { border-bottom: 0; }
+@media (max-width: 520px) { .psp-faq .kit-faq__group { padding: 18px 16px 4px; } }
+
+/* Trust strip above the footer, every page */
+.psp-trust { background: #EDE6CF; border-top: 1px solid rgba(36, 52, 79, .15); }
+.psp-trust__list { list-style: none; margin: 0 auto; padding-top: 18px; padding-bottom: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 44px; }
+.psp-trust__list li { display: flex; align-items: center; gap: 10px; font-family: Cinzel, Georgia, serif; font-size: .82em; letter-spacing: .16em; text-transform: uppercase; color: #24344F; }
+.psp-trust__list .kit-icon { width: 22px; height: 22px; stroke: #24344F; fill: none; stroke-width: 1.6; }
+@media (max-width: 600px) { .psp-trust__list { justify-content: flex-start; gap: 10px 24px; } .psp-trust__list li { flex: 1 1 40%; font-size: .74em; } }
+.psp-light-card .kit-btn { margin-top: 18px; }
+/* trust strip as a slim navy band so it stands apart from the cream footer */
+.psp-trust { background: radial-gradient(ellipse at 50% 0%, #3A5279 0%, #24344F 70%); border-top: 0; }
+.psp-trust__list li { color: #F3EEDC; }
+.psp-trust__list .kit-icon { stroke: #F3EEDC; }
+/* phone-only running total bar for the calculator and estimator */
+.psp-calc__mini { display: none; }
+@media (max-width: 900px) {
+  .psp-calc__mini:not([hidden]) {
+    display: flex; align-items: baseline; justify-content: center; gap: 8px;
+    position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50;
+    padding: 12px 16px; border-radius: var(--kit-radius); text-decoration: none;
+    background: #24344F; color: #F3EEDC; box-shadow: 0 10px 30px -8px rgba(23, 35, 56, .6);
+    font-family: Cinzel, Georgia, serif; letter-spacing: .12em; text-transform: uppercase; font-size: .8em;
+  }
+  .psp-calc__mini strong { font-size: 1.6em; letter-spacing: .04em; }
+}

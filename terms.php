@@ -1,5 +1,5 @@
 <?php
-$page = ['title' => 'Terms', 'description' => 'Terms for working with Paul Smith Publications.', 'nav' => ''];
+$page = ['title' => 'Terms', 'description' => 'Terms for working with Paul Smith Publications: consultations, written plans, tokens, estimates, refunds and ownership.', 'nav' => ''];
 require __DIR__ . '/includes/header.php';
 page_hero('Legal', 'Terms', 'How consultations, plans and tokens work when you work with us.');
 legal_page('These terms cover consultations, plans, tokens and ownership of the work we do for you.', [

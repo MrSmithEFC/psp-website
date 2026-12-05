@@ -2,6 +2,7 @@
 /** @var array $page  ['title' => ..., 'description' => ..., 'nav' => ...] */
 $config = require __DIR__ . '/config.php';
 require_once __DIR__ . '/parts.php';
+require_once __DIR__ . '/seo.php';
 $current = $page['nav'] ?? '';
 $cur = fn(string $key) => $current === $key ? ' aria-current="page"' : '';
 // Version stamp from each file's last change, so browsers and the host's cache
@@ -14,6 +15,7 @@ $v = fn(string $file) => (string)@filemtime(dirname(__DIR__) . $file);
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($page['title']) ?> | <?= e($config['site_name']) ?></title>
     <meta name="description" content="<?= e($page['description']) ?>">
+<?php seo_head($page, $config); ?>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
@@ -27,7 +29,7 @@ $v = fn(string $file) => (string)@filemtime(dirname(__DIR__) . $file);
     <script src="<?= e($js) ?>?v=<?= $v($js) ?>" defer></script>
 <?php endforeach; ?>
 </head>
-<body class="kit-page">
+<body class="kit-page" data-email="<?= e($config['email']) ?>">
 <div id="top"></div>
 <a class="kit-skip-link" href="#main">Skip to content</a>
 <div class="kit-topbar">
@@ -51,7 +53,7 @@ $v = fn(string $file) => (string)@filemtime(dirname(__DIR__) . $file);
             <ul class="kit-nav__list">
                 <li class="kit-nav__item"><a href="/"<?= $cur('home') ?>>Home</a></li>
                 <li class="kit-nav__item">
-                    <a href="/package"<?= in_array($current, ['websites', 'software', 'dashboards', 'package'], true) ? ' aria-current="page"' : '' ?>>Services</a>
+                    <a href="/package"<?= in_array($current, ['websites', 'software', 'dashboards', 'package', 'savings', 'estimate'], true) ? ' aria-current="page"' : '' ?>>Services</a>
                     <button type="button" class="kit-nav__sub-toggle" aria-expanded="false" aria-controls="kit-sub-services">
                         <svg class="kit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg><span class="kit-sr-only">Services menu</span>
                     </button>
@@ -60,9 +62,19 @@ $v = fn(string $file) => (string)@filemtime(dirname(__DIR__) . $file);
                         <li><a href="/software">Software</a></li>
                         <li><a href="/dashboards">Dashboards</a></li>
                         <li><a href="/package">The Package</a></li>
+                        <li><a href="/savings">Savings calculator</a></li>
+                        <li><a href="/estimate">Token estimator</a></li>
                     </ul>
                 </li>
-                <li class="kit-nav__item"><a href="/how-it-works"<?= $cur('how-it-works') ?>>How it works</a></li>
+                <li class="kit-nav__item"><a href="/how-it-works"<?= in_array($current, ['how-it-works', 'faq'], true) ? ' aria-current="page"' : '' ?>>How it works</a>
+                    <button type="button" class="kit-nav__sub-toggle" aria-expanded="false" aria-controls="kit-sub-how">
+                        <svg class="kit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg><span class="kit-sr-only">How it works menu</span>
+                    </button>
+                    <ul class="kit-nav__sub" id="kit-sub-how">
+                        <li><a href="/how-it-works">The five steps</a></li>
+                        <li><a href="/faq">Questions and answers</a></li>
+                    </ul>
+                </li>
                 <li class="kit-nav__item"><a href="/about"<?= $cur('about') ?>>About</a></li>
                 <li class="kit-nav__item"><a href="/contact"<?= $cur('contact') ?>>Contact</a></li>
             </ul>

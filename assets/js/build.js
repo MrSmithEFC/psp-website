@@ -233,7 +233,7 @@
         })
         .catch(function () {
           show('psp-build-working', false);
-          message('<p class="kit-info__title">Sorry</p><p>Something went wrong sending your request. Please try again, or email hello@paulsmithpublications.com.</p>', true);
+          message('<p class="kit-info__title">Sorry</p><p>Something went wrong sending your request. Please try again, or email us at ' + (document.body.getAttribute('data-email') || 'the address on our contact page') + '.</p>', true);
         })
         .then(function () { btn.disabled = false; });
     });

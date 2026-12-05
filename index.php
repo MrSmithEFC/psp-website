@@ -55,6 +55,24 @@ require __DIR__ . '/includes/header.php';
 </div>
 </section>
 
+<section class="kit-section kit-section--alt">
+<div class="kit-container">
+    <?php section_head('Try it for yourself', 'Two quick tools', 'See what your subscriptions really cost, and get a rough idea of what your project might need.'); ?>
+    <div class="kit-grid kit-grid--2 psp-light-grid">
+        <article class="psp-light-card">
+            <h3 class="kit-h3 psp-light-card__title"><svg class="kit-icon psp-light-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h6"/></svg>Savings calculator</h3>
+            <p>Tick the apps and subscriptions you pay for and see what they add up to each year, and what that money could build instead.</p>
+            <p><a class="kit-btn kit-btn--outline" href="/savings">Work out my savings</a></p>
+        </article>
+        <article class="psp-light-card">
+            <h3 class="kit-h3 psp-light-card__title"><svg class="kit-icon psp-light-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Token estimator</h3>
+            <p>Answer a few quick questions for a rough guide to the tokens your website, software or dashboard might need.</p>
+            <p><a class="kit-btn kit-btn--outline" href="/estimate">Estimate my project</a></p>
+        </article>
+    </div>
+</div>
+</section>
+
 <section class="kit-section psp-navy">
 <div class="kit-container">
     <div class="kit-split">
