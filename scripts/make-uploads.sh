@@ -11,6 +11,17 @@ mkdir -p "$OUT"
 HEAD=$(git rev-parse HEAD)
 BASE=${1:-$(cat "$OUT/.last-version" 2>/dev/null || true)}
 
+# Mr Smith's rule (5 Dec 2026): before replacing, move the previous files into
+# uploads/Archive with the date and version in the name. Only this site's own
+# three files are touched; other zips in uploads (sample sites) are left alone.
+ARCH="$OUT/Archive"; mkdir -p "$ARCH"
+PREV=$(cat "$OUT/.last-version" 2>/dev/null | cut -c1-7)
+STAMP=$(date '+%Y-%m-%d_%H%M')
+for f in psp-website-FULL-latest.zip psp-website-CHANGES-latest.zip WHAT-CHANGED.txt; do
+  [ -f "$OUT/$f" ] && mv "$OUT/$f" "$ARCH/${STAMP}_${PREV:-old}_${f/-latest/}"
+done
+echo "ARCHIVED_STAMP=${STAMP}_${PREV:-old}" > "$OUT/.last-archive"
+
 rm -f "$OUT/psp-website-FULL-latest.zip"
 git archive --format=zip -o "$OUT/psp-website-FULL-latest.zip" HEAD
 
