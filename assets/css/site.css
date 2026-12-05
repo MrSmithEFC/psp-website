@@ -1031,3 +1031,27 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 @media (min-width: 961px) and (max-width: 1100px) {
   .psp-header--flush .kit-nav__list a, .kit-page .psp-header--flush .kit-nav__list a { font-size: 12.5px; letter-spacing: .05em; }
 }
+
+/* Logo block, round 3 (Mr Smith, 5 Dec 2026): no cream may show anywhere around it.
+   Same flat navy as the top bar so the two read as one shape; no borders, rounding
+   or shadow; it reaches down over the header's bottom rule to meet the hero. */
+.kit-page .kit-header a.kit-logo.psp-logo-box {
+  background: var(--kit-main);
+  border: 0; border-radius: 0; box-shadow: none;
+  margin-top: 0; margin-bottom: -1px;   /* covers the header's 1px bottom line */
+  z-index: 2;
+}
+.kit-page .kit-header a.kit-logo.psp-logo-box:hover,
+.kit-page .kit-header a.kit-logo.psp-logo-box:focus-visible { box-shadow: none; }
+.kit-page .kit-header a.kit-logo.psp-logo-box:focus-visible { outline: 2px solid #F3EEDC; outline-offset: -4px; }
+.psp-logo-box .psp-spark { display: none; }
+/* Whole-pixel top bar height, so there is no blended seam row where the
+   top bar meets the logo block at any zoom level */
+.kit-topbar__inner { line-height: 24px; }
+/* Paint 3px of the same navy above and below the block, so that at any browser
+   zoom (125%, 150%...) a half-pixel edge falls inside solid navy, never on cream */
+.kit-page .kit-header a.kit-logo.psp-logo-box,
+.kit-page .kit-header a.kit-logo.psp-logo-box:hover,
+.kit-page .kit-header a.kit-logo.psp-logo-box:focus-visible {
+  box-shadow: 0 -3px 0 0 var(--kit-main), 0 3px 0 0 var(--kit-main);
+}
