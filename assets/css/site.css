@@ -1343,3 +1343,4 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-charged.kit-corners > .psp-circuit, .psp-charged.kit-corners > .psp-spark { clip-path: inset(0 round var(--kit-radius)); }
 .psp-navy .kit-corners__marks::before, .psp-navy .kit-corners__marks::after,
 .psp-examples-band .kit-corners__marks::before, .psp-examples-band .kit-corners__marks::after { border-color: var(--psp-accent); }
+.psp-teaser-link { margin-top: 32px; justify-content: center; }
