@@ -252,6 +252,15 @@ page_hero('Build your own', 'See your project come together', 'Three simple step
                             <p class="psp-tdash__title"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>This week</p>
                             <div class="psp-tdash__bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:52%"></i><i style="height:80%"></i><i style="height:95%"></i><i style="height:70%"></i><i style="height:30%"></i></div>
                         </div>
+                        <div class="psp-tdash__panel psp-tdash__panel--full">
+                            <p class="psp-tdash__title"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Where your leads come from</p>
+                            <p class="psp-tdash__sum">This month: <b>52 leads</b>, and <b>21</b> became clients</p>
+                            <ul class="psp-tdash__src">
+<?php foreach ([['Google search', 18, 7], ['Instagram', 11, 3], ['Recommendation', 9, 6], ['Facebook', 7, 2], ['AI search (ChatGPT and others)', 4, 2], ['LinkedIn', 3, 1]] as [$src, $n, $won]): ?>
+                                <li><span class="psp-tdash__src-name"><?= e($src) ?></span><span class="psp-tdash__src-track"><span class="psp-tdash__src-bar" style="width:<?= round($n / 18 * 100) ?>%"><b><?= $n ?></b></span></span><span class="psp-tdash__src-won"><?= $won ?> became client<?= $won === 1 ? '' : 's' ?></span></li>
+<?php endforeach; ?>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>

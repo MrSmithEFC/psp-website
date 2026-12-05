@@ -915,3 +915,18 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
   .psp-tdash__body { padding: 18px 16px; }
   .psp-tdash__head { padding: 14px 16px; }
 }
+
+/* Build your own dashboard preview: "Where your leads come from" (labels and numbers on every bar, no colour key needed) */
+.psp-tdash__panel--full { grid-column: 1 / -1; }
+.psp-tdash__sum { margin: -4px 0 12px; font-size: 14px; color: var(--t-soft); }
+.psp-tdash__sum b { color: var(--t-tx); }
+.psp-tdash__src { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.psp-tdash__src li { display: grid; grid-template-columns: 210px 1fr 130px; gap: 12px; align-items: center; font-size: 14px; }
+.psp-tdash__src-track { background: var(--t-pa); border-radius: 6px; height: 26px; overflow: hidden; }
+.psp-tdash__src-bar { display: flex; align-items: center; justify-content: flex-end; height: 100%; min-width: 30px; padding: 0 8px; border-radius: 6px; background: var(--t-pr); color: var(--t-on-pr); box-sizing: border-box; }
+.psp-tdash__src-bar b { font-weight: 600; font-size: 13px; }
+.psp-tdash__src-won { color: var(--t-soft); font-size: 13px; }
+@media (max-width: 820px) {
+  .psp-tdash__src li { grid-template-columns: 1fr auto; row-gap: 4px; }
+  .psp-tdash__src-track { grid-column: 1 / -1; grid-row: 2; }
+}
