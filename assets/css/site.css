@@ -561,7 +561,7 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-mini__nav b { margin-right: auto; font-family: var(--kit-font-heading); letter-spacing: .06em; color: #7A4E2D; }
 .psp-mini__nav i { font-style: normal; color: #6B6259; }
 .psp-mini__hero { position: relative; margin: 14px 16px; }
-.psp-mini__words { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; text-align: center; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .55); }
+.psp-mini__words { position: absolute; inset: 0 52% 0 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; text-align: center; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .55); }
 .psp-mini__words strong { font-family: var(--kit-font-heading); font-size: 18px; letter-spacing: .08em; }
 .psp-mini__words u { text-decoration: none; margin-top: 6px; padding: 4px 12px; background: #7A4E2D; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; text-shadow: none; }
 .psp-mini__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 16px; }
