@@ -1298,3 +1298,32 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-404-links a { color: #F3EEDC; font-family: Cinzel, Georgia, serif; letter-spacing: .14em; text-transform: uppercase; font-size: .85em; text-decoration: none; border-bottom: 1px solid rgba(243, 238, 220, .4); padding-bottom: 2px; }
 .psp-404-links a:hover, .psp-404-links a:focus-visible { border-bottom-color: #F3EEDC; }
 .psp-liked__cat--path { text-transform: none; letter-spacing: .04em; font-size: 15px; }
+
+/* ==========================================================================
+   ACCENT COLOUR: antique brass gold (Mr Smith's choice, 5 Dec 2026).
+   To change it or take it away, edit --psp-accent here (or delete this block).
+   ========================================================================== */
+:root {
+  --psp-accent: #B8935A;        /* antique brass gold */
+  --psp-accent-hover: #CBA874;  /* a touch lighter when pointed at */
+  --psp-on-accent: #172338;     /* dark navy words on gold: 5.5 to 1 */
+}
+/* Main (filled) buttons, everywhere */
+.kit-page .kit-btn:not(.kit-btn--outline):not(.kit-btn--outline-on-dark),
+.kit-page a.kit-btn:not(.kit-btn--outline):not(.kit-btn--outline-on-dark),
+.kit-page .kit-btn--on-dark, .kit-page a.kit-btn--on-dark {
+  background: var(--psp-accent); border-color: var(--psp-accent); color: var(--psp-on-accent);
+}
+.kit-page .kit-btn:not(.kit-btn--outline):not(.kit-btn--outline-on-dark):hover,
+.kit-page a.kit-btn:not(.kit-btn--outline):not(.kit-btn--outline-on-dark):hover,
+.kit-page .kit-btn--on-dark:hover, .kit-page a.kit-btn--on-dark:hover {
+  background: var(--psp-accent-hover); border-color: var(--psp-accent-hover); color: var(--psp-on-accent);
+}
+/* Wavy dividers, link underlines and card corners */
+.kit-wave, .kit-wave--on-dark { color: var(--psp-accent); }
+.kit-text-link, .kit-page a.kit-text-link { border-bottom-color: var(--psp-accent); }
+.kit-corners__marks::before, .kit-corners__marks::after { border-color: var(--psp-accent); }
+/* Small icons: gold on navy only (on cream they stay navy, gold is too faint there) */
+.psp-navy .kit-icon, .psp-trust__list .kit-icon,
+.psp-navy .kit-details .kit-icon, .psp-calc__result .kit-icon { stroke: var(--psp-accent); }
+.psp-navy .kit-price__leader { border-color: var(--psp-accent); }
