@@ -1176,3 +1176,10 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 @media (min-width: 961px) { .kit-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; } }
 .kit-step > div .kit-step__title { font-size: 20px; letter-spacing: .06em; hyphens: none; overflow-wrap: normal; word-break: normal; }
 @media (min-width: 961px) and (max-width: 1240px) { .kit-step > div .kit-step__title { font-size: 17px; letter-spacing: .04em; } .kit-step > div { padding-left: 10px; padding-right: 10px; } }
+/* About blueprint circuit: turned up a couple of notches (Mr Smith, 5 Dec 2026) */
+.psp-about-plan-wrap .psp-circuit { opacity: .9; }
+.psp-about-plan-wrap:hover .psp-circuit { opacity: 1; }
+.psp-about-plan-wrap .psp-circuit__trace { stroke: rgba(243, 238, 220, .3); stroke-width: 1.6; }
+.psp-about-plan-wrap .psp-circuit__pad { fill: rgba(243, 238, 220, .3); stroke: rgba(255, 253, 246, .65); }
+.psp-about-plan-wrap .psp-circuit__pulse { opacity: 1; stroke: #FFFDF6; stroke-width: 2.4; filter: drop-shadow(0 0 4px rgba(248, 243, 226, .9)) drop-shadow(0 0 9px rgba(150, 185, 235, .7)); }
+@media (prefers-reduced-motion: reduce) { .psp-about-plan-wrap .psp-circuit__pulse { opacity: 0; } }
