@@ -47,6 +47,7 @@ page_hero('Websites', 'A website that works as hard as you do', 'Fast, clear web
 <div class="kit-container">
     <?php section_head('Website examples', 'A website for every kind of business', 'Here are some of the businesses we build for, and what a website could do for each of them. Every site is planned around your own customers, so these are starting points, not templates.'); ?>
     <div class="kit-grid kit-grid--3 psp-examples">
+        <?php $example_slugs = require __DIR__ . '/includes/example-links.php'; ?>
         <?php foreach (require __DIR__ . '/includes/examples.php' as $i => [$type, $line, $features]): ?>
         <article class="kit-card kit-corners psp-example">
             <span class="kit-corners__marks" aria-hidden="true"></span>
@@ -54,6 +55,9 @@ page_hero('Websites', 'A website that works as hard as you do', 'Fast, clear web
             <h3 class="kit-h3 kit-card__title"><?= e($type) ?></h3>
             <p class="psp-example__line"><?= e($line) ?></p>
             <?php psp_list($features); ?>
+            <?php if (!empty($example_slugs[$i])): ?>
+            <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn" href="/examples/<?= e($example_slugs[$i]) ?>/">See example websites<span class="kit-sr-only"> for <?= e($type) ?></span></a></div>
+            <?php endif; ?>
         </article>
         <?php endforeach; ?>
         <article class="kit-card psp-example psp-example--invite psp-cream-card">
