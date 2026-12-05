@@ -1347,3 +1347,123 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 
 /* Home photo switch: link to a real salon site we built */
 .psp-teaser__real { margin: 4px 0 0; font-size: 15px; color: inherit; opacity: .9; }
+
+/* ==========================================================================
+   Drop-down menus, design A (Mr Smith, 5 Dec 2026): a cream side with an icon,
+   name and one line per page, and a slate navy side with the free tools and a
+   gold "Book a consultation" button. Built by includes/menu.php.
+   Contrast: navy #24344F words on the cream panel 12.3 to 1, grey-blue lines
+   7.9 to 1; cream words on navy 10.8 to 1; navy words on the gold button 5.5 to 1.
+   Gold is used on the navy side only (icons, labels, zigzag), never on cream.
+   ========================================================================== */
+.kit-page .kit-nav__sub.psp-mega { padding: 0; min-width: 0; border-radius: 3px; overflow: hidden; }
+.psp-mega__list { list-style: none; margin: 0; padding: 0; }
+.kit-page .kit-nav__list .psp-mega a.psp-mega__item {
+  display: flex; gap: 14px; align-items: flex-start; padding: 12px 14px; border: 0; border-radius: 3px;
+  letter-spacing: 0; text-transform: none; white-space: normal; color: #172338; font-size: 16px;
+  transition: background-color .25s ease;
+}
+.psp-mega__name { display: block; font-family: var(--kit-font-heading); font-size: 13.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; }
+.psp-mega__line { display: block; font-size: 13px; line-height: 1.45; margin-top: 3px; color: #44506A; }
+.psp-mega__ic {
+  flex: 0 0 auto; width: 40px; height: 40px; padding: 9px; box-sizing: border-box; border-radius: 50%;
+  border: 1px solid #24344F; color: #24344F; transition: background-color .25s ease, color .25s ease, transform .25s ease;
+}
+.psp-mega__ic svg { display: block; width: 100%; height: 100%; }
+.psp-mega__label { font-family: var(--kit-font-heading); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; margin: 0 14px 8px; color: #24344F; }
+.psp-mega__zig { display: block; width: 120px; height: 8px; margin: 0 14px 12px; color: #24344F; }
+.kit-page .kit-nav__list .psp-mega a.psp-mega__item:hover,
+.kit-page .kit-nav__list .psp-mega a.psp-mega__item:focus-visible { background: var(--kit-page-bg); }
+.psp-mega__item:hover .psp-mega__ic, .psp-mega__item:focus-visible .psp-mega__ic { background: #24344F; color: #F3EEDC; transform: scale(1.06); }
+
+/* The navy side */
+.psp-mega__side { background: #24344F; color: #F3EEDC; padding: 24px 18px 22px; }
+.psp-mega__side .psp-mega__label, .psp-mega__side .psp-mega__zig { color: var(--psp-accent); }
+.kit-page .kit-nav__list .psp-mega__side a.psp-mega__item { color: #F3EEDC; }
+.psp-mega__side .psp-mega__line { color: rgba(243, 238, 220, .8); }
+.psp-mega__side .psp-mega__ic { border-color: var(--psp-accent); color: var(--psp-accent); }
+.kit-page .kit-nav__list .psp-mega__side a.psp-mega__item:hover,
+.kit-page .kit-nav__list .psp-mega__side a.psp-mega__item:focus-visible { background: rgba(243, 238, 220, .07); }
+.psp-mega__side .psp-mega__item:hover .psp-mega__ic, .psp-mega__side .psp-mega__item:focus-visible .psp-mega__ic { background: var(--psp-accent); color: #172338; }
+.psp-mega__foot { margin: 14px 14px 0; padding-top: 14px; border-top: 1px solid rgba(243, 238, 220, .25); font-size: 13px; line-height: 1.5; color: rgba(243, 238, 220, .8); }
+.psp-mega__list + .psp-mega__foot { margin-top: 14px; }
+.psp-mega__side > .psp-mega__foot:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.psp-mega__more { margin: 10px 6px 0; font-size: 13px; color: #44506A; }
+.kit-page .kit-nav__list .psp-mega__more a { display: inline; padding: 0; font-size: 13px; letter-spacing: 0; text-transform: none; white-space: normal; color: #24344F; font-weight: 600; border-bottom: 1px solid #24344F; }
+.kit-page .kit-nav__list .psp-mega__more a::before, .kit-page .kit-nav__list .psp-mega__more a::after { display: none; }
+.kit-page .kit-nav__list .psp-mega a.psp-mega__btn { margin: 12px 14px 0; display: inline-flex; font-size: 11px; letter-spacing: .16em; padding: 9px 16px; white-space: nowrap; }
+
+/* Desktops: a floating panel that fades and drops in */
+@media (min-width: 961px) {
+  .kit-page .kit-nav__sub.psp-mega {
+    display: grid; visibility: hidden; opacity: 0; transform: translate(-30%, 8px);
+    left: 50%; top: calc(100% + 12px); width: 440px; grid-template-columns: minmax(0, 1fr);
+    background: #FFFDF6; border: 1px solid #D6CDB2; box-shadow: 0 24px 60px -18px rgba(23, 35, 56, .45);
+    transition: opacity .22s ease, transform .22s ease, visibility 0s linear .22s;
+  }
+  .kit-page .kit-nav__sub.psp-mega--wide { width: 780px; grid-template-columns: minmax(0, 1fr) 290px; transform: translate(-38%, 8px); }
+  .kit-nav__item--open > .psp-mega,
+  .kit-page .kit-nav__item:focus-within > .psp-mega { visibility: visible; opacity: 1; transform: translate(-30%, 0); transition-delay: 0s; }
+  .kit-page .kit-nav__item--open > .psp-mega--wide,
+  .kit-page .kit-nav__item:focus-within > .psp-mega--wide { transform: translate(-38%, 0); }
+  .psp-mega__main { padding: 24px 18px 20px; }
+  .psp-mega--wide .psp-mega__main .psp-mega__list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 6px; }
+  /* an invisible bridge so the panel stays open while the pointer moves down to it */
+  .psp-mega::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+  .kit-page .kit-nav__sub.psp-mega { overflow: visible; }
+  .psp-mega--wide .psp-mega__side { border-radius: 0 3px 3px 0; }
+  /* the small panel (How it works): the navy part is a strip along the bottom */
+  .psp-mega:not(.psp-mega--wide) .psp-mega__side { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 0 0 3px 3px; }
+  .psp-mega:not(.psp-mega--wide) .psp-mega__foot { margin: 0 0 0 14px; flex: 1; }
+  .kit-page .kit-nav__list .psp-mega:not(.psp-mega--wide) a.psp-mega__btn { margin: 0; }
+  .psp-mega__more { margin: 14px 14px 0; padding-top: 14px; border-top: 1px solid #D6CDB2; font-size: 13px; color: #44506A; }
+}
+@media (min-width: 961px) and (hover: hover) {
+  .kit-page .kit-nav__item:hover > .psp-mega { visibility: visible; opacity: 1; transform: translate(-30%, 0); transition-delay: 0s; }
+  .kit-page .kit-nav__item:hover > .psp-mega--wide { transform: translate(-38%, 0); }
+}
+/* Smaller desktops and tablets on their side: keep the wide panel on screen */
+@media (min-width: 961px) and (max-width: 1180px) {
+  .kit-page .kit-nav__sub.psp-mega--wide { width: 700px; grid-template-columns: minmax(0, 1fr) 250px; transform: translate(-30%, 8px); }
+  .kit-page .kit-nav__item--open > .psp-mega--wide,
+  .kit-page .kit-nav__item:focus-within > .psp-mega--wide { transform: translate(-30%, 0); }
+}
+@media (min-width: 961px) and (max-width: 1180px) and (hover: hover) {
+  .kit-page .kit-nav__item:hover > .psp-mega--wide { transform: translate(-30%, 0); }
+}
+
+/* Phones and tablets: the same icons and lines, stacked, with the navy box below */
+@media (max-width: 960px) {
+  .kit-page .kit-nav__sub.psp-mega { border-left: 0; padding: 0; margin: 0 0 14px; }
+  .psp-mega__main > .psp-mega__label, .psp-mega__main > .psp-mega__zig { display: none; }
+  .kit-page .kit-nav__list .psp-mega a.psp-mega__item { padding: 10px 6px; }
+  .psp-mega__ic { width: 36px; height: 36px; padding: 8px; }
+  .psp-mega__side { margin-top: 8px; padding: 18px 12px 18px; border-radius: 3px; }
+}
+
+/* Main menu words (Mr Smith, 5 Dec 2026: "jazz them up a little"): a thin navy
+   line grows out from the middle when pointed at, with a small diamond at its
+   centre; the page you are on keeps the line. The arrow turns as a menu opens. */
+@media (min-width: 961px) {
+  .kit-page .kit-nav__list > li > a { position: relative; border-bottom-color: transparent; transition: color .25s ease, letter-spacing .3s ease; }
+  .kit-page .kit-nav__list > li > a:hover, .kit-page .kit-nav__list > li > a[aria-current="page"] { border-bottom-color: transparent; }
+  .kit-nav__list > li > a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1.5px; background: #24344F;
+    transform: scaleX(0); transform-origin: center; transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+  }
+  .kit-nav__list > li > a::before {
+    content: ""; position: absolute; left: 50%; bottom: -5px; width: 7px; height: 7px; margin-left: -3.5px;
+    background: #F3EEDC; border: 1.5px solid #24344F; box-sizing: border-box;
+    transform: rotate(45deg) scale(0); transition: transform .3s ease .08s;
+  }
+  .kit-nav__list > li > a:hover::after, .kit-nav__list > li > a:focus-visible::after,
+  .kit-nav__list > li > a[aria-current="page"]::after,
+  .kit-nav__item:hover > a::after, .kit-nav__item--open > a::after { transform: scaleX(1); }
+  .kit-nav__list > li > a:hover::before, .kit-nav__list > li > a:focus-visible::before,
+  .kit-nav__list > li > a[aria-current="page"]::before,
+  .kit-nav__item:hover > a::before, .kit-nav__item--open > a::before { transform: rotate(45deg) scale(1); }
+  .kit-nav__item:hover > .kit-nav__sub-toggle .kit-icon { transform: rotate(180deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kit-page .kit-nav__sub.psp-mega, .kit-nav__list > li > a::after, .kit-nav__list > li > a::before { transition: none; }
+}

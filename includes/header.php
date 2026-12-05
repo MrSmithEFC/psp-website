@@ -2,6 +2,7 @@
 /** @var array $page  ['title' => ..., 'description' => ..., 'nav' => ...] */
 $config = require __DIR__ . '/config.php';
 require_once __DIR__ . '/parts.php';
+require_once __DIR__ . '/menu.php';
 require_once __DIR__ . '/seo.php';
 $current = $page['nav'] ?? '';
 $cur = fn(string $key) => $current === $key ? ' aria-current="page"' : '';
@@ -57,23 +58,24 @@ $v = fn(string $file) => (string)@filemtime(dirname(__DIR__) . $file);
                     <button type="button" class="kit-nav__sub-toggle" aria-expanded="false" aria-controls="kit-sub-services">
                         <svg class="kit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg><span class="kit-sr-only">Services menu</span>
                     </button>
-                    <ul class="kit-nav__sub" id="kit-sub-services">
-                        <li><a href="/websites">Websites</a></li>
-                        <li><a href="/software">Software</a></li>
-                        <li><a href="/dashboards">Dashboards</a></li>
-                        <li><a href="/package">The Package</a></li>
-                        <li><a href="/savings">Savings calculator</a></li>
-                        <li><a href="/estimate">Token estimator</a></li>
-                    </ul>
+                    <?php psp_mega_menu('kit-sub-services', 'Our services', [
+                        ['web', 'Websites', '/websites', '250 example sites across 25 kinds of business'],
+                        ['code', 'Software', '/software', 'Add-ons built around the way you work'],
+                        ['dash', 'Dashboards', '/dashboards', 'One login for everything you run'],
+                        ['pack', 'The Package', '/package', 'All three, planned and built as one'],
+                    ], 'Free tools', [
+                        ['calc', 'Savings calculator', '/savings', 'See what your subscriptions cost each year'],
+                        ['coin', 'Token estimator', '/estimate', 'A rough token count for your project'],
+                    ], 'Want to see your own business on one of our designs? <a href="/build-your-own">Try Build your own</a>'); ?>
                 </li>
                 <li class="kit-nav__item"><a href="/how-it-works"<?= in_array($current, ['how-it-works', 'faq'], true) ? ' aria-current="page"' : '' ?>>How it works</a>
                     <button type="button" class="kit-nav__sub-toggle" aria-expanded="false" aria-controls="kit-sub-how">
                         <svg class="kit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg><span class="kit-sr-only">How it works menu</span>
                     </button>
-                    <ul class="kit-nav__sub" id="kit-sub-how">
-                        <li><a href="/how-it-works">The five steps</a></li>
-                        <li><a href="/faq">Questions and answers</a></li>
-                    </ul>
+                    <?php psp_mega_menu('kit-sub-how', 'How we work', [
+                        ['steps', 'The five steps', '/how-it-works', 'From a free consultation to work beginning'],
+                        ['faq', 'Questions and answers', '/faq', 'Tokens, prices, ownership, hosting and support'],
+                    ]); ?>
                 </li>
                 <li class="kit-nav__item"><a href="/about"<?= $cur('about') ?>>About</a></li>
                 <li class="kit-nav__item"><a href="/contact"<?= $cur('contact') ?>>Contact</a></li>
