@@ -9,11 +9,11 @@ return [
     'founder_role'   => 'Business systems architect',
     'site_url'       => 'https://paulsmithpublications.com',   // the real address, used for search engines
     'area_served'    => 'United Kingdom',
-    'email'          => 'hello@paulsmithpublications.com',   // shown on the site, receives enquiries
+    'email'          => 'enquiries@paulsmithpublications.com', // shown on the site, receives enquiries, reply-to on automatic emails
     'from_email'     => 'notifications@paulsmithpublications.com', // sends automatic emails
     'phone_display'  => '07506 287096',
     'phone_link'     => '+447506287096',
-    'show_phone'     => true,    // false hides the phone number on every page
+    'show_phone'     => false,   // false hides the phone number on every page (shows "Book a free call" instead)
     'phone_in_schema'=> false,   // false keeps the phone out of the search-engine data
     // Only these addresses are shown to search engines. Everywhere else (the preview site)
     // gets "noindex" and a robots.txt that says keep out, so Google never lists the preview.
