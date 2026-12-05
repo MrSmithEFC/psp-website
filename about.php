@@ -13,7 +13,7 @@ page_hero('About', 'The architect behind it', 'We design it properly first, then
             <?= wave() ?>
             <p>Paul Smith Publications is led by Paul Smith, a business systems architect. An architect doesn't start with bricks. He starts with how a building will be lived in, then draws the plan that makes it work. We do the same for businesses.</p>
             <p>Before anything is built, we look at how your business really runs: how enquiries arrive, how bookings and orders are taken, who does what and when, where information is kept, and where time and money quietly leak away. From that, we design one joined-up system: your processes, tasks and schedules working together, rather than a collection of separate tools that never quite agree.</p>
-            <p>Only then do we build it. Your website, software and dashboard come from the same plan, so they fit together from day one and can grow as your business does.</p>
+            <p>We believe you have to understand something before you can build it well. Copying another business's tools is easy; designing a system that fits the way yours really works takes understanding. Only then do we build it. Your website, software and dashboard come from the same plan, so they fit together from day one and can grow as your business does.</p>
         </div>
     </div>
 </div>
@@ -80,8 +80,9 @@ page_hero('About', 'The architect behind it', 'We design it properly first, then
 <div class="kit-container kit-container--narrow">
     <?php section_head('A note from Paul', 'Why I started Paul Smith Publications', ''); ?>
     <div class="psp-about-note">
-        <p>I've spent my working life looking at how things are put together, and I kept meeting the same problem: good small businesses held back by systems that were never designed, just added one at a time. A booking app here, a payments service there, a spreadsheet to hold it all together.</p>
-        <p class="psp-placeholder">[PLACEHOLDER, PAUL TO COMPLETE: one or two sentences on your background, for example the kind of systems you've designed and for which kinds of business. Please don't let us guess this.]</p>
+        <p>I've spent my working life looking at how things are put together. It's simply the way my mind works. Whatever I'm looking at, I want to know how it works: what each part does, how the parts connect, and why. Anyone can copy something. But until you truly understand it, you can't make it better, and you can't build it to fit a business that works differently. That way of seeing things has shaped everything I've done, including more than 25 years in marketing, where I learned first-hand what brings customers in and what keeps them coming back.</p>
+        <p>Again and again, I met the same problem: good small businesses held back by systems that were never designed, just added one at a time. A booking app here, a payments service there, a spreadsheet to hold it all together.</p>
+        <p>It's also why we design every detail of the systems we build. Every section of your dashboard is there for a reason: to make the most of each part of your business, and to tell you exactly what you need to know, when you need to know it.</p>
         <p>Paul Smith Publications exists to give small and growing businesses what larger companies take for granted: a system designed around how they work, built properly, and owned by them.</p>
         <p class="psp-about-sign">Paul Smith</p>
     </div>
