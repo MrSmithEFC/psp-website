@@ -21,6 +21,7 @@
         <div>
             <h2 class="kit-footer__heading">Explore</h2>
             <ul class="kit-footer__list">
+                <li><a href="/build-your-own">Build your own</a></li>
                 <li><a href="/how-it-works">How it works</a></li>
                 <li><a href="/about">About</a></li>
                 <li><a href="/contact">Contact</a></li>

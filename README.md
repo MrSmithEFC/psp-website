@@ -34,3 +34,17 @@ php -S localhost:8000 router.php
 ```
 
 Then open http://localhost:8000. Emails are not sent from a local computer unless it has mail set up.
+
+## Build your own page: instant previews (optional)
+
+`/build-your-own` lets a visitor pick an example (step 1), see the dashboard in its colours (step 2)
+and send their current website (step 3). Every request is emailed to hello@ as a lead.
+
+For the instant preview, create this file in the hosting HOME folder, one level ABOVE the website
+folder (so it is never public and never in Git or an upload zip):
+
+    psp-website-secrets.php
+    <?php return ['anthropic_api_key' => 'PASTE KEY HERE', 'preview_daily_limit' => 40, 'preview_per_visitor' => 3];
+
+Without it the page still works; visitors are told their preview will be made by hand.
+Daily counts are kept in `psp-website-data/` beside it (created automatically, no IP addresses stored).

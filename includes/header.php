@@ -23,6 +23,9 @@ $v = fn(string $file) => (string)@filemtime(dirname(__DIR__) . $file);
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
     <script src="/assets/js/kit.js?v=<?= $v('/assets/js/kit.js') ?>" defer></script>
     <script src="/assets/js/site.js?v=<?= $v('/assets/js/site.js') ?>" defer></script>
+<?php foreach ($page['scripts'] ?? [] as $js): ?>
+    <script src="<?= e($js) ?>?v=<?= $v($js) ?>" defer></script>
+<?php endforeach; ?>
 </head>
 <body class="kit-page">
 <div id="top"></div>
@@ -58,6 +61,7 @@ $v = fn(string $file) => (string)@filemtime(dirname(__DIR__) . $file);
                         <li><a href="/package">The Package</a></li>
                     </ul>
                 </li>
+                <li class="kit-nav__item"><a href="/build-your-own"<?= $cur('build') ?>>Build your own</a></li>
                 <li class="kit-nav__item"><a href="/how-it-works"<?= $cur('how-it-works') ?>>How it works</a></li>
                 <li class="kit-nav__item"><a href="/about"<?= $cur('about') ?>>About</a></li>
                 <li class="kit-nav__item"><a href="/contact"<?= $cur('contact') ?>>Contact</a></li>
