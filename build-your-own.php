@@ -28,6 +28,11 @@ foreach ($templates as $t) {
     $data['tpl'][] = $t;
 }
 
+// The exact permission wording. It is shown by the tick box and copied word for word into the lead email.
+$consentText = "I own this website, or have the owner's permission, and I'm happy for Paul Smith Publications to read all of its public pages, with help from Claude (an AI assistant), to put my content into the example I chose and to prepare a free review of how well it shows up on Google and in AI search tools. "
+    . "I also own, or have the right to use, the photos and images on it, and I'm happy for them to be used in my preview and my new website. "
+    . "The preview and review are for me only and aren't published.";
+
 $chosen = example_lookup((string)($_POST['example'] ?? $_GET['example'] ?? ''));
 
 if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(16));
@@ -93,7 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'Phone'           => $old['phone'] ?: '-',
                 'Example chosen'  => $chosen['label'],
                 'Current website' => $old['site'],
-                'Permission'      => "Yes, ticked on $when: owns or is authorised for this website, and agrees we may read all of its public pages (with help from Claude, an AI assistant) to place the content into the chosen example and prepare a free SEO and AI-search review.",
+                'Permission'      => "Yes: website, images and review. Ticked on $when from IP address " . ($_SERVER['REMOTE_ADDR'] ?? 'unknown') . ".\nWording agreed: \"$consentText\"",
                 'Notes'           => $old['notes'] ?: '-',
                 'Instant preview' => $preview ? 'Shown on the website (details below)' : ($previewNote ? 'Not shown: ' . $previewNote : 'Not shown (JavaScript off)'),
             ];
@@ -284,7 +289,7 @@ page_hero('Build your own', 'See your project come together', 'Three simple step
                     <label class="kit-field__label" for="site">Your current website <span class="kit-req" aria-hidden="true">*</span></label>
                     <input class="kit-input" id="site" name="site" type="url" inputmode="url" placeholder="www.mybusiness.co.uk" required maxlength="300" value="<?= e($old['site']) ?>">
                 </div>
-                <label class="kit-check psp-build-consent"><input type="checkbox" name="consent" value="yes" required<?= $old['consent'] ? ' checked' : '' ?>> <span>I own this website, or have the owner's permission, and I'm happy for Paul Smith Publications to read all of its public pages, with help from Claude (an AI assistant), to put my content into the example I chose and to prepare a free review of how well it shows up on Google and in AI search tools. The preview and review are for me only and aren't published. <span class="kit-req" aria-hidden="true">*</span></span></label>
+                <label class="kit-check psp-build-consent"><input type="checkbox" name="consent" value="yes" required<?= $old['consent'] ? ' checked' : '' ?>> <span><?= e($consentText) ?> <span class="kit-req" aria-hidden="true">*</span></span></label>
                 <div class="kit-form__row">
                     <div class="kit-field">
                         <label class="kit-field__label" for="name">Your name <span class="kit-req" aria-hidden="true">*</span></label>
