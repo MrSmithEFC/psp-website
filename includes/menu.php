@@ -7,19 +7,20 @@
  */
 function psp_menu_icon(string $k): string
 {
-    // Drawn on a 24 x 24 grid with 2px lines on whole-pixel positions, and shown
-    // at exactly 24 x 24, so every line lands on the screen's pixels (crisp).
+    // Drawn on a 32 x 32 grid with 2px lines on whole-pixel positions, and shown
+    // at exactly 32 x 32 in a navy tile, so every line lands on the screen's
+    // pixels and looks crisp (Mr Smith, 5 Dec 2026).
     $paths = [
-        'web'   => '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 9h18M8 21h8M12 17v4"/>',
-        'code'  => '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
-        'dash'  => '<rect x="3" y="3" width="7" height="8" rx="1"/><rect x="14" y="3" width="7" height="4" rx="1"/><rect x="14" y="11" width="7" height="10" rx="1"/><rect x="3" y="15" width="7" height="6" rx="1"/>',
-        'pack'  => '<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',
-        'calc'  => '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8v4H8zM9 14h.01M12 14h.01M15 14h.01M9 18h.01M12 18h.01M15 18h.01"/>',
-        'coin'  => '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>',
-        'steps' => '<path d="M3 20h5v-5h5v-5h5V5h3"/>',
-        'faq'   => '<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 1c0 2-3 2-3 4M12 18h.01"/>',
+        'web'   => '<rect x="4" y="5" width="24" height="17" rx="2"/><path d="M4 11h24M11 28h10M16 22v6"/>',
+        'code'  => '<path d="M11 9l-7 7 7 7M21 9l7 7-7 7M19 5l-6 22"/>',
+        'dash'  => '<rect x="4" y="4" width="10" height="11" rx="1"/><rect x="18" y="4" width="10" height="6" rx="1"/><rect x="18" y="14" width="10" height="14" rx="1"/><rect x="4" y="19" width="10" height="9" rx="1"/>',
+        'pack'  => '<path d="M16 3l12 7v12l-12 7-12-7V10z"/><path d="M4 10l12 7 12-7M16 17v12"/>',
+        'calc'  => '<rect x="7" y="3" width="18" height="26" rx="2"/><path d="M11 8h10v5H11zM11 18h.01M16 18h.01M21 18h.01M11 23h.01M16 23h.01M21 23h.01"/>',
+        'coin'  => '<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="7"/>',
+        'steps' => '<path d="M4 27h7v-6h7v-6h7V8h4"/>',
+        'faq'   => '<circle cx="16" cy="16" r="12"/><path d="M12 12a4 4 0 0 1 8 1c0 3-4 3-4 6M16 24h.01"/>',
     ];
-    return '<span class="psp-mega__ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" shape-rendering="geometricPrecision"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+    return '<span class="psp-mega__ic"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false" shape-rendering="geometricPrecision"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
         . ($paths[$k] ?? '') . '</g></svg></span>';
 }
 

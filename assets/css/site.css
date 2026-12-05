@@ -1624,3 +1624,25 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-mega__line { line-height: 22px; }
 .psp-mega__foot { line-height: 22px; }
 @media (min-width: 1700px) { .psp-mega__line, .psp-mega__foot { line-height: 24px; } }
+/* Icons in rounded navy tiles (Mr Smith's idea, 5 Dec 2026): bigger and
+   simpler than the round discs, with a 32px gold drawing in the middle.
+   Tile sizes are even so the drawing sits on whole pixels. Gold #D4B47E on
+   navy #24344F: 6.3 to 1. No inner rings or shadows over the drawing. */
+.psp-mega .psp-mega__ic {
+  width: 60px; height: 60px; border-radius: 10px; padding: 0;
+  background: #24344F; color: #D4B47E;
+  box-shadow: inset 0 0 0 1px rgba(212, 180, 126, .45), 0 8px 18px -8px rgba(23, 35, 56, .7);
+}
+.psp-mega .psp-mega__ic svg { width: 32px; height: 32px; flex: 0 0 32px; }
+.psp-mega .psp-mega__side .psp-mega__ic { background: #172338; box-shadow: inset 0 0 0 1px rgba(212, 180, 126, .6); }
+.psp-mega .psp-mega__item:hover .psp-mega__ic, .psp-mega .psp-mega__item:focus-visible .psp-mega__ic {
+  background: #2E4366; color: #E6CFA3; transform: none;
+  box-shadow: inset 0 0 0 1px rgba(230, 207, 163, .85), 0 10px 22px -8px rgba(23, 35, 56, .8);
+}
+.psp-mega .psp-mega__side .psp-mega__item:hover .psp-mega__ic { background: var(--psp-accent); color: #172338; }
+@media (min-width: 961px) and (max-width: 1180px) { .psp-mega .psp-mega__ic { width: 52px; height: 52px; } }
+@media (min-width: 1700px) { .psp-mega .psp-mega__ic { width: 64px; height: 64px; border-radius: 12px; } }
+@media (max-width: 960px) { .psp-mega .psp-mega__ic { width: 48px; height: 48px; border-radius: 8px; } }
+/* the name lines up with the top of the tile */
+.kit-page .kit-nav__list .psp-mega a.psp-mega__item { align-items: flex-start; }
+.psp-mega__txt { padding-top: 4px; }
