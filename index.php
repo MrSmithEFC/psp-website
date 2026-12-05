@@ -31,6 +31,13 @@ require __DIR__ . '/includes/header.php';
 </div>
 </section>
 
+<section class="kit-section">
+<div class="kit-container">
+    <?php section_head('See it for yourself', 'Every example works like this', 'Our example websites open without photos so they load in a flash. Flick the switch to see them with photos fitted.'); ?>
+    <?php photo_teaser(); ?>
+</div>
+</section>
+
 <section class="kit-cta kit-cta--light" aria-labelledby="together-title">
     <div class="kit-container">
         <span class="kit-label">The Package</span>

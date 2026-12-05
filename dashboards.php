@@ -35,6 +35,13 @@ page_hero('Dashboards', 'Everything you run, in one place', 'One login for every
 </div>
 </section>
 
+<section class="kit-section">
+<div class="kit-container">
+    <?php section_head('One login', 'What your dashboard could look like', 'Bookings, payments, reminders and reviews in one place, updating as things happen.'); ?>
+    <?php dashboard_demo(); ?>
+</div>
+</section>
+
 <section class="kit-intro">
     <div class="kit-container kit-intro__inner">
         <h2 class="kit-h2">Better with the rest</h2>

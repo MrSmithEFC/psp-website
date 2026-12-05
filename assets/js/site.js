@@ -87,3 +87,80 @@
     card.appendChild(spark);
   });
 })();
+
+/* ---------------------------------------------------------------------------
+   Visual effects (5 Dec 2026): play-on-scroll, counters, photo switch,
+   before/after slider and the soft spotlight on navy sections.
+   --------------------------------------------------------------------------- */
+(function () {
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var doc = document.documentElement;
+  doc.classList.add('psp-fx-on');
+  if (still) doc.classList.add('psp-still');
+
+  function fmt(n, prefix) {
+    return (prefix || '') + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function count(el) {
+    var target = parseFloat(el.getAttribute('data-count')) || 0;
+    var prefix = el.getAttribute('data-prefix');
+    if (prefix === null) prefix = el.closest('.kit-prices') ? '£' : '';
+    if (still) { el.textContent = fmt(target, prefix); return; }
+    var start = null, dur = 1300;
+    function step(t) {
+      if (!start) start = t;
+      var p = Math.min(1, (t - start) / dur), eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(target * eased, prefix);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    el.textContent = fmt(0, prefix);
+    requestAnimationFrame(step);
+  }
+  function play(el) {
+    el.classList.add('psp-play');
+    el.querySelectorAll('[data-count]').forEach(count);
+  }
+
+  var targets = document.querySelectorAll('.psp-fx, .psp-counter, .psp-connect');
+  if (!('IntersectionObserver' in window) || still) {
+    targets.forEach(play);
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.35 });
+    targets.forEach(function (t) { io.observe(t); });
+  }
+
+  // Photo switch on the home page teaser
+  document.querySelectorAll('[data-psp-photos]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var on = btn.getAttribute('aria-checked') !== 'true';
+      btn.setAttribute('aria-checked', on ? 'true' : 'false');
+      var box = btn.closest('.psp-teaser');
+      box.classList.toggle('psp-photos-on', on);
+      btn.querySelector('.psp-switch__text').textContent = on ? 'Hide photos' : 'Show photos';
+    });
+  });
+
+  // Before and after slider
+  document.querySelectorAll('[data-psp-ba]').forEach(function (ba) {
+    var range = ba.querySelector('.psp-ba__range'), frame = ba.querySelector('.psp-ba__frame');
+    function set() { frame.style.setProperty('--pos', range.value + '%'); }
+    range.addEventListener('input', function () { ba.classList.add('psp-touched'); set(); });
+    set();
+  });
+
+  // Soft spotlight that follows the mouse across navy sections (mouse only)
+  if (!still && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.psp-navy').forEach(function (sec) {
+      sec.classList.add('psp-spot');
+      sec.addEventListener('pointermove', function (ev) {
+        var r = sec.getBoundingClientRect();
+        sec.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+        sec.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+        sec.classList.add('psp-spot--on');
+      });
+      sec.addEventListener('pointerleave', function () { sec.classList.remove('psp-spot--on'); });
+    });
+  }
+})();

@@ -6,6 +6,10 @@ page_hero('The Package', 'One plan. One system. One point of contact.', 'Your we
 <section class="kit-section psp-navy">
 <div class="kit-container">
     <?php section_head('', 'How the three fit together'); ?>
+    <div class="psp-connect" aria-hidden="true">
+        <svg viewBox="0 0 600 40" preserveAspectRatio="none" focusable="false"><path class="psp-connect__line" d="M100 20 H500" pathLength="100"/><path class="psp-connect__pulse" d="M100 20 H500" pathLength="100"/></svg>
+        <span class="psp-connect__node psp-connect__node--1"></span><span class="psp-connect__node psp-connect__node--2"></span><span class="psp-connect__node psp-connect__node--3"></span>
+    </div>
     <div class="kit-grid kit-grid--3">
         <article class="kit-card kit-corners">
             <span class="kit-corners__marks" aria-hidden="true"></span>

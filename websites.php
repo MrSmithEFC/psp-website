@@ -13,7 +13,7 @@ page_hero('Websites', 'A website that works as hard as you do', 'Fast, clear web
             <p>Businesses that need a proper home online: somewhere customers can understand what you do, trust you, and get in touch or book in a couple of taps.</p>
             <p>Whether you're starting from nothing or replacing a site that's tired and hard to change, we plan it around what your customers need to do, then build it.</p>
         </div>
-        <div class="kit-split__media"><img class="kit-photo kit-photo--4x3" src="/assets/img/websites.jpg" alt="" width="1200" height="900" loading="lazy"></div>
+        <div class="kit-split__media"><?php blueprint('websites.jpg'); ?></div>
     </div>
 </div>
 </section>
@@ -67,6 +67,13 @@ page_hero('Websites', 'A website that works as hard as you do', 'Fast, clear web
             <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn" href="/contact">Tell us what you do</a></div>
         </article>
     </div>
+</div>
+</section>
+
+<section class="kit-section">
+<div class="kit-container">
+    <?php section_head('Before and after', 'From tired to tidy', 'Drag the handle to see how a cluttered old website becomes a clear, modern one that wins enquiries.'); ?>
+    <?php before_after(); ?>
 </div>
 </section>
 
