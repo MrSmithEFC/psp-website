@@ -155,9 +155,9 @@ function blueprint(string $image): void { ?>
 function photo_teaser(): void { ?>
 <div class="psp-teaser psp-fx">
     <div class="psp-browser" aria-label="Example website preview" role="img">
-        <div class="psp-browser__bar"><span></span><span></span><span></span><em>example-salon.co.uk</em></div>
+        <div class="psp-browser__bar"><span></span><span></span><span></span><em>amberandsilkhair.com</em></div>
         <div class="psp-mini">
-            <div class="psp-mini__nav"><b>Amber Hair Studio</b><i>Home</i><i>Prices</i><i>Book</i></div>
+            <div class="psp-mini__nav"><b>Amber &amp; Silk Hair</b><i>Home</i><i>Prices</i><i>Book</i></div>
             <div class="psp-mini__hero">
                 <div class="psp-mini__slot psp-mini__slot--hero"><img src="/assets/img/teaser/salon-banner-amber.jpg" alt="" loading="lazy"><span>Photo</span></div>
                 <div class="psp-mini__words"><strong>Look good, feel great</strong><small>Book your next appointment online</small><u>Book now</u></div>
