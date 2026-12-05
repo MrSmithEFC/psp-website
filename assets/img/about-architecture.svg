@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="t">
+<title id="t">A blueprint of a business: website, software and dashboard joined into one system</title>
+<defs>
+  <radialGradient id="bg" cx="50%" cy="0%" r="110%"><stop offset="0" stop-color="#3A5279"/><stop offset=".55" stop-color="#24344F"/><stop offset="1" stop-color="#172338"/></radialGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#F3EEDC" stroke-opacity=".07" stroke-width="1"/></pattern>
+  <pattern id="grid2" width="200" height="200" patternUnits="userSpaceOnUse"><path d="M200 0H0V200" fill="none" stroke="#F3EEDC" stroke-opacity=".12" stroke-width="1"/></pattern>
+</defs>
+<rect width="800" height="1000" fill="url(#bg)"/>
+<rect width="800" height="1000" fill="url(#grid)"/>
+<rect width="800" height="1000" fill="url(#grid2)"/>
+<g fill="none" stroke="#F3EEDC" stroke-width="2" font-family="Cinzel, Georgia, 'Times New Roman', serif" text-anchor="middle">
+  <!-- frame and title block -->
+  <rect x="40" y="40" width="720" height="920" stroke-opacity=".5"/>
+  <rect x="48" y="48" width="704" height="904" stroke-opacity=".25" stroke-width="1"/>
+  <path d="M480 860H752M480 860V952M480 906H752" stroke-opacity=".5" stroke-width="1.5"/>
+  <text x="616" y="890" fill="#F3EEDC" stroke="none" font-size="17" letter-spacing="4">YOUR BUSINESS</text>
+  <text x="616" y="934" fill="#F3EEDC" fill-opacity=".75" stroke="none" font-size="12" letter-spacing="3">SYSTEM PLAN · SHEET 1</text>
+
+  <!-- connections -->
+  <g stroke-opacity=".7" stroke-dasharray="7 6">
+    <path d="M400 330V420"/>
+    <path d="M330 470H215V560"/>
+    <path d="M470 470H585V560"/>
+    <path d="M215 680V740H360"/>
+    <path d="M585 680V740H440"/>
+  </g>
+  <g fill="#F3EEDC" stroke="none">
+    <circle cx="400" cy="420" r="5"/><circle cx="215" cy="560" r="5"/><circle cx="585" cy="560" r="5"/><circle cx="360" cy="740" r="5"/><circle cx="440" cy="740" r="5"/>
+  </g>
+
+  <!-- top: the business -->
+  <rect x="270" y="190" width="260" height="140" rx="4"/>
+  <path d="M270 226H530" stroke-opacity=".5"/>
+  <text x="400" y="216" fill="#F3EEDC" stroke="none" font-size="15" letter-spacing="4">HOW IT WORKS</text>
+  <g stroke-opacity=".6" stroke-width="1.5"><path d="M300 256H420M300 280H470M300 304H390"/></g>
+
+  <!-- centre hub -->
+  <circle cx="400" cy="470" r="70" stroke-opacity=".9"/>
+  <circle cx="400" cy="470" r="56" stroke-opacity=".35" stroke-width="1"/>
+  <text x="400" y="466" fill="#F3EEDC" stroke="none" font-size="15" letter-spacing="3">ONE</text>
+  <text x="400" y="488" fill="#F3EEDC" stroke="none" font-size="15" letter-spacing="3">SYSTEM</text>
+
+  <!-- website -->
+  <rect x="115" y="560" width="200" height="120" rx="4"/>
+  <path d="M115 584H315" stroke-opacity=".5"/>
+  <g fill="#F3EEDC" stroke="none" fill-opacity=".7"><circle cx="130" cy="572" r="3.5"/><circle cx="143" cy="572" r="3.5"/><circle cx="156" cy="572" r="3.5"/></g>
+  <text x="215" y="642" fill="#F3EEDC" stroke="none" font-size="16" letter-spacing="4">WEBSITE</text>
+
+  <!-- software -->
+  <rect x="485" y="560" width="200" height="120" rx="4"/>
+  <path d="M520 606l-14 12 14 12M650 606l14 12-14 12M570 640l30-44" stroke-opacity=".7" stroke-width="1.5"/>
+  <text x="585" y="662" fill="#F3EEDC" stroke="none" font-size="16" letter-spacing="4">SOFTWARE</text>
+
+  <!-- dashboard -->
+  <rect x="300" y="740" width="200" height="100" rx="4" transform="translate(0 0)"/>
+  <g stroke-opacity=".7" stroke-width="1.5"><path d="M322 760V800M322 800H370"/><path d="M330 796V784M342 796V776M354 796V768M366 796V780"/></g>
+  <text x="438" y="788" fill="#F3EEDC" stroke="none" font-size="15" letter-spacing="3">DASHBOARD</text>
+  <path d="M390 812H484" stroke-opacity=".45" stroke-width="1"/>
+
+  <!-- dimension marks -->
+  <g stroke-opacity=".45" stroke-width="1">
+    <path d="M90 190V840M84 190H96M84 840H96"/>
+    <path d="M270 150H530M270 144V156M530 144V156"/>
+  </g>
+  <text x="400" y="138" fill="#F3EEDC" fill-opacity=".7" stroke="none" font-size="12" letter-spacing="4">DESIGN FIRST</text>
+  <text x="76" y="515" fill="#F3EEDC" fill-opacity=".7" stroke="none" font-size="12" letter-spacing="4" transform="rotate(-90 76 515)">THEN BUILD</text>
+
+  <!-- compass -->
+  <g transform="translate(680 120)" stroke-opacity=".6" stroke-width="1.5"><circle r="26"/><path d="M0-36V36M-36 0H36"/><path d="M0-22L6 0 0 22-6 0Z" fill="#F3EEDC" fill-opacity=".35"/></g>
+</g>
+</svg>
