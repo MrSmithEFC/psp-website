@@ -13,6 +13,13 @@ if (empty($_SESSION['csrf'])) {
 $errors = [];
 $old = ['name' => '', 'business' => '', 'email' => '', 'phone' => '', 'services' => $liked ? ['Websites'] : [], 'budget' => '', 'message' => ''];
 
+// Arriving from an example website's "Like this website?" button: /contact?example=01-01
+$example = (string)($_GET['example'] ?? '');
+if (preg_match('/^\d\d-\d\d$/', $example)) {
+    $old['services'] = ['Websites'];
+    $old['message'] = "I like example website $example and would like something like it for my business.\n\n";
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $old = [
         'name'     => trim((string)($_POST['name'] ?? '')),
