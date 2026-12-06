@@ -1,7 +1,7 @@
 <?php
 $page = ['title' => 'About', 'description' => 'Paul Smith Publications is led by Paul Smith, a business systems architect. You know your business. We build the website, software and dashboard around it, as one system.', 'nav' => 'about'];
 require __DIR__ . '/includes/header.php';
-page_hero('About', 'The architect behind it', 'We design it properly first, then we build it.', 'about.jpg');
+page_hero('About', 'The architect behind it', 'We design it properly first, then we build it.', 'about-plans.jpg');
 ?>
 <section class="kit-section">
 <div class="kit-container">

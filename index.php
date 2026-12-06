@@ -92,7 +92,7 @@ require __DIR__ . '/includes/header.php';
 <section class="kit-section">
 <div class="kit-container">
     <div class="kit-split">
-        <div class="kit-split__media"><img class="kit-photo kit-photo--4x5" src="/assets/img/about.jpg" alt="" width="800" height="1000" loading="lazy"></div>
+        <div class="kit-split__media"><img class="kit-photo kit-photo--4x5" src="/assets/img/about-plans-portrait.jpg" alt="An architect's hands drawing on building plans with a pencil and scale ruler" width="800" height="1000" loading="lazy"></div>
         <div class="kit-split__body">
             <span class="kit-label">About</span>
             <h2 class="kit-h2">The architect behind it</h2>
