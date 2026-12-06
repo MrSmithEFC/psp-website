@@ -1,6 +1,8 @@
 Options -Indexes
-DirectoryIndex index.php
+DirectoryIndex index.php index.html
 ErrorDocument 404 /404.php
+# Blocked or folder-only addresses show the same friendly page
+ErrorDocument 403 /404.php
 
 RewriteEngine On
 
@@ -10,6 +12,11 @@ RewriteEngine On
 # Block private folders and files
 RewriteRule ^(includes|\.git)(/|$) - [F,L]
 RewriteRule ^(README\.md|router\.php)$ - [F,L]
+
+# Search engines and AI tools: these are built by PHP from config.php
+RewriteRule ^robots\.txt$ robots.php [L]
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^llms\.txt$ llms.php [L]
 
 # Clean addresses: /websites serves websites.php
 RewriteCond %{REQUEST_FILENAME} !-f

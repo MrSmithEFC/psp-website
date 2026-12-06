@@ -1,0 +1,30 @@
+<?php
+// Folder of each business type's example websites under /examples/ (same order as examples.php).
+// The examples are uploaded separately (psp-examples zip from the sample websites build).
+return [
+    '01-construction-and-building-contractors',
+    '02-trades',
+    '03-restaurants-cafes-and-takeaways',
+    '04-hairdressers-and-barbers',
+    '05-beauty-salons-nail-and-aesthetics-clinics',
+    '06-retail-and-e-commerce-shops',
+    '07-estate-agents-and-lettings',
+    '08-dentists-and-orthodontists',
+    '09-solicitors-and-law-firms',
+    '10-accountants-and-bookkeepers',
+    '11-gyms-personal-trainers-and-fitness-studios',
+    '12-hotels-bed-and-breakfasts-and-holiday-lets',
+    '13-health-practitioners',
+    '14-car-garages-mechanics-and-car-dealers',
+    '15-cleaning-services',
+    '16-landscapers-and-gardeners',
+    '17-photographers-and-videographers',
+    '18-wedding-and-event-services',
+    '19-coaches-and-consultants',
+    '20-tutors-driving-instructors-and-training-providers',
+    '21-pet-services',
+    '22-removals-storage-and-courier-and-transport-firms',
+    '23-interior-designers-and-home-improvement',
+    '24-charities-churches-and-community-groups',
+    '25-tattoo-and-piercing-studios',
+];

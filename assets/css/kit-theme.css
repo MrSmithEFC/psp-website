@@ -1,0 +1,94 @@
+/* ==========================================================================
+   PSP LAYOUT KIT: THEME
+   Every colour, font, corner, shadow, space and width the kit uses is set
+   here, once. kit.css uses ONLY these variables, so changing a value here
+   changes it everywhere.
+
+   Filled in with Paul Smith Publications' choices (December 2026).
+   To connect them to PSP's own colours/fonts settings page, see
+   README-PSP.md, "Mapping the theme to PSP's settings".
+   ========================================================================== */
+
+:root {
+  /* ---- MAIN COLOURS -------------------------------------------------------- */
+  --kit-main:           #24344F;   /* main colour: top bar, filled buttons, footer strip, dark bands */
+  --kit-main-hover:     #33496E;   /* filled button colour when the mouse is over it */
+  --kit-on-main:        #F3EEDC;   /* text on the main colour */
+  --kit-on-main-soft:   rgba(243, 238, 220, .80);   /* quieter text on the main colour */
+  --kit-on-main-line:   rgba(243, 238, 220, .35);   /* thin lines on the main colour */
+
+  /* ---- BACKGROUNDS ----------------------------------------------------------- */
+  --kit-page-bg:        #F3EEDC;   /* page background */
+  --kit-page-bg-alt:    #EAE3CB;   /* slightly deeper background: alternate sections, footer, plain banner */
+  --kit-card-bg:        #FFFDF6;   /* cards, panels, price list, form fields */
+
+  /* ---- TEXT, LINKS AND LINES ----------------------------------------------- */
+  --kit-text:           #172338;   /* body text */
+  --kit-text-soft:      #44506A;   /* secondary text: notes, labels, small print */
+  --kit-heading:        #24344F;   /* headings */
+  --kit-link:           #24344F;   /* links and highlights */
+  --kit-accent:         #24344F;   /* thin decorative lines: wavy divider, rules under headings, step connectors */
+  --kit-border-colour:  #D6CDB2;   /* card borders and dividing lines */
+  --kit-leader-colour:  #BFB496;   /* the dotted line between a price and its name */
+
+  /* ---- PHOTO PLACEHOLDERS, OVERLAYS AND NOTICES ------------------------------ */
+  --kit-placeholder-bg:   #C8C8C8; /* grey placeholder photo box */
+  --kit-placeholder-text: #4A4A4A; /* the size label on a placeholder ("Photo 1200×800") */
+  --kit-overlay:          rgba(23, 35, 56, .58);    /* dark wash over a banner photo, so the words stay readable */
+  --kit-shade:            rgba(23, 35, 56, .70);    /* darker wash at the top/bottom of a magazine cover */
+  --kit-notice-bg:        #EFDDA6;  /* draft notice bar */
+  --kit-notice-text:      #172338;  /* text on the draft notice */
+  --kit-notice-line:      #CDB26A;  /* edge of the draft notice */
+  --kit-info-bg:          #FFFDF6;  /* info box background */
+  --kit-info-edge:        #24344F;  /* the thick left edge of an info box */
+  --kit-error:            #9B2C2C;  /* form error text and edge */
+
+  /* ---- FONTS ------------------------------------------------------------------ */
+  --kit-font-heading:     'Cinzel', Georgia, 'Times New Roman', serif;   /* headings (Google Fonts) */
+  --kit-font-body:        system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;   /* everything else */
+  --kit-heading-case:     uppercase;   /* headings in CAPITAL letters (set to none for normal case) */
+  --kit-heading-spacing:  .06em;       /* slight letter spacing on headings (0 = none) */
+  --kit-heading-weight:   400;         /* heading thickness (Cinzel: 400 to 900) */
+  --kit-label-spacing:    .28em;       /* wide spacing on the small labels above headings */
+  --kit-body-size:        16px;        /* body text size on tablets and desktops */
+  --kit-body-size-phone:  15px;        /* body text size on phones */
+  --kit-line-height:      1.7;         /* space between lines of body text */
+
+  /* ---- CORNERS (roundness) ---------------------------------------------------- */
+  --kit-radius:         4px;    /* cards, panels, photos (0 = square corners) */
+  --kit-radius-small:   2px;    /* buttons, form fields, small boxes */
+  --kit-radius-round:   50%;    /* round things: the step numbers */
+
+  /* ---- CORNER ACCENTS (the L-shaped marks on some cards) --------------------- */
+  --kit-corner-colour:    #24344F;  /* colour of the L-shaped marks */
+  --kit-corner-size:      28px;     /* length of each arm */
+  --kit-corner-size-hover: 36px;    /* arm length when the card is hovered */
+  --kit-corner-thickness: 2px;      /* thickness of each arm */
+
+  /* ---- SHADOWS ------------------------------------------------------------------ */
+  --kit-shadow:         0 2px 10px rgba(23, 35, 56, .08);    /* gentle shadow under shadowed cards */
+  --kit-shadow-lift:    0 12px 28px rgba(23, 35, 56, .16);   /* shadow when a shadowed card is hovered */
+  --kit-shadow-menu:    0 14px 24px rgba(23, 35, 56, .10);   /* shadow under the open phone menu and drop-down */
+
+  /* ---- BORDERS ------------------------------------------------------------------ */
+  --kit-border-width:   1px;    /* thickness of card borders and dividing lines */
+  --kit-border:         var(--kit-border-width) solid var(--kit-border-colour);   /* the usual border */
+
+  /* ---- SPACING ------------------------------------------------------------------ */
+  --kit-space-xs:       8px;    /* tiny gaps */
+  --kit-space-s:        16px;   /* small gaps */
+  --kit-space-m:        24px;   /* gaps between cards */
+  --kit-space-l:        44px;   /* space under a section heading */
+  --kit-space-xl:       84px;   /* space above and below each section */
+  --kit-space-xl-phone: 60px;   /* the same on phones */
+  --kit-gutter:         24px;   /* space at the left/right edge of the page */
+  --kit-gutter-phone:   16px;   /* the same on phones */
+
+  /* ---- WIDTHS ------------------------------------------------------------------- */
+  --kit-max-width:      1200px; /* widest the page content gets */
+  --kit-text-width:     65ch;   /* widest a column of reading text gets (about 65 letters) */
+  --kit-narrow-width:   760px;  /* narrow sections: FAQ, intros, forms */
+
+  /* ---- MOVEMENT ----------------------------------------------------------------- */
+  --kit-speed:          .25s;   /* how quickly hovers and menus change */
+}
