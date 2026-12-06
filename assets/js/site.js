@@ -283,3 +283,16 @@
     li.addEventListener('focusin', snap);
   });
 })();
+
+/* Phones and tablets have no mouse to "point at" a box, so the circuit board
+   never lit up there (Mr Smith, 6 Dec 2026). On touch screens, each box lights
+   up while it sits in the middle part of the screen as you scroll. */
+(function () {
+  if (!window.matchMedia || !window.matchMedia('(hover: none)').matches || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { en.target.classList.toggle('psp-lit', en.isIntersecting); });
+  }, { rootMargin: '-25% 0px -25% 0px' });
+  setTimeout(function () {
+    document.querySelectorAll('.psp-charged').forEach(function (el) { io.observe(el); });
+  }, 0);
+})();

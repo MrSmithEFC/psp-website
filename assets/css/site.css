@@ -1646,3 +1646,17 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 /* the name lines up with the top of the tile */
 .kit-page .kit-nav__list .psp-mega a.psp-mega__item { align-items: flex-start; }
 .psp-mega__txt { padding-top: 4px; }
+
+/* Touch screens: a box lights up while it is in the middle of the screen
+   (the same look as pointing at it with a mouse on a computer). */
+@media (hover: none) {
+  .psp-charged.psp-lit .psp-circuit { opacity: .6; }
+  .psp-charged.psp-lit .psp-circuit__pulse { opacity: 1; animation-play-state: running; }
+  .psp-charged.psp-lit .psp-circuit__pad { fill: rgba(243, 238, 220, .2); stroke: rgba(255, 253, 246, .4); }
+  .psp-logo-box.psp-lit .psp-circuit { opacity: .65; }
+  .psp-light-card.psp-lit .psp-circuit, .kit-step > div.psp-lit .psp-circuit { opacity: .55; }
+  .psp-light-card.psp-lit .psp-circuit__pad, .kit-step > div.psp-lit .psp-circuit__pad { fill: rgba(36, 52, 79, .15); stroke: rgba(36, 52, 79, .4); }
+}
+@media (hover: none) and (prefers-reduced-motion: reduce) {
+  .psp-charged.psp-lit .psp-circuit__pulse { animation: none; opacity: 0; }
+}
