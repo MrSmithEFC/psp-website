@@ -96,7 +96,10 @@
     return svg;
   }
 
-  document.querySelectorAll('.psp-navy .kit-card:not(.psp-cream-card), .psp-logo-box, .psp-mega__side, .psp-navy .kit-prices, .psp-about-plan-wrap, .psp-light-card, .kit-step > div').forEach(function (card) {
+  // Only two circuit boards now (Mr Smith, 7 Dec 2026, after his daughter found them too distracting on
+  // her phone): the main PSP logo box at the top of every page, and the "Before" box on the Dashboards
+  // page (marked psp-keep-circuit). Every other card, menu panel and photo has none.
+  document.querySelectorAll('.psp-logo-box:not(.psp-client-box), .psp-keep-circuit').forEach(function (card) {
     card.classList.add('psp-charged');
     if (card.classList.contains('psp-about-plan-wrap')) {
       var plan = board(planTraces, planPads, 800, 1000, '5');

@@ -22,7 +22,7 @@ page_hero('Dashboards', 'Everything you run, in one place', 'One login for every
 <div class="kit-container">
     <?php section_head('', 'Before and after'); ?>
     <div class="kit-grid kit-grid--2 psp-compare">
-        <article class="kit-card kit-corners">
+        <article class="kit-card kit-corners psp-keep-circuit">
             <span class="kit-corners__marks" aria-hidden="true"></span>
             <h3 class="kit-h3 kit-card__title">Before</h3>
             <?php psp_list(['A booking service', 'A payments service', 'A reminders service', 'A reviews service', 'A marketing service']); ?>

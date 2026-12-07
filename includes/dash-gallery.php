@@ -1,18 +1,19 @@
 <?php
 /**
  * Dashboard examples gallery (Dashboards page).
- * As the dashboard grows, add a new screen here: put {name}.jpg and
- * {name}-thumb.jpg (960x600, top of the screen) in assets/img/dash/.
- * Screens show sample data only.
+ * As the dashboard grows, add a new screen here: put {name}.jpg (1920x1200) and
+ * {name}-thumb.jpg (960x600) in assets/img/dash/. Keep rows of 3 (or 2).
+ * Screens show sample data only. Refreshed 7 Dec 2026 with the new home page.
+ * Captions name the colours in words (never colour alone).
  */
 return [
-    ['img' => 'home',     'title' => 'Your home screen',    'text' => 'Everything at a glance when you sign in: contacts, things to check and recent activity.'],
-    ['img' => 'contacts', 'title' => 'Contacts',            'text' => 'Every client, lead and subscriber in one list. Search, filter, import and export.'],
-    ['img' => 'client',   'title' => 'A client record',     'text' => 'Details, notes, tags, marketing consent and a full timeline for each person.'],
-    ['img' => 'calendar', 'title' => 'Calendar',            'text' => 'Appointments and reminders laid out by month, with patch tests and follow-ups.'],
-    ['img' => 'reports',  'title' => 'Reports',             'text' => 'See where your customers come from and how your business is growing.'],
-    ['img' => 'addons',   'title' => 'Add-ons',             'text' => 'Add new features when you need them. Try any add-on free for two hours first.'],
-    ['img' => 'ai',       'title' => 'AI assistant',        'text' => 'Open your favourite AI assistant to help write emails, posts and replies.'],
-    ['img' => 'branding', 'title' => 'Your branding',       'text' => 'Your colours, fonts and wording on every screen and every email, with contrast checked for you.'],
-    ['img' => 'phone',    'title' => 'On your phone',       'text' => 'The same dashboard, made for your phone, so you can run things on the go.'],
+    ['img' => 'day',           'title' => 'Your day at a glance', 'text' => 'The six things you check every day come first: appointments, money in, enquiries, things to do, money owed and your review score.'],
+    ['img' => 'diary',         'title' => 'Today in the diary',   'text' => 'Everyone\'s appointments on one line each, with a Now marker, so you can see the whole day in a second.'],
+    ['img' => 'money-dark',    'title' => 'Money and enquiries',  'text' => 'Money in and out for the last 12 months, and where your new enquiries come from. Shown here in Dark mode.'],
+    ['img' => 'busiest-plum',  'title' => 'Your busiest times',   'text' => 'Which days and hours are busiest, with the number written in every square, plus your top services. In a plum and dusty rose look.'],
+    ['img' => 'builder',       'title' => 'A builder\'s dashboard', 'text' => 'No appointments? You see jobs on the go and what\'s ready to invoice instead. In a forest green and copper look.'],
+    ['img' => 'builder-money', 'title' => 'Charts that match you', 'text' => 'Your dashboard takes the colours of the website example you pick, so everything matches.'],
+    ['img' => 'dark',          'title' => 'Light or Dark',        'text' => 'One press switches between Light and Dark: navy with cream text and brass gold edges, easy on the eyes at night.'],
+    ['img' => 'reviews-team',  'title' => 'Reviews and your team', 'text' => 'What customers say, star by star, and how each person in your team is doing this month.'],
+    ['img' => 'phone',         'title' => 'On your phone',        'text' => 'The same dashboard, made for your phone, in Light or Dark, so you can run things on the go.'],
 ];
