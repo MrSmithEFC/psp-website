@@ -48,6 +48,55 @@ return [
         ['name' => 'Reviews and reputation', 'eg' => 'review platforms', 'monthly' => 30],
         ['name' => 'Memberships and loyalty', 'eg' => 'loyalty card apps', 'monthly' => 30],
     ],
+    // ---- "What we replace" (Software page). Plain-text names only: no logos, nothing negative.
+    // When prices are re-checked, change replaces_checked and the figures in replaces_example.
+    'replaces_checked' => 'December 2026',
+    'replaces'       => [
+        'Bookings and clients' => [
+            ['addon' => 'Bookings', 'instead' => 'Fresha, Booksy, Square Appointments, Acuity, Setmore, Calendly'],
+            ['addon' => 'Appointment reminders', 'instead' => 'the paid text and email reminders in booking apps'],
+            ['addon' => 'Clients & contacts', 'instead' => 'HubSpot, Zoho CRM, client record cards'],
+            ['addon' => 'Enquiry inbox', 'instead' => 'Zendesk, Freshdesk, a shared email inbox'],
+            ['addon' => 'Client portal', 'instead' => 'SuiteDash, Clinked'],
+            ['addon' => 'Renewal reminders', 'instead' => 'calendar alerts and reminder spreadsheets'],
+        ],
+        'Marketing and sales' => [
+            ['addon' => 'Email campaigns', 'instead' => 'Mailchimp, Brevo, MailerLite, Kit, Klaviyo'],
+            ['addon' => 'Reviews', 'instead' => 'Trustpilot, Feefo, Birdeye'],
+            ['addon' => 'Gift cards', 'instead' => 'Giftpro, paper gift vouchers'],
+            ['addon' => 'Vouchers & offers', 'instead' => 'discount-code features in booking and shop apps'],
+            ['addon' => 'Sales pipeline', 'instead' => 'Pipedrive, HubSpot Sales'],
+            ['addon' => 'Online shop', 'instead' => 'Shopify, Wix eCommerce, Etsy'],
+        ],
+        'Money' => [
+            ['addon' => 'Quotes & estimates', 'instead' => 'PandaDoc, Quotient'],
+            ['addon' => 'Invoices & payments', 'instead' => 'FreshBooks, Invoice Ninja, Zoho Invoice'],
+            ['addon' => 'Cashbook (money in & out)', 'instead' => 'money spreadsheets'],
+            ['addon' => 'Expenses & receipts', 'instead' => 'Dext, Expensify, Hubdoc'],
+            ['addon' => 'Accountant export pack', 'instead' => 'hours of copying figures out for your accountant'],
+            ['addon' => 'Products & stock', 'instead' => 'Sortly, inFlow'],
+        ],
+        'Team and paperwork' => [
+            ['addon' => 'Forms and surveys', 'instead' => 'Jotform, Typeform, SurveyMonkey, Google Forms'],
+            ['addon' => 'E-signatures', 'instead' => 'DocuSign, Adobe Acrobat Sign, PandaDoc'],
+            ['addon' => 'File sharing', 'instead' => 'WeTransfer, Dropbox'],
+            ['addon' => 'Job management', 'instead' => 'Tradify, Jobber, ServiceM8'],
+            ['addon' => 'Time tracking', 'instead' => 'Harvest, Toggl Track, Clockify'],
+            ['addon' => 'Tasks & task boards', 'instead' => 'Trello, Asana, Monday.com, Todoist'],
+            ['addon' => 'Checklists', 'instead' => 'paper checklists and checklist apps'],
+            ['addon' => 'Notes & how-to guides', 'instead' => 'Notion, Evernote'],
+        ],
+    ],
+    // Savings example on the Software page: published UK prices, monthly, before VAT.
+    'replaces_example' => [
+        'title' => 'A salon with three stylists',
+        'lines' => [
+            ['what' => 'Bookings and reminders', 'service' => 'Fresha Team plan, 3 stylists at £9.95 each', 'monthly' => 29.85],
+            ['what' => 'Expenses and receipts', 'service' => 'Dext Prepare, £290 a year', 'monthly' => 24.17],
+            ['what' => 'Email campaigns', 'service' => 'Mailchimp Essentials, up to 500 contacts', 'monthly' => 10.07],
+            ['what' => 'Consent forms signed online', 'service' => 'DocuSign Personal', 'monthly' => 9.00],
+        ],
+    ],
     // ---- Token estimator (/estimate): rough token ranges [low, high] for each answer.
     // A starting guide for Paul to adjust; the written plan always gives the real figure.
     'estimator'      => [

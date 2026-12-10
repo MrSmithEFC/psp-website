@@ -1660,3 +1660,16 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 @media (hover: none) and (prefers-reduced-motion: reduce) {
   .psp-charged.psp-lit .psp-circuit__pulse { animation: none; opacity: 0; }
 }
+
+/* ---- What we replace (Software page) ---- */
+.psp-replace__list { list-style: none; margin: 0; padding: 0; }
+.psp-replace__list li { display: flex; flex-direction: column; gap: 2px; padding: 11px 0; border-top: 1px solid rgba(36, 52, 79, .14); }
+.psp-replace__list li:first-child { border-top: 0; padding-top: 2px; }
+.psp-replace__addon { font-weight: 600; color: #24344F; }
+.psp-replace__instead { font-size: 15px; color: #3F4B5E; }
+.psp-replace__small { max-width: 760px; margin: 28px auto 0; text-align: center; font-size: 14px; font-style: italic; color: #4A5568; }
+.psp-replace__svc { display: block; font-size: 14px; color: #4A5568; margin-top: 2px; }
+.psp-replace__example .kit-price { align-items: flex-end; }
+.psp-replace__total { font-weight: 600; color: #24344F; }
+.psp-replace__total:first-of-type, .kit-price + .psp-replace__total:not(.psp-replace__total + .psp-replace__total) { border-top: 2px solid #24344F; margin-top: 6px; padding-top: 12px; }
+.psp-replace__with { text-align: center; max-width: 680px; margin: 28px auto 22px; font-size: 17px; }
