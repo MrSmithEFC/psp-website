@@ -206,7 +206,7 @@ page_hero('Build your own', 'See your project come together', 'Three simple step
             <div>
                 <p class="psp-build-chosen__label">Your chosen website</p>
                 <p class="psp-build-chosen__name" id="psp-build-name"></p>
-                <p class="psp-build-chosen__links"><a class="kit-text-link" id="psp-build-view" href="#" target="_blank" rel="noopener">Look at the example website</a> <a class="kit-text-link" href="#stage-1">Pick a different one</a></p>
+                <p class="psp-build-chosen__links"><a class="kit-text-link" id="psp-build-view" href="#" target="_blank" rel="noopener">Look at the example website<?= new_tab_mark() ?></a> <a class="kit-text-link" href="#stage-1">Pick a different one</a></p>
             </div>
         </div>
 

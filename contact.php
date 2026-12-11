@@ -139,7 +139,7 @@ page_hero('Get in touch', 'Tell us what you need', 'Book a free consultation by 
                 <p class="psp-liked__label">You liked</p>
                 <p class="psp-liked__name"><?= e($liked['name']) ?></p>
                 <p class="psp-liked__cat"><?= e($liked['category']) ?></p>
-                <p class="psp-liked__text">Great choice. Tell us a little about your business and we'll show you how it can be yours.<?php if ($liked['url']): ?> <a class="kit-text-link" href="<?= e($liked['url']) ?>">Have another look</a><?php endif; ?></p>
+                <p class="psp-liked__text">Great choice. Tell us a little about your business and we'll show you how it can be yours.<?php if ($liked['url']): ?> <a class="kit-text-link" href="<?= e($liked['url']) ?>" target="_blank" rel="noopener">Have another look<?= new_tab_mark() ?></a><?php endif; ?></p>
             </div>
             <?php endif; ?>
             <?php if ($from404 && !isset($_GET['sent'])): ?>

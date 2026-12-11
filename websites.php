@@ -57,7 +57,7 @@ page_hero('Websites', 'A website that works as hard as you do', 'Fast, clear web
             <p class="psp-example__line"><?= e($line) ?></p>
             <?php psp_list($features); ?>
             <?php if (!empty($example_slugs[$i])): ?>
-            <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn" href="/examples/<?= e($example_slugs[$i]) ?>/">See example websites<span class="kit-sr-only"> for <?= e($type) ?></span></a></div>
+            <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn" href="/examples/<?= e($example_slugs[$i]) ?>/" target="_blank" rel="noopener">See example websites<span class="kit-sr-only"> for <?= e($type) ?></span><?= new_tab_mark() ?></a></div>
             <?php endif; ?>
         </article>
         <?php endforeach; ?>

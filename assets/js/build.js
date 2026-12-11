@@ -130,7 +130,7 @@
           '<p class="psp-build-card__colours">' + esc(colourName(t.pr)) + ' with ' + esc(colourName(t.ac)) + '</p>' +
           '<div class="psp-build-card__btns">' +
             '<button type="button" class="kit-btn kit-btn--small psp-build-choose">' + (current === t.c ? 'Chosen' : 'Choose this one') + '</button>' +
-            (t.url ? '<a class="kit-text-link" href="' + esc(t.url) + '" target="_blank" rel="noopener">Look at it</a>' : '') +
+            (t.url ? '<a class="kit-text-link" href="' + esc(t.url) + '" target="_blank" rel="noopener">Look at it<svg class="psp-newtab" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="kit-sr-only"> (opens in a new tab)</span></a>' : '') +
           '</div>' +
         '</div>';
       applyVars(card.querySelector('.psp-build-mini'), themeVars(t));
