@@ -1673,3 +1673,35 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-replace__total { font-weight: 600; color: #24344F; }
 .psp-replace__total:first-of-type, .kit-price + .psp-replace__total:not(.psp-replace__total + .psp-replace__total) { border-top: 2px solid #24344F; margin-top: 6px; padding-top: 12px; }
 .psp-replace__with { text-align: center; max-width: 680px; margin: 28px auto 22px; font-size: 17px; }
+
+/* "Find your business" box above the website categories (includes/business-finder.php).
+   Navy text on cream box (about 14:1), brass edge; results are brass buttons with
+   navy text (about 6:1). The category you pick gets a brass outline. */
+.psp-finder { max-width: 760px; margin: 0 auto 40px; text-align: left; }
+.psp-finder__label { display: block; font-family: var(--kit-font-heading); font-size: 17px; letter-spacing: .16em; text-transform: uppercase; color: var(--kit-on-main); margin-bottom: 10px; }
+.psp-finder__row { display: flex; gap: 10px; }
+.psp-finder__input { flex: 1; min-width: 0; font: inherit; font-size: 18px; padding: 14px 18px; border-radius: 999px; border: 2px solid var(--psp-accent, #B8935A); background: #F3EEDC; color: #172338; -webkit-appearance: none; appearance: none; }
+.psp-finder__input::placeholder { color: #4A5568; opacity: 1; }
+.psp-finder__input:focus { outline: 3px solid var(--psp-accent, #B8935A); outline-offset: 3px; }
+.psp-finder__go { flex: none; border-radius: 999px; }
+.psp-finder__help { margin: 10px 4px 0; font-size: 15px; color: var(--kit-on-main-soft); }
+.psp-finder__results:empty { display: none; }
+.psp-finder__results { margin-top: 18px; padding: 18px 20px; border: 1px solid rgba(243, 238, 220, .35); border-radius: 14px; background: rgba(243, 238, 220, .06); }
+.psp-finder__title { margin: 0 0 12px; font-size: 16px; color: var(--kit-on-main); font-weight: 600; }
+.psp-finder__buttons { display: flex; flex-direction: column; gap: 10px; }
+.psp-finder__hit, .kit-page a.psp-finder__hit { display: flex; align-items: center; gap: 12px; text-transform: none; letter-spacing: .01em; font-size: 16px; text-align: left; white-space: normal; line-height: 1.35; padding: 12px 18px; border-radius: 12px; }
+.psp-finder__num { flex: none; font-family: var(--kit-font-heading); letter-spacing: .12em; font-size: 14px; padding: 3px 8px; border-radius: 6px; background: rgba(23, 35, 56, .14); }
+.psp-finder__call { margin: 16px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--kit-on-main-soft); font-size: 15px; }
+.psp-examples-band .psp-example { scroll-margin-top: 120px; }
+.psp-examples-band .psp-example:focus { outline: none; }
+.psp-examples-band .psp-example.psp-example--found { outline: 3px solid var(--psp-accent, #B8935A); outline-offset: 4px; background: rgba(243, 238, 220, .12); box-shadow: 0 0 40px -6px rgba(184, 147, 90, .75); }
+@media (prefers-reduced-motion: no-preference) {
+  .psp-example--found { animation: psp-found 1.2s ease-out 2; }
+  @keyframes psp-found { 0% { outline-offset: 14px; } 100% { outline-offset: 4px; } }
+}
+.psp-finder:has(.psp-finder__results:not(:empty)) .psp-finder__help { display: none; }
+@media (max-width: 560px) {
+  .psp-finder__go { padding-left: 18px; padding-right: 18px; }
+  .psp-finder__input { font-size: 17px; padding: 12px 16px; }
+  .psp-finder__results { padding: 14px; }
+}

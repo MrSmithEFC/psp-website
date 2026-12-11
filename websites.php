@@ -46,10 +46,11 @@ page_hero('Websites', 'A website that works as hard as you do', 'Fast, clear web
 <section class="kit-section psp-navy psp-examples-band" id="examples">
 <div class="kit-container">
     <?php section_head('Website examples', 'A website for every kind of business', 'Here are some of the businesses we build for, and what a website could do for each of them. Every site is planned around your own customers, so these are starting points, not templates.'); ?>
+    <?php require __DIR__ . '/includes/business-finder.php'; ?>
     <div class="kit-grid kit-grid--3 psp-examples">
         <?php $example_slugs = require __DIR__ . '/includes/example-links.php'; ?>
         <?php foreach (require __DIR__ . '/includes/examples.php' as $i => [$type, $line, $features]): ?>
-        <article class="kit-card kit-corners psp-example">
+        <article class="kit-card kit-corners psp-example<?= in_array($i, $finder_found ?? [], true) ? ' psp-example--found' : '' ?>" id="cat-<?= str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT) ?>" tabindex="-1">
             <span class="kit-corners__marks" aria-hidden="true"></span>
             <span class="psp-example__number" aria-hidden="true"><?= str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
             <h3 class="kit-h3 kit-card__title"><?= e($type) ?></h3>
@@ -60,7 +61,7 @@ page_hero('Websites', 'A website that works as hard as you do', 'Fast, clear web
             <?php endif; ?>
         </article>
         <?php endforeach; ?>
-        <article class="kit-card psp-example psp-example--invite psp-cream-card">
+        <article class="kit-card psp-example psp-example--invite psp-cream-card" id="cat-26">
             <span class="psp-example__number" aria-hidden="true">26</span>
             <h3 class="kit-h3 kit-card__title">Your business</h3>
             <p class="psp-example__line">Don't see your business here? We build for many more. Tell us what you do and we'll show you what your website could do.</p>

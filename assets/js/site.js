@@ -299,3 +299,116 @@
     document.querySelectorAll('.psp-charged').forEach(function (el) { io.observe(el); });
   }, 0);
 })();
+
+/* "Find your business" box on the Websites page (includes/business-finder.php).
+   Matches what you type against keywords for each of the 25 categories (the same
+   scoring as includes/business-search.php) and shows the best as buttons.
+   No exact match: the nearest 2-3, plus "Book a free call". Pressing a button
+   scrolls to that category and lights it up. */
+(function () {
+  var form = document.querySelector('.psp-finder');
+  if (!form) return;
+  var data; try { data = JSON.parse(form.getAttribute('data-finder')); } catch (e) { return; }
+  var input = form.querySelector('.psp-finder__input');
+  var out = form.querySelector('.psp-finder__results');
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function norm(s) {
+    s = s.toLowerCase().replace(/&/g, ' and ').replace(/'/g, '');
+    if (s.normalize) s = s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+    s = s.replace(/[^a-z0-9]+/g, ' ').trim();
+    return s.split(' ').map(function (w) { return (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) ? w.slice(0, -1) : w; }).join(' ');
+  }
+  function lev(a, b) {
+    var m = a.length, n = b.length, prev = [], cur, i, j;
+    for (j = 0; j <= n; j++) prev[j] = j;
+    for (i = 1; i <= m; i++) {
+      cur = [i];
+      for (j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[n];
+  }
+  function sim(a, b) { var max = Math.max(a.length, b.length); return max ? 1 - lev(a, b) / max : 0; }
+  function score(q, kw) {
+    if (q === kw) return 100;
+    var words = kw.split(' '), i, j, best;
+    if (words.indexOf(q) !== -1) return 92;
+    if (q.length >= 2 && kw.indexOf(q) === 0) return 85;
+    for (i = 0; i < words.length; i++) if (q.length >= 3 && words[i].indexOf(q) === 0) return 80;
+    if ((' ' + q + ' ').indexOf(' ' + kw + ' ') !== -1) return 60 + 30 * kw.length / q.length;
+    best = sim(q, kw);
+    for (i = 0; i < words.length; i++) best = Math.max(best, sim(q, words[i]));
+    var qw = q.split(' ');
+    for (j = 0; j < qw.length; j++) if (qw[j].length >= 3) for (i = 0; i < words.length; i++) best = Math.max(best, sim(qw[j], words[i]) - 0.05);
+    return best >= 0.7 ? 30 + best * 30 : 0;
+  }
+  data.forEach(function (c) { c.nk = c.k.map(norm); });
+  function matches(typed) {
+    var q = norm(typed), list = [];
+    if (q.length < 2) return [];
+    data.forEach(function (c, i) {
+      var best = 0;
+      for (var k = 0; k < c.nk.length && best < 100; k++) best = Math.max(best, score(q, c.nk[k]));
+      if (best > 0) list.push({ c: c, i: i, s: best });
+    });
+    list.sort(function (a, b) { return b.s - a.s || a.i - b.i; });
+    return list.slice(0, 3);
+  }
+  function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; }
+  function go(n) {
+    var card = document.getElementById('cat-' + n);
+    if (!card) return;
+    document.querySelectorAll('.psp-example--found').forEach(function (x) { x.classList.remove('psp-example--found'); });
+    card.classList.add('psp-in');
+    card.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+    card.classList.add('psp-example--found');
+    card.focus({ preventScroll: true });
+    if (history.replaceState) history.replaceState(null, '', '#cat-' + n);
+  }
+  function show() {
+    var typed = input.value.trim();
+    out.innerHTML = '';
+    if (norm(typed).length < 2) return;
+    var hits = matches(typed);
+    var top = hits.length ? hits[0].s : 0;
+    var good = hits.filter(function (h) { return h.s >= 70 && h.s >= top - 5; });
+    var list = good.length ? good : hits;
+    if (list.length) {
+      out.appendChild(el('p', 'psp-finder__title', good.length ? (good.length > 1 ? 'Best matches' : 'Best match') : 'No exact match. Nearest matches:'));
+      var box = el('div', 'psp-finder__buttons');
+      list.forEach(function (h) {
+        var a = el('a', 'kit-btn psp-finder__hit');
+        a.href = '#cat-' + h.c.n;
+        a.appendChild(el('span', 'psp-finder__num', h.c.n));
+        a.appendChild(document.createTextNode(' ' + h.c.t));
+        box.appendChild(a);
+      });
+      out.appendChild(box);
+    } else {
+      out.appendChild(el('p', 'psp-finder__title', 'We build for many more businesses than these.'));
+    }
+    var call = el('p', 'psp-finder__call', good.length ? 'Not quite right? ' : 'Not sure which fits? ');
+    var btn = el('a', 'kit-btn kit-btn--outline-on-dark kit-btn--small', 'Book a free call');
+    btn.href = '/contact';
+    call.appendChild(btn);
+    out.appendChild(call);
+  }
+  var t;
+  input.addEventListener('input', function () { clearTimeout(t); t = setTimeout(show, 120); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var hits = matches(input.value.trim());
+    show();
+    if (hits.length && hits[0].s >= 70) go(hits[0].c.n);
+  });
+  out.addEventListener('click', function (e) {
+    var a = e.target.closest('.psp-finder__hit');
+    if (!a) return;
+    e.preventDefault();
+    go(a.getAttribute('href').slice(5));
+  });
+  // Arrived with a search already done (JavaScript was off when sent, or a shared link)
+  var first = out.querySelector('.psp-finder__hit');
+  if (first && document.querySelector('.psp-example--found')) setTimeout(function () { go(first.getAttribute('href').slice(5)); }, 300);
+})();
