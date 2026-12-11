@@ -1,36 +1,82 @@
 <?php
-$page = ['title' => 'Software', 'description' => 'Software built around the way your business works, plus our own products.', 'nav' => 'software'];
+$page = ['title' => 'Software', 'description' => 'Custom software built around the way your business works, from booking systems to internal tools, designed to join up with your website and dashboard.', 'nav' => 'software'];
 require __DIR__ . '/includes/header.php';
-require __DIR__ . '/includes/parts.php';
 page_hero('Software', 'Software shaped around your business', 'Not the other way round.', 'software.jpg');
 ?>
-<section class="section">
-  <div class="wrap grid-2">
-    <div class="stack">
-      <h2>Built for you</h2>
-      <p>Booking systems, client portals, quoting tools, stock and job tracking: anything you'd normally rent from a separate service, built to fit how you actually work.</p>
-      <p>We start by mapping your business: who does what, what information moves where, and what slows you down. Then we design the software around that, so it's simple to use from day one.</p>
+<section class="kit-section">
+<div class="kit-container">
+    <div class="kit-split">
+        <div class="kit-split__body">
+            <span class="kit-label">Software</span>
+            <h2 class="kit-h2">Built for you</h2>
+            <?= wave() ?>
+            <p>Booking systems, client portals, quoting tools, stock and job tracking: anything you'd normally rent from a separate service, built to fit how you actually work.</p>
+            <p>We start by mapping your business: who does what, what information moves where, and what slows you down. Then we design the software around that, so it's simple to use from day one.</p>
+        </div>
+        <div class="kit-split__media"><img class="kit-photo kit-photo--4x3" src="/assets/img/software.jpg" alt="" width="1200" height="900" loading="lazy"></div>
     </div>
-    <img class="photo" src="/assets/img/software.jpg" alt="" loading="lazy">
-  </div>
+</div>
 </section>
-<section class="band band-light">
-  <div class="wrap narrow stack">
-    <h2>Built by PSP</h2>
-    <p>We also build our own products, which clients can use or buy.</p>
-    <div class="compare">
-      <div>
-        <h3>PSP Tokens</h3>
-        <p>Pre-paid time tracking for client work. Clients buy tokens, see every one used, and get an evening summary. It's what we use ourselves, and it can be set up in your own brand.</p>
-      </div>
+
+<section class="kit-section kit-section--alt" id="what-we-replace">
+<div class="kit-container">
+    <?php section_head('What we replace', 'One system instead of a stack of subscriptions', 'Each add-on does the job of a service many businesses rent every month. You buy it once with tokens, it plugs into your dashboard, and it already knows your clients.'); ?>
+    <div class="kit-grid kit-grid--2 psp-light-grid psp-replace">
+        <?php foreach ($config['replaces'] as $group => $rows): ?>
+        <article class="psp-light-card">
+            <h3 class="kit-h3 psp-light-card__title"><?= e($group) ?></h3>
+            <ul class="psp-replace__list">
+                <?php foreach ($rows as $r): ?>
+                <li><span class="psp-replace__addon"><?= e($r['addon']) ?></span><span class="psp-replace__instead">Instead of <?= e($r['instead']) ?></span></li>
+                <?php endforeach; ?>
+            </ul>
+        </article>
+        <?php endforeach; ?>
     </div>
-  </div>
+    <p class="psp-replace__small">Names are shown only so you can see what each add-on does. They belong to their owners, who are not connected with us. Many of these services are very good; our add-ons simply put everything in one place you own.</p>
+</div>
 </section>
-<section class="section">
-  <div class="wrap narrow center stack">
-    <h2>Part of something bigger</h2>
-    <p class="lead">Software works best alongside a website that brings customers in and a dashboard to run it from. See <a href="/package">the package</a>.</p>
-    <a class="btn btn-dark" href="/contact">Get in touch</a>
-  </div>
+
+<?php $ex = $config['replaces_example']; $exTotal = array_sum(array_column($ex['lines'], 'monthly')); ?>
+<section class="kit-section">
+<div class="kit-container kit-container--narrow">
+    <?php section_head('A savings example', $ex['title'], 'What four everyday subscriptions cost, at their published UK prices.'); ?>
+    <div class="kit-prices psp-replace__example">
+        <div class="kit-prices__group">
+            <h3 class="kit-h3 kit-prices__title">Every month</h3>
+            <ul class="kit-prices__list">
+                <?php foreach ($ex['lines'] as $l): ?>
+                <li class="kit-price"><span class="kit-price__name"><?= e($l['what']) ?><span class="psp-replace__svc"><?= e($l['service']) ?></span></span><span class="kit-price__leader" aria-hidden="true"></span><span class="kit-price__amount">£<?= number_format($l['monthly'], 2) ?></span></li>
+                <?php endforeach; ?>
+                <li class="kit-price psp-replace__total"><span class="kit-price__name">Total</span><span class="kit-price__leader" aria-hidden="true"></span><span class="kit-price__amount">£<?= number_format($exTotal, 2) ?> a month</span></li>
+                <li class="kit-price psp-replace__total"><span class="kit-price__name">Over a year</span><span class="kit-price__leader" aria-hidden="true"></span><span class="kit-price__amount">£<?= number_format($exTotal * 12) ?></span></li>
+                <li class="kit-price psp-replace__total"><span class="kit-price__name">Over three years</span><span class="kit-price__leader" aria-hidden="true"></span><span class="kit-price__amount">£<?= number_format($exTotal * 36) ?></span></li>
+            </ul>
+        </div>
+        <p class="kit-prices__notes">Prices as of <?= e($config['replaces_checked']) ?>, from published UK prices, before VAT. Introductory and yearly-plan prices where those are the ones shown. Card fees and extra charges are not included.</p>
+    </div>
+    <p class="psp-replace__with">With us, the matching add-ons are paid for once, in tokens, and they're yours. There's no monthly fee for each add-on. Your plan sets out any running costs, such as hosting, before any work starts.</p>
+    <div class="kit-btn-row"><a class="kit-btn" href="/savings">Work out your own savings</a><a class="kit-btn kit-btn--outline" href="/estimate">Estimate your build</a></div>
+</div>
+</section>
+
+<section class="kit-section psp-navy">
+<div class="kit-container kit-container--narrow">
+    <?php section_head('Our own products', 'Built by PSP', 'We also build our own products, which clients can use or buy.'); ?>
+    <article class="kit-card kit-corners">
+        <span class="kit-corners__marks" aria-hidden="true"></span>
+        <h3 class="kit-h3 kit-card__title">PSP Tokens</h3>
+        <p class="kit-card__text">Pre-paid time tracking for client work. Clients buy tokens, see every one used, and get an evening summary. It's what we use ourselves, and it can be set up in your own brand.</p>
+    </article>
+</div>
+</section>
+
+<section class="kit-intro">
+    <div class="kit-container kit-intro__inner">
+        <h2 class="kit-h2">Part of something bigger</h2>
+        <?= wave() ?>
+        <p class="kit-intro__text">Software works best alongside a website that brings customers in and a dashboard to run it from. See <a class="kit-text-link" href="/package">the package</a>.</p>
+        <div class="kit-btn-row"><a class="kit-btn" href="/contact">Get in touch</a><a class="kit-btn kit-btn--outline" href="/build-your-own">Build your own</a></div>
+    </div>
 </section>
 <?php cta_band(); require __DIR__ . '/includes/footer.php'; ?>

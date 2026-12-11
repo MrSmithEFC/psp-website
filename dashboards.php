@@ -1,49 +1,60 @@
 <?php
-$page = ['title' => 'Dashboards', 'description' => 'One login for everything you run. Replace separate subscriptions with one place that is yours.', 'nav' => 'dashboards'];
+$page = ['title' => 'Dashboards', 'description' => 'One login for everything you run. A business dashboard built around you replaces separate subscriptions with one place that is yours to keep.', 'nav' => 'dashboards'];
 require __DIR__ . '/includes/header.php';
-require __DIR__ . '/includes/parts.php';
 page_hero('Dashboards', 'Everything you run, in one place', 'One login for everything you run. Replace separate subscriptions with one place that\'s yours.', 'dashboards.jpg');
 ?>
-<section class="section">
-  <div class="wrap grid-2">
-    <div class="stack">
-      <h2>The problem</h2>
-      <p>Most small businesses end up paying for a different service for every job. A salon might pay one company for bookings, another for payments, another for reminders, another for reviews and another for marketing.</p>
-      <p>That's five logins, five monthly bills, and information that never quite matches up.</p>
+<section class="kit-section">
+<div class="kit-container">
+    <div class="kit-split">
+        <div class="kit-split__body">
+            <span class="kit-label">Dashboards</span>
+            <h2 class="kit-h2">The problem</h2>
+            <?= wave() ?>
+            <p>Most small businesses end up paying for a different service for every job. A salon might pay one company for bookings, another for payments, another for reminders, another for reviews and another for marketing.</p>
+            <p>That's five logins, five monthly bills, and information that never quite matches up.</p>
+        </div>
+        <div class="kit-split__media"><img class="kit-photo kit-photo--4x3" src="/assets/img/dashboards.jpg" alt="" width="1200" height="900" loading="lazy"></div>
     </div>
-    <img class="photo" src="/assets/img/dashboards.jpg" alt="" loading="lazy">
-  </div>
+</div>
 </section>
-<section class="band band-light">
-  <div class="wrap stack">
-    <h2 class="center">Before and after</h2>
-    <div class="compare">
-      <div>
-        <h3>Before</h3>
-        <ul class="list">
-          <li>A booking service</li>
-          <li>A payments service</li>
-          <li>A reminders service</li>
-          <li>A reviews service</li>
-          <li>A marketing service</li>
-        </ul>
-      </div>
-      <div>
-        <h3>After</h3>
-        <ul class="list">
-          <li>One dashboard, one login</li>
-          <li>All your information in one place</li>
-          <li>Built for your business and owned by you</li>
-        </ul>
-      </div>
+
+<section class="kit-section psp-navy">
+<div class="kit-container">
+    <?php section_head('', 'Before and after'); ?>
+    <div class="kit-grid kit-grid--2 psp-compare">
+        <article class="kit-card kit-corners psp-keep-circuit">
+            <span class="kit-corners__marks" aria-hidden="true"></span>
+            <h3 class="kit-h3 kit-card__title">Before</h3>
+            <?php psp_list(['A booking service', 'A payments service', 'A reminders service', 'A reviews service', 'A marketing service']); ?>
+        </article>
+        <article class="kit-card psp-cream-card">
+            <h3 class="kit-h3 kit-card__title">After</h3>
+            <?php psp_list(['One dashboard, one login', 'All your information in one place', 'Built for your business and owned by you']); ?>
+        </article>
     </div>
-  </div>
+</div>
 </section>
-<section class="section">
-  <div class="wrap narrow center stack">
-    <h2>Better with the rest</h2>
-    <p class="lead">A dashboard is the control room for your website and software. See <a href="/package">the package</a>.</p>
-    <a class="btn btn-dark" href="/contact">Get in touch</a>
-  </div>
+
+<section class="kit-section">
+<div class="kit-container">
+    <?php section_head('One login', 'What your dashboard could look like', 'Bookings, payments, reminders and reviews in one place, updating as things happen.'); ?>
+    <?php dashboard_demo(); ?>
+</div>
+</section>
+
+<section class="kit-section psp-navy">
+<div class="kit-container">
+    <?php section_head('Take a look around', 'More from inside the dashboard', 'Real screens from our dashboard, shown with made-up sample data. Click any screen to see it full size.'); ?>
+    <?php dash_gallery(); ?>
+</div>
+</section>
+
+<section class="kit-intro">
+    <div class="kit-container kit-intro__inner">
+        <h2 class="kit-h2">Better with the rest</h2>
+        <?= wave() ?>
+        <p class="kit-intro__text">A dashboard is the control room for your website and software. See <a class="kit-text-link" href="/package">the package</a>.</p>
+        <div class="kit-btn-row"><a class="kit-btn" href="/contact">Get in touch</a><a class="kit-btn kit-btn--outline" href="/build-your-own">Build your own</a></div>
+    </div>
 </section>
 <?php cta_band(); require __DIR__ . '/includes/footer.php'; ?>
