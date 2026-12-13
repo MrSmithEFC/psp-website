@@ -17,8 +17,26 @@ function build_secrets(): array
     static $s = null;
     if ($s !== null) return $s;
     $file = dirname(__DIR__, 2) . '/psp-website-secrets.php';
-    $s = is_file($file) ? (array)(include $file) : [];
+    $s = [];
+    if (is_file($file)) {
+        try {
+            $s = (array)(include $file);
+        } catch (Throwable $t) {   // e.g. a typo in the settings file: carry on without the taster
+            build_log('Settings file psp-website-secrets.php could not be read: ' . $t->getMessage());
+        }
+    }
     return $s;
+}
+
+/** One line per event in HOME/psp-website-data/build-preview-log.txt (no keys, no visitor details beyond the website address). Keeps the last 300 lines. */
+function build_log(string $line): void
+{
+    $dir = dirname(__DIR__, 2) . '/psp-website-data';
+    if (!is_dir($dir) && !@mkdir($dir, 0700, true)) { error_log('Build your own: ' . $line); return; }
+    $file = $dir . '/build-preview-log.txt';
+    $lines = is_file($file) ? (array)@file($file, FILE_IGNORE_NEW_LINES) : [];
+    $lines[] = date('Y-m-d H:i:s') . '  ' . str_replace(["\r", "\n"], ' ', $line);
+    @file_put_contents($file, implode("\n", array_slice($lines, -300)) . "\n", LOCK_EX);
 }
 
 function build_preview_enabled(): bool
@@ -122,14 +140,19 @@ function build_preview(string $url, string $category): array
         ]],
     ];
 
+    // Whole taster must finish well inside the web server's own time limit (often 60 seconds).
+    $started = microtime(true);
+    $deadline = $started + 50;
     $messages = $body['messages'];
     for ($turn = 0; $turn < 3; $turn++) {
+        $left = (int)floor($deadline - microtime(true));
+        if ($left < 8) return ['ok' => false, 'reason' => 'Ran out of time (over 50 seconds) reading the website.'];
         $body['messages'] = $messages;
         $ch = curl_init('https://api.anthropic.com/v1/messages');
         curl_setopt_array($ch, [
             CURLOPT_POST => true,
             CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_TIMEOUT => 75,
+            CURLOPT_TIMEOUT => $left,
             CURLOPT_CONNECTTIMEOUT => 10,
             CURLOPT_HTTPHEADER => [
                 'content-type: application/json',
@@ -145,8 +168,11 @@ function build_preview(string $url, string $category): array
         curl_close($ch);
 
         if ($raw === false || $status !== 200) {
-            error_log('Build your own preview: HTTP ' . $status . ' ' . $err . ' ' . substr((string)$raw, 0, 500));
-            return ['ok' => false, 'reason' => 'The preview service is busy just now.'];
+            // Plain-words reason for the log: the API's own error message (it never contains the key).
+            $apiErr = json_decode((string)$raw, true)['error'] ?? [];
+            $why = $raw === false ? 'could not reach the Claude API (' . $err . ')'
+                : 'Claude API said HTTP ' . $status . ' ' . ($apiErr['type'] ?? '') . ': ' . mb_substr((string)($apiErr['message'] ?? substr((string)$raw, 0, 200)), 0, 300);
+            return ['ok' => false, 'reason' => $why];
         }
         $res = json_decode($raw, true);
         $stop = $res['stop_reason'] ?? '';
@@ -154,15 +180,16 @@ function build_preview(string $url, string $category): array
             $messages[] = ['role' => 'assistant', 'content' => $res['content']];
             continue;
         }
-        if ($stop === 'refusal') return ['ok' => false, 'reason' => 'We could not make an automatic preview of that website.'];
+        if ($stop === 'refusal') return ['ok' => false, 'reason' => 'Claude declined to read that website (refusal).'];
+        if ($stop === 'max_tokens') return ['ok' => false, 'reason' => 'The answer was cut off (max_tokens).'];
 
         $text = '';
         foreach ($res['content'] ?? [] as $block) {
             if (($block['type'] ?? '') === 'text') $text .= $block['text'];
         }
         $data = json_decode($text, true);
-        if (!is_array($data)) return ['ok' => false, 'reason' => 'We could not read that website automatically.'];
-        if (empty($data['found'])) return ['ok' => false, 'reason' => 'We could not read that website automatically. It may be private, or built in a way that hides its words.'];
+        if (!is_array($data)) return ['ok' => false, 'reason' => 'The answer was not in the expected format (stop reason: ' . $stop . ').'];
+        if (empty($data['found'])) return ['ok' => false, 'reason' => 'We could not read that website automatically. It may be private, or built in a way that hides its words (found = false).'];
 
         // Keep it short whatever comes back: headings and a few lines only.
         $cut = fn($s, $n) => mb_substr(trim(strip_tags((string)$s)), 0, $n);
@@ -181,7 +208,7 @@ function build_preview(string $url, string $category): array
         foreach (array_slice((array)($data['services'] ?? []), 0, 3) as $sv) {
             $out['services'][] = ['title' => $cut($sv['title'] ?? '', 40), 'text' => $cut($sv['text'] ?? '', 120)];
         }
-        return ['ok' => true, 'data' => $out];
+        return ['ok' => true, 'data' => $out, 'seconds' => round(microtime(true) - $started)];
     }
     return ['ok' => false, 'reason' => 'Your website took too long to read.'];
 }

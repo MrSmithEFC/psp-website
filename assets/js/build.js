@@ -224,13 +224,22 @@
             form.scrollIntoView({ behavior: 'smooth', block: 'start' });
             return;
           }
-          if (res.preview) {
-            renderPreview(res.preview);
-            message('<p class="kit-info__title">Thank you</p><p>Here is a quick taster of your home page. Your project is now under review.</p>');
-          } else {
-            message('<p class="kit-info__title">Thank you</p><p>Your project is now under review.</p>');
-          }
-          show('psp-build-full', true);
+          // Request is safely with us. Now ask for the instant taster (a second, separate request).
+          message('<p class="kit-info__title">Thank you</p><p>Your project is now under review. We\'ve emailed you a copy.</p>');
+          if (!res.preview_token) { show('psp-build-full', true); return; }
+          show('psp-build-working', true);
+          var fd = new FormData();
+          fd.append('preview_token', res.preview_token);
+          return fetch(form.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+            .then(function (r) { return r.json(); })
+            .then(function (p) {
+              if (p && p.preview) {
+                renderPreview(p.preview);
+                message('<p class="kit-info__title">Thank you</p><p>Here is a quick taster of your home page. Your project is now under review.</p>');
+              }
+            })
+            .catch(function () { /* no taster this time: the full preview follows by email */ })
+            .then(function () { show('psp-build-working', false); show('psp-build-full', true); });
         })
         .catch(function () {
           show('psp-build-working', false);

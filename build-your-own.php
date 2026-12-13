@@ -7,6 +7,66 @@ require_once __DIR__ . '/includes/example-lookup.php';
 require_once __DIR__ . '/includes/build-preview.php';
 
 $categories = require __DIR__ . '/includes/examples.php';
+
+// Safety net for the page's background requests: whatever happens (a PHP warning printed on the
+// page, a fatal error), the browser always gets a clean JSON answer instead of a broken one, and
+// the reason is written to HOME/psp-website-data/build-preview-log.txt for us to read.
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_contains((string)($_SERVER['HTTP_ACCEPT'] ?? ''), 'application/json')) {
+    ob_start();
+    register_shutdown_function(function () {
+        $e = error_get_last();
+        if (!$e || !in_array($e['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR, E_USER_ERROR], true)) return;
+        build_log('PHP error: ' . $e['message'] . ' in ' . basename($e['file']) . ' line ' . $e['line']);
+        while (ob_get_level()) ob_end_clean();
+        if (!headers_sent()) { http_response_code(200); header('Content-Type: application/json'); }
+        echo json_encode(!empty($_POST['preview_token'])
+            ? ['ok' => true, 'preview' => null]
+            : ['ok' => false, 'errors' => ['Sorry, something went wrong on our side. Please try again, or email us at enquiries@paulsmithpublications.com.']]);
+    });
+}
+
+// Step 2 of sending: the page asks for the instant taster AFTER the request has been emailed to us.
+// If this is slow or fails, the visitor just sees "We're preparing your full preview", never an error.
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['preview_token'])) {
+    $job = $_SESSION['build_preview_job'] ?? null;
+    $preview = null;
+    if ($job && hash_equals((string)$job['token'], (string)$_POST['preview_token']) && $job['at'] > time() - 600) {
+        unset($_SESSION['build_preview_job']);
+        session_write_close();            // don't hold the visitor's session while we wait
+        @set_time_limit(90);
+        try {
+            $r = build_preview($job['site'], $job['category']);
+        } catch (Throwable $t) {
+            $r = ['ok' => false, 'reason' => 'PHP: ' . $t->getMessage()];
+        }
+        if ($r['ok']) {
+            $preview = $r['data'];
+            build_log('Taster made for ' . $job['site'] . ' in ' . ($r['seconds'] ?? '?') . 's');
+            try {
+                require_once __DIR__ . '/includes/mailer.php';
+                $rows = [
+                    'Name' => $job['name'], 'Email' => $job['email'], 'Example chosen' => $job['label'], 'Current website' => $job['site'],
+                    'Their business name' => $preview['business_name'], 'Headline used' => $preview['headline'], 'Intro used' => $preview['intro'],
+                    'Services used' => implode("\n", array_map(fn($sv) => $sv['title'] . ': ' . $sv['text'], $preview['services'])),
+                ];
+                $catName = $preview['business_category'] !== '' ? $preview['business_category'] . ' ' . ($categories[(int)$preview['business_category'] - 1][0] ?? '') : '-';
+                $rows['Their business'] = ($preview['business_type'] ?: '-') . "\nCategory: $catName\n" . ($preview['business_summary'] ?: '');
+                $text = "Build your own taster shown on the website\n\n";
+                foreach ($rows as $k => $v) $text .= "$k: $v\n";
+                $html = email_html('Build your own taster', '<p style="margin:0 0 16px;">The instant taster below was shown to this visitor. Their request email arrived just before this one.</p>', $rows, '', $config);
+                send_email($config, $config['email'], 'Build your own taster: ' . str_replace(["\r", "\n"], ' ', $job['name']) . ' (example ' . $job['code'] . ')', $html, $text, $job['email']);
+            } catch (Throwable $t) {
+                build_log('Taster email not sent: ' . $t->getMessage());
+            }
+        } else {
+            build_log('Taster not shown for ' . $job['site'] . ': ' . $r['reason']);
+        }
+    }
+    while (ob_get_level()) ob_end_clean();
+    header('Content-Type: application/json');
+    echo json_encode(['ok' => true, 'preview' => $preview]);
+    exit;
+}
 $slugs = require __DIR__ . '/includes/example-links.php';
 $templates = require __DIR__ . '/includes/templates.php';
 
@@ -42,7 +102,6 @@ $old = ['name' => '', 'business' => '', 'email' => '', 'phone' => '', 'site' => 
 
 // The page's script sends the form in the background and shows the preview on the page.
 $wantsJson = str_contains((string)($_SERVER['HTTP_ACCEPT'] ?? ''), 'application/json');
-$preview = null; $previewNote = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $old = [
@@ -76,17 +135,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (mb_strlen($old['notes']) > 3000) $errors[] = 'Please shorten your notes (up to 3,000 characters).';
 
     if (!$errors) {
-        if (!$spam && $wantsJson) {
-            if (!build_preview_enabled()) {
-                $previewNote = 'We\'re preparing your full preview.';
-            } elseif (!build_preview_allowed((string)($_SERVER['REMOTE_ADDR'] ?? ''))) {
-                $previewNote = 'We\'re preparing your full preview.';
+        // The taster is made in a SECOND request (see the top of this file), so the lead email
+        // always goes first and a slow website or a busy preview service can never lose a request.
+        $previewToken = null;
+        if (!$spam && $wantsJson && build_preview_enabled()) {
+            if (build_preview_allowed((string)($_SERVER['REMOTE_ADDR'] ?? ''))) {
+                $previewToken = bin2hex(random_bytes(12));
+                $_SESSION['build_preview_job'] = [
+                    'token' => $previewToken, 'at' => time(), 'site' => $old['site'],
+                    'category' => $chosen['category'], 'label' => $chosen['label'], 'code' => $chosen['code'],
+                    'name' => $old['name'], 'email' => $old['email'],
+                ];
             } else {
-                @set_time_limit(120);
-                $r = build_preview($old['site'], $chosen['category']);
-                if ($r['ok']) $preview = $r['data'];
-                else $previewNote = 'We\'re preparing your full preview.';
-                if (!$r['ok']) error_log('Build your own taster not shown: ' . $r['reason']);
+                build_log('Taster skipped: daily limit reached, or the counts folder could not be written');
             }
         }
         if (!$spam) {
@@ -103,18 +164,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'Current website' => $old['site'],
                 'Permission'      => "Yes: website, images and review. Ticked on $when from IP address " . ($_SERVER['REMOTE_ADDR'] ?? 'unknown') . ".\nWording agreed: \"$consentText\"",
                 'Notes'           => $old['notes'] ?: '-',
-                'Instant taster' => $preview ? 'Shown on the website (details below)' : 'Not shown (no API key yet, daily limit reached, site unreadable, or JavaScript off)',
+                'Instant taster' => $previewToken ? 'Being made now. If it works, a second email "Build your own taster" follows within a minute with the details.' : 'Not made (no API key yet, daily limit reached, or JavaScript off)',
             ];
             $source = lead_source_from_post($config['heard_about']);   // where they first came from
             $rows += lead_source_rows($source);
-            if ($preview) {
-                $rows['Their business name'] = $preview['business_name'];
-                $rows['Headline used'] = $preview['headline'];
-                $rows['Intro used'] = $preview['intro'];
-                $rows['Services used'] = implode("\n", array_map(fn($sv) => $sv['title'] . ': ' . $sv['text'], $preview['services']));
-                $cat = $preview['business_category'] !== '' ? $preview['business_category'] . ' ' . ($categories[(int)$preview['business_category'] - 1][0] ?? '') : '-';
-                $rows['Their business'] = ($preview['business_type'] ?: '-') . "\nCategory: $cat\n" . ($preview['business_summary'] ?: '');
-            }
             $text = "New \"Build your own\" request from the website\n\n";
             foreach ($rows as $k => $v) $text .= "$k: $v\n";
             $html = email_html(
@@ -136,19 +189,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'Your project is under review',
                     '<p style="margin:0 0 16px;">Hi ' . $h($first) . ',</p><p style="margin:0 0 16px;">' . $h($msg) . '</p><p style="margin:0 0 8px;">Your choices:</p>',
                     ['Example' => $chosen['label'], 'Your website' => $old['site']],
-                    '<p style="margin:0;">Best wishes,<br><strong>' . e($config['site_name']) . '</strong></p>',
+                    '<p style="margin:0;">Best wishes,<br><strong>' . $h($config['site_name']) . '</strong></p>',
                     $config
                 );
                 send_email($config, $old['email'], 'Your project is under review', $replyHtml, $replyText, $config['site_name'] . ' <' . $config['email'] . '>');
             } else {
+                unset($_SESSION['build_preview_job']);
+                build_log('Lead email could not be sent (mail() said no)');
                 $errors[] = 'Sorry, your request could not be sent just now. Please email us at ' . $config['email'] . (!empty($config['show_phone']) ? ' or call ' . $config['phone_display'] : '') . '.';
             }
         }
         if (!$errors) {
             $_SESSION['build_sent_at'] = time();
             if ($wantsJson) {
+                while (ob_get_level()) ob_end_clean();   // drop any stray warning text
                 header('Content-Type: application/json');
-                echo json_encode(['ok' => true, 'preview' => $preview, 'note' => $previewNote]);
+                echo json_encode(['ok' => true, 'preview_token' => $previewToken]);
                 exit;
             }
             $_SESSION['csrf'] = bin2hex(random_bytes(16));
@@ -159,6 +215,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 if ($wantsJson && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    while (ob_get_level()) ob_end_clean();   // drop any stray warning text
     header('Content-Type: application/json');
     echo json_encode(['ok' => false, 'errors' => $errors]);
     exit;
