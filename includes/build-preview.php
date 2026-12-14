@@ -118,6 +118,81 @@ function build_preview_allowed(string $visitor): bool
 }
 
 /**
+ * Read the visitor's home page ourselves (like a normal browser) and keep only the words that matter:
+ * title, description, headings, short paragraphs, phone/email links and any business details the site
+ * publishes for Google (JSON-LD). Returns '' if the page can't be read. Safe: public addresses only,
+ * at most 3 redirects, 2 MB, 12 seconds.
+ */
+function build_fetch_text(string $url): string
+{
+    $raw = '';
+    for ($hop = 0; $hop < 4; $hop++) {
+        $parts = parse_url($url);
+        $scheme = strtolower($parts['scheme'] ?? '');
+        $host = strtolower($parts['host'] ?? '');
+        if (!in_array($scheme, ['http', 'https'], true) || $host === '') return '';
+        $port = (int)($parts['port'] ?? ($scheme === 'https' ? 443 : 80));
+        if (!in_array($port, [80, 443], true)) return '';
+        $ip = filter_var($host, FILTER_VALIDATE_IP) ? $host : gethostbyname($host);
+        if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) return ''; // never our own server or private networks
+        $ch = curl_init($url);
+        $body = '';
+        curl_setopt_array($ch, [
+            CURLOPT_RESOLVE => ["$host:$port:$ip"],          // use the address we just checked
+            CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_TIMEOUT => 12,
+            CURLOPT_CONNECTTIMEOUT => 6,
+            CURLOPT_ENCODING => '',
+            CURLOPT_USERAGENT => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
+            CURLOPT_HTTPHEADER => ['Accept: text/html,application/xhtml+xml', 'Accept-Language: en-GB,en;q=0.9'],
+            CURLOPT_HEADER => false,
+            CURLOPT_WRITEFUNCTION => function ($c, $chunk) use (&$body) {
+                $body .= $chunk;
+                return strlen($body) > 2000000 ? 0 : strlen($chunk);
+            },
+        ]);
+        curl_exec($ch);
+        $status = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        $next = (string)curl_getinfo($ch, CURLINFO_REDIRECT_URL);
+        curl_close($ch);
+        if ($status >= 300 && $status < 400 && $next !== '') { $url = $next; continue; }
+        if ($status !== 200) { build_log("Own read of $url: HTTP $status"); return ''; }
+        $raw = $body;
+        break;
+    }
+    return build_extract_text($raw);
+}
+
+/** The useful words from a page's HTML (see build_fetch_text). */
+function build_extract_text(string $raw): string
+{
+    if ($raw === '' || !class_exists('DOMDocument')) return '';
+
+    $doc = new DOMDocument();
+    libxml_use_internal_errors(true);
+    $doc->loadHTML('<?xml encoding="UTF-8">' . $raw, LIBXML_NONET | LIBXML_NOWARNING | LIBXML_NOERROR);
+    libxml_clear_errors();
+    $xp = new DOMXPath($doc);
+    $out = [];
+    $add = function (string $label, string $t) use (&$out) {
+        $t = trim(preg_replace('/\s+/u', ' ', html_entity_decode($t, ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+        if ($t !== '' && mb_strlen($t) < 1500 && !in_array("$label: $t", $out, true)) $out[] = "$label: $t";
+    };
+    foreach ($xp->query('//title') as $n) $add('Page title', $n->textContent);
+    foreach ($xp->query('//meta[@name="description" or @property="og:description" or @property="og:site_name" or @property="og:title"]/@content') as $n) $add('Description', $n->nodeValue);
+    foreach ($xp->query('//script[@type="application/ld+json"]') as $n) $add('Business details for search engines', mb_substr($n->textContent, 0, 1400));
+    foreach ($xp->query('//script|//style|//noscript|//svg|//template') as $n) $n->parentNode->removeChild($n);
+    foreach ($xp->query('//h1|//h2|//h3|//h4|//p|//li|//td|//address|//figcaption|//blockquote|//a[starts-with(@href,"tel:") or starts-with(@href,"mailto:")]') as $n) {
+        $tag = strtolower($n->nodeName);
+        $label = $tag[0] === 'h' && strlen($tag) === 2 ? 'Heading' : ($tag === 'a' ? 'Contact link' : 'Text');
+        $text = $tag === 'a' ? $n->getAttribute('href') . ' ' . $n->textContent : $n->textContent;
+        $add($label, $text);
+    }
+    $text = implode("\n", $out);
+    return mb_substr($text, 0, 24000);
+}
+
+/**
  * Returns ['ok' => true, 'data' => [...]] or ['ok' => false, 'reason' => 'plain words'].
  */
 function build_preview(string $url, string $category): array
@@ -152,8 +227,17 @@ function build_preview(string $url, string $category): array
         ],
     ];
 
+    // First read the page ourselves: quicker, cheaper and works on sites that turn away AI readers.
+    $pageText = build_fetch_text($url);
+    if (mb_strlen($pageText) < 150) {
+        build_log('Own read of ' . $url . ' found ' . mb_strlen($pageText) . ' characters, so Claude will fetch it instead');
+        $pageText = '';
+    }
+
     $system = 'You help a web design company show a small business owner how their business would look on a new website. '
-        . 'Fetch the home page of the website the user gives (and at most one more page from the same site if the home page has too little). '
+        . ($pageText !== ''
+            ? 'The user gives the words we read from their home page, inside <website_text> tags. Use only those words. '
+            : 'Fetch the home page of the website the user gives (and at most one more page from the same site if the home page has too little). ')
         . 'Pick out only a few short pieces, in the business\'s own words where possible, and UK English: '
         . 'business_name; headline (up to 10 words); intro (up to 40 words); services: exactly 3 items, each a title of up to 4 words and text of up to 15 words; '
         . 'phone, email and town only if shown on the site, otherwise an empty string. '
@@ -161,7 +245,7 @@ function build_preview(string $url, string $category): array
         . 'Also describe THEIR business (not the example they chose): business_type in plain words (e.g. "family-run bakery"); '
         . 'business_category: the two-digit code of the closest category from this list, or an empty string if none fits: ' . $catList . '; '
         . 'business_summary: one or two plain sentences on what they do and where. '
-        . 'If the site cannot be fetched or is not a business website, set found to false and leave the other fields empty.';
+        . 'Set found to false only if there is nothing at all about a business; if there is a little, do your best with it.';
 
     $body = [
         'model' => 'claude-opus-5-5',
@@ -172,18 +256,21 @@ function build_preview(string $url, string $category): array
             'format' => ['type' => 'json_schema', 'schema' => $schema],
         ],
         'fallbacks' => 'default',
-        'tools' => [[
+        'messages' => [[
+            'role' => 'user',
+            'content' => "Business type: $category\nTheir current website: $url"
+                . ($pageText !== '' ? "\n\n<website_text>\n" . $pageText . "\n</website_text>" : ''),
+        ]],
+    ];
+    if ($pageText === '') {
+        $body['tools'] = [[
             'type' => 'web_fetch_20260318',
             'name' => 'web_fetch',
             'max_uses' => 2,
             'allowed_domains' => [$host],
             'max_content_tokens' => 12000,
-        ]],
-        'messages' => [[
-            'role' => 'user',
-            'content' => "Business type: $category\nTheir current website: $url",
-        ]],
-    ];
+        ]];
+    }
 
     // Whole taster must finish well inside the web server's own time limit (often 60 seconds).
     $started = microtime(true);
@@ -234,7 +321,7 @@ function build_preview(string $url, string $category): array
         }
         $data = json_decode($text, true);
         if (!is_array($data)) return ['ok' => false, 'reason' => 'The answer was not in the expected format (stop reason: ' . $stop . ').'];
-        if (empty($data['found'])) return ['ok' => false, 'reason' => 'We could not read that website automatically. It may be private, or built in a way that hides its words (found = false).'];
+        if (empty($data['found'])) return ['ok' => false, 'reason' => 'We could not read that website automatically. It may be private, or built in a way that hides its words (found = false).', 'how' => $pageText !== '' ? 'own read' : 'Claude fetch'];
 
         // Keep it short whatever comes back: headings and a few lines only.
         $cut = fn($s, $n) => mb_substr(trim(strip_tags((string)$s)), 0, $n);
@@ -253,7 +340,7 @@ function build_preview(string $url, string $category): array
         foreach (array_slice((array)($data['services'] ?? []), 0, 3) as $sv) {
             $out['services'][] = ['title' => $cut($sv['title'] ?? '', 40), 'text' => $cut($sv['text'] ?? '', 120)];
         }
-        return ['ok' => true, 'data' => $out, 'seconds' => round(microtime(true) - $started)];
+        return ['ok' => true, 'data' => $out, 'seconds' => round(microtime(true) - $started), 'how' => $pageText !== '' ? 'own read' : 'Claude fetch'];
     }
     return ['ok' => false, 'reason' => 'Your website took too long to read.'];
 }

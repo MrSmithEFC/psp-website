@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['preview_token'])) {
         }
         if ($r['ok']) {
             $preview = $r['data'];
-            build_log('Taster made for ' . $job['site'] . ' in ' . ($r['seconds'] ?? '?') . 's');
+            build_log('Taster made for ' . $job['site'] . ' in ' . ($r['seconds'] ?? '?') . 's (' . ($r['how'] ?? '') . ')');
             try {
                 require_once __DIR__ . '/includes/mailer.php';
                 $rows = [
@@ -67,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['preview_token'])) {
                 build_log('Taster email not sent: ' . $t->getMessage());
             }
         } else {
-            build_log('Taster not shown for ' . $job['site'] . ': ' . $r['reason']);
+            build_log('Taster not shown for ' . $job['site'] . ': ' . $r['reason'] . (isset($r['how']) ? ' (' . $r['how'] . ')' : ''));
         }
     }
     while (ob_get_level()) ob_end_clean();
