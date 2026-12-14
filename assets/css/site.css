@@ -801,7 +801,7 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-build-mini__hero span { font-size: 12px; opacity: .8; }
 .psp-build-mini__hero u { align-self: flex-start; text-decoration: none; font-size: 11px; padding: 4px 10px; border-radius: 3px; background: var(--t-pr); color: var(--t-on-pr); }
 .psp-build-mini__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.psp-build-mini__cards i { height: 16px; border-radius: 3px; background: var(--t-card); border-top: 3px solid var(--t-ac); }
+.psp-build-mini__cards i { height: 16px; border-radius: 3px; background: var(--t-card); border-top: 3px solid var(--t-pr); }
 
 .psp-build-empty { text-align: center; padding: 30px; border: 1px dashed var(--kit-border-colour); border-radius: var(--kit-radius); }
 .psp-build-chosen { text-align: center; margin-bottom: 26px; }
@@ -890,7 +890,7 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-site__hero p { margin: 0 auto 22px; max-width: 620px; font-size: 18px; line-height: 1.6; }
 .psp-site__btn { display: inline-block; padding: 12px 28px; border-radius: 6px; background: var(--t-pr); color: var(--t-on-pr); }
 .psp-site__services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 36px 28px; }
-.psp-site__services div { padding: 20px; border-radius: 8px; background: var(--t-card); border-top: 4px solid var(--t-ac); }
+.psp-site__services div { padding: 20px; border-radius: 8px; background: var(--t-card); border-top: 4px solid var(--t-pr); }
 .psp-site__services b { display: block; font-family: var(--t-head); font-weight: 400; font-size: 20px; margin-bottom: 6px; }
 .psp-site__services p { margin: 0; font-size: 15px; line-height: 1.55; }
 .psp-site__foot { padding: 16px 28px; border-top: 1px solid var(--t-line); font-size: 14px; text-align: center; color: var(--t-soft); }
