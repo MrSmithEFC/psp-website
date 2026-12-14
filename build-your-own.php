@@ -122,7 +122,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'heard_about' => (string)($_POST['heard_about'] ?? ''),
         'consent'  => ($_POST['consent'] ?? '') === 'yes',
     ];
-    // Accept "mybusiness.co.uk" as well as a full address
+    // Be forgiving with the address: "www.mybusiness,co.uk " (comma for a dot, spaces) and no https:// are all fine
+    $old['site'] = preg_replace('/\s+/u', '', str_replace([',', '。', '．'], '.', $old['site']));
+    $old['site'] = preg_replace('#^(https?)(?:[:;]/{0,2}|/{1,2})#i', '$1://', $old['site']);   // "http//", "https:/" and similar
+    $old['site'] = rtrim($old['site'], '.');
     if ($old['site'] !== '' && !preg_match('#^https?://#i', $old['site'])) $old['site'] = 'https://' . $old['site'];
 
     $spam = ($_POST['website'] ?? '') !== '' || (time() - (int)($_POST['t'] ?? 0)) < 3;
