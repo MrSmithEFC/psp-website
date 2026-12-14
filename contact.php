@@ -90,6 +90,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $sent = send_email($config, $config['email'], $subject, $html, $text,
                 $clean($old['name']) . ' <' . $old['email'] . '>');
 
+            // Also into Leads on Mr Smith's dashboard (kept safe and sent again later if it can't be reached).
+            require_once __DIR__ . '/includes/dashboard-leads.php';
+            dashboard_lead_queue([
+                'kind' => 'enquiry', 'enquiry_type' => $enquiryType,
+                'name' => $old['name'], 'email' => $old['email'], 'phone' => $old['phone'], 'business' => $old['business'],
+                'services' => $old['services'], 'budget' => $old['budget'], 'message' => $old['message'],
+                'page' => $from404 ? '/contact (from a missing page: ' . $missing . ')' : '/contact',
+                'example' => $liked['code'] ?? '', 'example_label' => $liked['label'] ?? '', 'example_url' => $liked['url'] ?? '',
+            ] + $source);
+
             if ($sent) {
                 $first = $clean(explode(' ', $old['name'])[0]);
                 $replyText = "Hi $first,\n\n"

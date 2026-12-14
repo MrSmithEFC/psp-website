@@ -4,6 +4,9 @@ $config = require __DIR__ . '/config.php';
 require_once __DIR__ . '/parts.php';
 require_once __DIR__ . '/menu.php';
 require_once __DIR__ . '/seo.php';
+// Leads that couldn't reach the dashboard earlier are tried again after this page has been sent (at most every 10 minutes).
+require_once __DIR__ . '/dashboard-leads.php';
+dashboard_leads_retry_later();
 $current = $page['nav'] ?? '';
 $cur = fn(string $key) => $current === $key ? ' aria-current="page"' : '';
 // Version stamp from each file's last change, so browsers and the host's cache

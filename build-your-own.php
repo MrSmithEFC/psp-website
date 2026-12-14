@@ -15,6 +15,22 @@ if (($_GET['check'] ?? '') === 'taster') {
     foreach (build_check() as $k => $v) echo "$k: $v\n";
     exit;
 }
+// Same for the link to the dashboard's Leads: /build-your-own?check=leads (yes/no answers only, never the key).
+// Add &send=1 to try sending any waiting leads now.
+if (($_GET['check'] ?? '') === 'leads') {
+    require_once __DIR__ . '/includes/dashboard-leads.php';
+    header('Content-Type: text/plain; charset=UTF-8');
+    header('X-Robots-Tag: noindex');
+    $s = build_secrets();
+    $sentNow = ($_GET['send'] ?? '') === '1' ? dashboard_leads_flush(20, true) : null;
+    echo 'Dashboard address in settings file: ' . (trim((string)($s['dashboard_leads_url'] ?? '')) === '' ? 'NO' : 'yes') . "\n";
+    echo 'Dashboard key in settings file: ' . (strlen(trim((string)($s['dashboard_leads_key'] ?? ''))) >= 24 ? 'yes' : (empty($s['dashboard_leads_key']) ? 'NO' : 'too short (use at least 32 letters and numbers)')) . "\n";
+    echo 'Ready to send leads: ' . (dashboard_leads_settings() ? 'yes' : 'NO') . "\n";
+    echo 'PHP can call the internet (curl): ' . (function_exists('curl_init') ? 'yes' : 'NO') . "\n";
+    echo 'Leads waiting to be sent: ' . dashboard_leads_waiting() . "\n";
+    if ($sentNow !== null) echo "Sent just now: $sentNow\n";
+    exit;
+}
 
 // Safety net for the page's background requests: whatever happens (a PHP warning printed on the
 // page, a fatal error), the browser always gets a clean JSON answer instead of a broken one, and
@@ -63,6 +79,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['preview_token'])) {
                 foreach ($rows as $k => $v) $text .= "$k: $v\n";
                 $html = email_html('Build your own taster', '<p style="margin:0 0 16px;">The instant taster below was shown to this visitor. Their request email arrived just before this one.</p>', $rows, '', $config);
                 send_email($config, $config['email'], 'Build your own taster: ' . str_replace(["\r", "\n"], ' ', $job['name']) . ' (example ' . $job['code'] . ')', $html, $text, $job['email']);
+                if (!empty($job['lead_id'])) {   // "Their business" and the taster onto the same lead in the dashboard
+                    require_once __DIR__ . '/includes/dashboard-leads.php';
+                    dashboard_lead_queue(['event' => 'taster', 'id' => $job['lead_id'], 'business_type' => $preview['business_type'] ?? '',
+                        'business_category' => $preview['business_category'] ?? '', 'business_summary' => $preview['business_summary'] ?? '',
+                        'taster' => ['business_name' => $preview['business_name'] ?? '', 'headline' => $preview['headline'] ?? '', 'intro' => $preview['intro'] ?? '',
+                            'services' => array_values(array_map(fn($sv) => ['title' => (string)($sv['title'] ?? ''), 'text' => (string)($sv['text'] ?? '')], (array)($preview['services'] ?? [])))]]);
+                }
             } catch (Throwable $t) {
                 build_log('Taster email not sent: ' . $t->getMessage());
             }
@@ -100,6 +123,7 @@ foreach ($templates as $t) {
 $consentText = "I own this website, or have the owner's permission, and I'm happy for Paul Smith Publications to read all of its public pages, with help from Claude (an AI assistant), to put my content into the example I chose and to prepare a free health check of how well it shows up on Google and in AI search tools. "
     . "I also own, or have the right to use, the photos and images on it, and I'm happy for them to be used in my preview and my new website. "
     . "The preview and health check are for me only and aren't published.";
+$consentVersion = '2026-12-05';   // change this date whenever the wording above changes (it travels with each lead)
 
 $chosen = example_lookup((string)($_POST['example'] ?? $_GET['example'] ?? ''));
 require_once __DIR__ . '/includes/lead-source.php';
@@ -193,6 +217,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             );
             $subject = 'Build your own: ' . $clean($old['name']) . ' (example ' . $chosen['code'] . ')';
             $sent = send_email($config, $config['email'], $subject, $html, $text, $clean($old['name']) . ' <' . $old['email'] . '>');
+
+            // Also into Leads on Mr Smith's dashboard, with the permission wording word for word (kept safe and sent again later if needed).
+            require_once __DIR__ . '/includes/dashboard-leads.php';
+            $leadId = dashboard_lead_queue([
+                'kind' => 'build_your_own', 'enquiry_type' => 'Build your own',
+                'name' => $old['name'], 'email' => $old['email'], 'phone' => $old['phone'], 'business' => $old['business'],
+                'website' => $old['site'], 'message' => $old['notes'], 'page' => '/build-your-own',
+                'example' => $chosen['code'], 'example_label' => $chosen['label'], 'example_url' => $chosen['url'] ?? '',
+                'consents' => dashboard_lead_consents($consentText, $old['consent'], gmdate('c'), (string)($_SERVER['REMOTE_ADDR'] ?? ''), $consentVersion),
+            ] + $source);
+            if ($previewToken) $_SESSION['build_preview_job']['lead_id'] = $leadId;
 
             if ($sent) {
                 $first = $clean(explode(' ', $old['name'])[0]);
