@@ -1,6 +1,7 @@
 <?php
 session_start();
 $config = require __DIR__ . '/includes/config.php';
+require_once __DIR__ . '/includes/parts.php';   // e() is needed by the thank-you email, before the page header loads
 require_once __DIR__ . '/includes/example-lookup.php';
 require_once __DIR__ . '/includes/lead-source.php';
 
