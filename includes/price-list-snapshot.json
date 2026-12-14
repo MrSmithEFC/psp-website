@@ -1,0 +1,517 @@
+{
+ "ok": true,
+ "unit": "tokens",
+ "changed_at": "2026-12-14 snapshot",
+ "items": [
+  {
+   "key": "site-small",
+   "category": "Websites",
+   "name": "Small website, up to 5 pages",
+   "description": "Built from the example website the client picks, in their own words and photos.",
+   "tokens_from": 8,
+   "tokens_to": 14,
+   "from": true,
+   "label": "8 to 14 tokens"
+  },
+  {
+   "key": "site-medium",
+   "category": "Websites",
+   "name": "Medium website, 6 to 12 pages",
+   "description": "",
+   "tokens_from": 14,
+   "tokens_to": 24,
+   "from": true,
+   "label": "14 to 24 tokens"
+  },
+  {
+   "key": "site-large",
+   "category": "Websites",
+   "name": "Large website, 13 pages or more",
+   "description": "",
+   "tokens_from": 24,
+   "tokens_to": 40,
+   "from": true,
+   "label": "24 to 40 tokens"
+  },
+  {
+   "key": "extra-booking",
+   "category": "Website extras",
+   "name": "Online booking",
+   "description": "",
+   "tokens_from": 4,
+   "tokens_to": 8,
+   "from": true,
+   "label": "4 to 8 tokens"
+  },
+  {
+   "key": "extra-shop",
+   "category": "Website extras",
+   "name": "Online shop",
+   "description": "",
+   "tokens_from": 10,
+   "tokens_to": 20,
+   "from": true,
+   "label": "10 to 20 tokens"
+  },
+  {
+   "key": "extra-login",
+   "category": "Website extras",
+   "name": "Customer log in",
+   "description": "",
+   "tokens_from": 6,
+   "tokens_to": 12,
+   "from": true,
+   "label": "6 to 12 tokens"
+  },
+  {
+   "key": "extra-blog",
+   "category": "Website extras",
+   "name": "News or blog",
+   "description": "",
+   "tokens_from": 2,
+   "tokens_to": 4,
+   "from": true,
+   "label": "2 to 4 tokens"
+  },
+  {
+   "key": "software-simple",
+   "category": "Software",
+   "name": "One simple tool",
+   "description": "Software built for the business, owned outright.",
+   "tokens_from": 12,
+   "tokens_to": 24,
+   "from": true,
+   "label": "12 to 24 tokens"
+  },
+  {
+   "key": "software-few",
+   "category": "Software",
+   "name": "A few connected tools",
+   "description": "",
+   "tokens_from": 30,
+   "tokens_to": 60,
+   "from": true,
+   "label": "30 to 60 tokens"
+  },
+  {
+   "key": "software-complete",
+   "category": "Software",
+   "name": "A complete system",
+   "description": "",
+   "tokens_from": 60,
+   "tokens_to": 120,
+   "from": true,
+   "label": "60 to 120 tokens"
+  },
+  {
+   "key": "dashboard-essentials",
+   "category": "Dashboards",
+   "name": "Dashboard: the essentials, up to 5 sections",
+   "description": "",
+   "tokens_from": 10,
+   "tokens_to": 20,
+   "from": true,
+   "label": "10 to 20 tokens"
+  },
+  {
+   "key": "dashboard-growing",
+   "category": "Dashboards",
+   "name": "Dashboard: growing, 6 to 12 sections",
+   "description": "",
+   "tokens_from": 20,
+   "tokens_to": 40,
+   "from": true,
+   "label": "20 to 40 tokens"
+  },
+  {
+   "key": "dashboard-everything",
+   "category": "Dashboards",
+   "name": "Dashboard: everything in one place, 13 or more",
+   "description": "",
+   "tokens_from": 40,
+   "tokens_to": 70,
+   "from": true,
+   "label": "40 to 70 tokens"
+  },
+  {
+   "key": "addon-stages",
+   "category": "Dashboard add-ons",
+   "name": "Stage payments",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 2,
+   "tokens_to": null,
+   "from": false,
+   "label": "2 tokens"
+  },
+  {
+   "key": "addon-vehicles",
+   "category": "Dashboard add-ons",
+   "name": "Vehicles & mileage",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 2,
+   "tokens_to": null,
+   "from": false,
+   "label": "2 tokens"
+  },
+  {
+   "key": "addon-pack-beauty",
+   "category": "Dashboard add-ons",
+   "name": "Hair & beauty extras",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 3,
+   "tokens_to": null,
+   "from": false,
+   "label": "3 tokens"
+  },
+  {
+   "key": "addon-notes",
+   "category": "Dashboard add-ons",
+   "name": "Notes & how-to guides",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 3,
+   "tokens_to": null,
+   "from": false,
+   "label": "3 tokens"
+  },
+  {
+   "key": "addon-prices",
+   "category": "Dashboard add-ons",
+   "name": "Price list & services",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 3,
+   "tokens_to": null,
+   "from": false,
+   "label": "3 tokens"
+  },
+  {
+   "key": "addon-tasks",
+   "category": "Dashboard add-ons",
+   "name": "Tasks & to-do lists",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 3,
+   "tokens_to": null,
+   "from": false,
+   "label": "3 tokens"
+  },
+  {
+   "key": "addon-accountant",
+   "category": "Dashboard add-ons",
+   "name": "Accountant export pack",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 5,
+   "tokens_to": null,
+   "from": false,
+   "label": "5 tokens"
+  },
+  {
+   "key": "addon-reminders",
+   "category": "Dashboard add-ons",
+   "name": "Appointment reminders",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 5,
+   "tokens_to": null,
+   "from": false,
+   "label": "5 tokens"
+  },
+  {
+   "key": "addon-cashbook",
+   "category": "Dashboard add-ons",
+   "name": "Cashbook (money in & out)",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 5,
+   "tokens_to": null,
+   "from": false,
+   "label": "5 tokens"
+  },
+  {
+   "key": "addon-checklists",
+   "category": "Dashboard add-ons",
+   "name": "Checklists",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 5,
+   "tokens_to": null,
+   "from": false,
+   "label": "5 tokens"
+  },
+  {
+   "key": "addon-enquiries",
+   "category": "Dashboard add-ons",
+   "name": "Enquiry inbox",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 5,
+   "tokens_to": null,
+   "from": false,
+   "label": "5 tokens"
+  },
+  {
+   "key": "addon-files",
+   "category": "Dashboard add-ons",
+   "name": "File sharing",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 5,
+   "tokens_to": null,
+   "from": false,
+   "label": "5 tokens"
+  },
+  {
+   "key": "addon-giftcards",
+   "category": "Dashboard add-ons",
+   "name": "Gift cards",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 5,
+   "tokens_to": null,
+   "from": false,
+   "label": "5 tokens"
+  },
+  {
+   "key": "addon-renewals",
+   "category": "Dashboard add-ons",
+   "name": "Renewal reminders",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 5,
+   "tokens_to": null,
+   "from": false,
+   "label": "5 tokens"
+  },
+  {
+   "key": "addon-reviews",
+   "category": "Dashboard add-ons",
+   "name": "Reviews",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 5,
+   "tokens_to": null,
+   "from": false,
+   "label": "5 tokens"
+  },
+  {
+   "key": "addon-pipeline",
+   "category": "Dashboard add-ons",
+   "name": "Sales pipeline",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 5,
+   "tokens_to": null,
+   "from": false,
+   "label": "5 tokens"
+  },
+  {
+   "key": "addon-boards",
+   "category": "Dashboard add-ons",
+   "name": "Task boards",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 5,
+   "tokens_to": null,
+   "from": false,
+   "label": "5 tokens"
+  },
+  {
+   "key": "addon-timetracking",
+   "category": "Dashboard add-ons",
+   "name": "Time tracking",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 5,
+   "tokens_to": null,
+   "from": false,
+   "label": "5 tokens"
+  },
+  {
+   "key": "addon-portal",
+   "category": "Dashboard add-ons",
+   "name": "Client portal",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 8,
+   "tokens_to": null,
+   "from": false,
+   "label": "8 tokens"
+  },
+  {
+   "key": "addon-esign",
+   "category": "Dashboard add-ons",
+   "name": "E-signatures",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 8,
+   "tokens_to": null,
+   "from": false,
+   "label": "8 tokens"
+  },
+  {
+   "key": "addon-expenses",
+   "category": "Dashboard add-ons",
+   "name": "Expenses & receipts",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 8,
+   "tokens_to": null,
+   "from": false,
+   "label": "8 tokens"
+  },
+  {
+   "key": "addon-forms",
+   "category": "Dashboard add-ons",
+   "name": "Forms and surveys",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 8,
+   "tokens_to": null,
+   "from": false,
+   "label": "8 tokens"
+  },
+  {
+   "key": "addon-journey",
+   "category": "Dashboard add-ons",
+   "name": "Hair Journey",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 8,
+   "tokens_to": null,
+   "from": false,
+   "label": "8 tokens"
+  },
+  {
+   "key": "addon-invoices",
+   "category": "Dashboard add-ons",
+   "name": "Invoices & payments",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 8,
+   "tokens_to": null,
+   "from": false,
+   "label": "8 tokens"
+  },
+  {
+   "key": "addon-stock",
+   "category": "Dashboard add-ons",
+   "name": "Products & stock",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 8,
+   "tokens_to": null,
+   "from": false,
+   "label": "8 tokens"
+  },
+  {
+   "key": "addon-quotes",
+   "category": "Dashboard add-ons",
+   "name": "Quotes & estimates",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 8,
+   "tokens_to": null,
+   "from": false,
+   "label": "8 tokens"
+  },
+  {
+   "key": "addon-renters",
+   "category": "Dashboard add-ons",
+   "name": "Self-employed team",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 8,
+   "tokens_to": null,
+   "from": false,
+   "label": "8 tokens"
+  },
+  {
+   "key": "addon-vouchers",
+   "category": "Dashboard add-ons",
+   "name": "Vouchers & offers",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 8,
+   "tokens_to": null,
+   "from": false,
+   "label": "8 tokens"
+  },
+  {
+   "key": "addon-bookings",
+   "category": "Dashboard add-ons",
+   "name": "Bookings",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 12,
+   "tokens_to": null,
+   "from": false,
+   "label": "12 tokens"
+  },
+  {
+   "key": "addon-email",
+   "category": "Dashboard add-ons",
+   "name": "Email campaigns & newsletters",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 12,
+   "tokens_to": null,
+   "from": false,
+   "label": "12 tokens"
+  },
+  {
+   "key": "addon-jobs",
+   "category": "Dashboard add-ons",
+   "name": "Job management",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 12,
+   "tokens_to": null,
+   "from": false,
+   "label": "12 tokens"
+  },
+  {
+   "key": "addon-shop",
+   "category": "Dashboard add-ons",
+   "name": "Online shop",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 12,
+   "tokens_to": null,
+   "from": false,
+   "label": "12 tokens"
+  },
+  {
+   "key": "addon-roster",
+   "category": "Dashboard add-ons",
+   "name": "Roster & pay",
+   "description": "Bought once, owned outright.",
+   "tokens_from": 12,
+   "tokens_to": null,
+   "from": false,
+   "label": "12 tokens"
+  },
+  {
+   "key": "content-some",
+   "category": "Help getting ready",
+   "name": "Help with some of the words and photos",
+   "description": "",
+   "tokens_from": 2,
+   "tokens_to": 6,
+   "from": true,
+   "label": "2 to 6 tokens"
+  },
+  {
+   "key": "content-all",
+   "category": "Help getting ready",
+   "name": "Writing the words and finding the photos",
+   "description": "",
+   "tokens_from": 6,
+   "tokens_to": 12,
+   "from": true,
+   "label": "6 to 12 tokens"
+  },
+  {
+   "key": "move-some",
+   "category": "Help getting ready",
+   "name": "Moving information: a list or a spreadsheet",
+   "description": "",
+   "tokens_from": 2,
+   "tokens_to": 6,
+   "from": true,
+   "label": "2 to 6 tokens"
+  },
+  {
+   "key": "move-lots",
+   "category": "Help getting ready",
+   "name": "Moving information from several systems",
+   "description": "",
+   "tokens_from": 6,
+   "tokens_to": 14,
+   "from": true,
+   "label": "6 to 14 tokens"
+  },
+  {
+   "key": "hosting",
+   "category": "Hosting and care",
+   "name": "Hosting for a year",
+   "description": "UK hosting, renewed each year.",
+   "tokens_from": 4,
+   "tokens_to": null,
+   "from": false,
+   "label": "4 tokens"
+  }
+ ]
+}

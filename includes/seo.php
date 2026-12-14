@@ -26,6 +26,7 @@ function psp_pages(): array {
         '/package'        => ['The Package', 'Website, software and dashboard planned and built as one system'],
         '/savings'        => ['Savings calculator', 'See what your separate subscriptions cost you each year'],
         '/estimate'       => ['Token estimator', 'A rough guide to how many tokens a project might need'],
+        '/prices'         => ['Prices', 'What websites, software, dashboards, add-ons and hosting cost in tokens'],
         '/how-it-works'   => ['How it works', 'Five steps from a free consultation to work beginning, and how tokens work'],
         '/faq'            => ['Questions and answers', 'Tokens, prices, ownership, hosting and support'],
         '/about'          => ['About', 'Paul Smith, business systems architect, and how we work'],

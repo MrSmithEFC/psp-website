@@ -16,6 +16,7 @@ function psp_menu_icon(string $k): string
         'dash'  => '<rect x="4" y="4" width="10" height="11" rx="1"/><rect x="18" y="4" width="10" height="6" rx="1"/><rect x="18" y="14" width="10" height="14" rx="1"/><rect x="4" y="19" width="10" height="9" rx="1"/>',
         'pack'  => '<path d="M16 3l12 7v12l-12 7-12-7V10z"/><path d="M4 10l12 7 12-7M16 17v12"/>',
         'calc'  => '<rect x="7" y="3" width="18" height="26" rx="2"/><path d="M11 8h10v5H11zM11 18h.01M16 18h.01M21 18h.01M11 23h.01M16 23h.01M21 23h.01"/>',
+        'tag'   => '<path d="M5 5h10l12 12-10 10L5 15z"/><circle cx="10.5" cy="10.5" r="2"/>',
         'coin'  => '<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="7"/>',
         'steps' => '<path d="M4 27h7v-6h7v-6h7V8h4"/>',
         'faq'   => '<circle cx="16" cy="16" r="12"/><path d="M12 12a4 4 0 0 1 8 1c0 3-4 3-4 6M16 24h.01"/>',

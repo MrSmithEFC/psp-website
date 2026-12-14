@@ -7,7 +7,8 @@ $page = [
 ];
 require __DIR__ . '/includes/header.php';
 page_hero('Token estimator', 'What might my project cost?', 'A few quick questions give you a rough guide. Your free consultation and written plan give you the real figure.', 'package.jpg');
-$est = $config['estimator'];
+require_once __DIR__ . '/includes/price-list.php';
+$est = psp_price_estimator($config['estimator']);   // numbers from the master price list on Mr Smith's dashboard
 $packs = array_map(fn($p) => ['tokens' => (int)$p['tokens'], 'price' => (int)preg_replace('/\D/', '', $p['price'])], $config['token_packs']);
 
 /** One question: radio buttons (pick one) or checkboxes (pick any). */
@@ -50,7 +51,7 @@ $question = function (string $key, string $type, bool $first = true) use ($est) 
             <p class="psp-calc__text">This is only a starting point. After your free consultation we send a written plan with every part costed in tokens, and nothing starts until you're happy with it.</p>
             <div class="kit-btn-row kit-btn-row--left">
                 <a class="kit-btn kit-btn--on-dark" href="/contact">Book a free consultation</a>
-                <a class="kit-btn kit-btn--outline-on-dark" href="/savings">Savings calculator</a>
+                <a class="kit-btn kit-btn--outline-on-dark" href="/prices">See every price</a>
             </div>
         </aside>
     </div>

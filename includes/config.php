@@ -25,6 +25,11 @@ return [
     'budgets'        => ['Under £500', '£500 to £2,000', '£2,000 to £5,000', 'Over £5,000', 'Not sure yet'],
     'services'       => ['Websites', 'Software', 'Dashboards', 'Not sure yet'],
     'heard_about'    => ['LinkedIn', 'Instagram', 'Facebook', 'Google', 'Recommendation', 'Other'],
+    // ---- PSP's ONE master price list (2026-12-14): lives in the Price list on Mr Smith's own dashboard.
+    // The estimator and the /prices page read it from this address (checked about once an hour) and keep
+    // their last copy if it can't be reached. includes/price-list-snapshot.json is the copy of last resort.
+    // Empty '' = use only the snapshot and the figures below.
+    'price_feed_url' => 'https://studio.paulsmithpublications.com/prices/feed.json',
     'token_packs'    => [
         ['tokens' => 1,  'price' => '£50',    'each' => null],
         ['tokens' => 10, 'price' => '£400',   'each' => '£40 each'],
@@ -99,37 +104,39 @@ return [
     ],
     // ---- Token estimator (/estimate): rough token ranges [low, high] for each answer.
     // A starting guide for Paul to adjust; the written plan always gives the real figure.
+    // Token estimator (/estimate). 'tokens' are the fallback; the row with the same 'key' on the master
+    // price list (Mr Smith's dashboard) wins, so change prices THERE, not here.
     'estimator'      => [
         'website'   => ['label' => 'How big is the website?', 'options' => [
-            ['label' => 'Small: up to 5 pages', 'tokens' => [8, 14]],
-            ['label' => 'Medium: 6 to 12 pages', 'tokens' => [14, 24]],
-            ['label' => 'Large: 13 pages or more', 'tokens' => [24, 40]],
+            ['label' => 'Small: up to 5 pages', 'key' => 'site-small', 'tokens' => [8, 14]],
+            ['label' => 'Medium: 6 to 12 pages', 'key' => 'site-medium', 'tokens' => [14, 24]],
+            ['label' => 'Large: 13 pages or more', 'key' => 'site-large', 'tokens' => [24, 40]],
         ]],
         'website_extras' => ['label' => 'Does it need any of these?', 'options' => [
-            ['label' => 'Online booking', 'tokens' => [4, 8]],
-            ['label' => 'An online shop', 'tokens' => [10, 20]],
-            ['label' => 'Customer log in', 'tokens' => [6, 12]],
-            ['label' => 'News or blog', 'tokens' => [2, 4]],
+            ['label' => 'Online booking', 'key' => 'extra-booking', 'tokens' => [4, 8]],
+            ['label' => 'An online shop', 'key' => 'extra-shop', 'tokens' => [10, 20]],
+            ['label' => 'Customer log in', 'key' => 'extra-login', 'tokens' => [6, 12]],
+            ['label' => 'News or blog', 'key' => 'extra-blog', 'tokens' => [2, 4]],
         ]],
         'software'  => ['label' => 'How much software?', 'options' => [
-            ['label' => 'One simple tool', 'tokens' => [12, 24]],
-            ['label' => 'A few connected tools', 'tokens' => [30, 60]],
-            ['label' => 'A complete system', 'tokens' => [60, 120]],
+            ['label' => 'One simple tool', 'key' => 'software-simple', 'tokens' => [12, 24]],
+            ['label' => 'A few connected tools', 'key' => 'software-few', 'tokens' => [30, 60]],
+            ['label' => 'A complete system', 'key' => 'software-complete', 'tokens' => [60, 120]],
         ]],
         'dashboard' => ['label' => 'How much will your dashboard do?', 'options' => [
-            ['label' => 'The essentials: up to 5 sections', 'tokens' => [10, 20]],
-            ['label' => 'Growing: 6 to 12 sections', 'tokens' => [20, 40]],
-            ['label' => 'Everything in one place: 13 or more', 'tokens' => [40, 70]],
+            ['label' => 'The essentials: up to 5 sections', 'key' => 'dashboard-essentials', 'tokens' => [10, 20]],
+            ['label' => 'Growing: 6 to 12 sections', 'key' => 'dashboard-growing', 'tokens' => [20, 40]],
+            ['label' => 'Everything in one place: 13 or more', 'key' => 'dashboard-everything', 'tokens' => [40, 70]],
         ]],
         'content'   => ['label' => 'Are your words and photos ready?', 'options' => [
             ['label' => 'Yes, all ready', 'tokens' => [0, 0]],
-            ['label' => 'Some of them', 'tokens' => [2, 6]],
-            ['label' => 'No, we\'ll need help', 'tokens' => [6, 12]],
+            ['label' => 'Some of them', 'key' => 'content-some', 'tokens' => [2, 6]],
+            ['label' => 'No, we\'ll need help', 'key' => 'content-all', 'tokens' => [6, 12]],
         ]],
         'move'      => ['label' => 'Is there information to move across?', 'options' => [
             ['label' => 'No, starting fresh', 'tokens' => [0, 0]],
-            ['label' => 'Some: a list or a spreadsheet', 'tokens' => [2, 6]],
-            ['label' => 'Lots, from several systems', 'tokens' => [6, 14]],
+            ['label' => 'Some: a list or a spreadsheet', 'key' => 'move-some', 'tokens' => [2, 6]],
+            ['label' => 'Lots, from several systems', 'key' => 'move-lots', 'tokens' => [6, 14]],
         ]],
     ],
 ];

@@ -1710,3 +1710,19 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-newtab { display: inline-block; width: 1em; height: 1em; margin-left: .45em; vertical-align: -.12em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .kit-btn:has(> .psp-newtab) { display: inline-flex; align-items: center; justify-content: center; gap: .5em; padding-left: 20px; padding-right: 20px; }
 .kit-btn > .psp-newtab { margin-left: 0; flex: none; }
+
+/* ==========================================================================
+   PRICES PAGE (/prices, 2026-12-14): numbers come from the master price list on Mr Smith's dashboard.
+   Navy #24344F words on cream/white cards (about 12:1). Token figures are bold navy, never colour alone.
+   ========================================================================== */
+.psp-prices-page .psp-replace__list li, #what-things-cost .psp-replace__list li { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 16px; }
+#what-things-cost .psp-replace__instead { font-weight: 700; color: #24344F; white-space: nowrap; font-size: 16px; }
+.psp-packs { max-width: 1000px; margin: 0 auto; }
+.psp-pack { text-align: center; }
+.psp-pack__price { font-family: 'Cinzel', serif; font-size: 30px; font-weight: 700; color: #24344F; margin: 6px 0 2px; }
+.psp-pack__each { font-size: 15px; color: #3F4B5E; margin: 0; }
+.psp-prices__names li { padding: 8px 0; }
+.psp-prices__next { text-align: center; }
+.psp-prices__next p { font-size: 19px; margin-bottom: 14px; }
+@media (max-width: 900px) { .psp-packs.kit-grid--4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { #what-things-cost .psp-replace__list li { flex-direction: column; gap: 2px; } #what-things-cost .psp-replace__instead { white-space: normal; } }

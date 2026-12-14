@@ -60,7 +60,7 @@ $v = fn(string $file) => (string)@filemtime(dirname(__DIR__) . $file);
             <ul class="kit-nav__list">
                 <li class="kit-nav__item"><a href="/"<?= $cur('home') ?>>Home</a></li>
                 <li class="kit-nav__item">
-                    <a href="/package"<?= in_array($current, ['websites', 'software', 'dashboards', 'package', 'savings', 'estimate'], true) ? ' aria-current="page"' : '' ?>>Services</a>
+                    <a href="/package"<?= in_array($current, ['websites', 'software', 'dashboards', 'package', 'savings', 'estimate', 'prices'], true) ? ' aria-current="page"' : '' ?>>Services</a>
                     <button type="button" class="kit-nav__sub-toggle" aria-expanded="false" aria-controls="kit-sub-services">
                         <svg class="kit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg><span class="kit-sr-only">Services menu</span>
                     </button>
@@ -72,6 +72,7 @@ $v = fn(string $file) => (string)@filemtime(dirname(__DIR__) . $file);
                     ], 'Free tools', [
                         ['calc', 'Savings calculator', '/savings', 'See what your subscriptions cost each year'],
                         ['coin', 'Token estimator', '/estimate', 'A rough token count for your project'],
+                        ['tag', 'Prices', '/prices', 'Every price, in tokens'],
                     ], 'Want to see your own business on one of our designs? <a href="/build-your-own">Try Build your own</a>'); ?>
                 </li>
                 <li class="kit-nav__item"><a href="/how-it-works"<?= in_array($current, ['how-it-works', 'faq'], true) ? ' aria-current="page"' : '' ?>>How it works</a>

@@ -27,6 +27,7 @@
                 <li><a href="/package">The Package</a></li>
                 <li><a href="/savings">Savings calculator</a></li>
                 <li><a href="/estimate">Token estimator</a></li>
+                <li><a href="/prices">Prices</a></li>
             </ul>
         </div>
         <div>
