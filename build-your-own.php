@@ -8,6 +8,14 @@ require_once __DIR__ . '/includes/build-preview.php';
 
 $categories = require __DIR__ . '/includes/examples.php';
 
+// Quick health check for the instant taster: /build-your-own?check=taster (yes/no answers only, never the key)
+if (($_GET['check'] ?? '') === 'taster') {
+    header('Content-Type: text/plain; charset=UTF-8');
+    header('X-Robots-Tag: noindex');
+    foreach (build_check() as $k => $v) echo "$k: $v\n";
+    exit;
+}
+
 // Safety net for the page's background requests: whatever happens (a PHP warning printed on the
 // page, a fatal error), the browser always gets a clean JSON answer instead of a broken one, and
 // the reason is written to HOME/psp-website-data/build-preview-log.txt for us to read.
@@ -138,6 +146,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // The taster is made in a SECOND request (see the top of this file), so the lead email
         // always goes first and a slow website or a busy preview service can never lose a request.
         $previewToken = null;
+        if (!$spam && $wantsJson && !build_preview_enabled()) {
+            build_log('Taster not made: no API key found (or PHP curl missing). Open /build-your-own?check=taster');
+        }
         if (!$spam && $wantsJson && build_preview_enabled()) {
             if (build_preview_allowed((string)($_SERVER['REMOTE_ADDR'] ?? ''))) {
                 $previewToken = bin2hex(random_bytes(12));

@@ -10,7 +10,7 @@ RewriteEngine On
 # a redirect here loops behind StackCP's load balancer.
 
 # Block private folders and files
-RewriteRule ^(includes|\.git)(/|$) - [F,L]
+RewriteRule ^(includes|private-data|\.git)(/|$) - [F,L]
 RewriteRule ^(README\.md|router\.php)$ - [F,L]
 
 # Search engines and AI tools: these are built by PHP from config.php

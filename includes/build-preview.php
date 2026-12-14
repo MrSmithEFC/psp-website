@@ -12,13 +12,22 @@
  * deployed by zip on shared hosting, so it keeps zero dependencies.
  */
 
+/** Where the private settings file may live: first the home folder (best), then the site's own blocked "private-data" folder. */
+function build_secrets_file(): ?string
+{
+    foreach ([dirname(__DIR__, 2) . '/psp-website-secrets.php', dirname(__DIR__) . '/private-data/psp-website-secrets.php'] as $f) {
+        if (@is_file($f) && @is_readable($f)) return $f;
+    }
+    return null;
+}
+
 function build_secrets(): array
 {
     static $s = null;
     if ($s !== null) return $s;
-    $file = dirname(__DIR__, 2) . '/psp-website-secrets.php';
     $s = [];
-    if (is_file($file)) {
+    $file = build_secrets_file();
+    if ($file) {
         try {
             $s = (array)(include $file);
         } catch (Throwable $t) {   // e.g. a typo in the settings file: carry on without the taster
@@ -28,11 +37,47 @@ function build_secrets(): array
     return $s;
 }
 
+/**
+ * Folder for the daily counts and the log. First choice HOME/psp-website-data; if the host won't let
+ * PHP make or write that, a "private-data" folder inside the site, blocked from the web (.htaccess).
+ */
+function build_data_dir(): ?string
+{
+    static $dir = false;
+    if ($dir !== false) return $dir;
+    foreach ([dirname(__DIR__, 2) . '/psp-website-data', dirname(__DIR__) . '/private-data'] as $d) {
+        if (!@is_dir($d)) @mkdir($d, 0700, true);
+        if (@is_dir($d) && @is_writable($d)) {
+            if (!is_file($d . '/.htaccess')) @file_put_contents($d . '/.htaccess', "Require all denied\nDeny from all\n");
+            return $dir = $d;
+        }
+    }
+    error_log('Build your own: no writable folder for counts and log');
+    return $dir = null;
+}
+
+/** Plain yes/no check for /build-your-own?check=taster. Never shows the key. */
+function build_check(): array
+{
+    $file = build_secrets_file();
+    $s = build_secrets();
+    $key = trim((string)($s['anthropic_api_key'] ?? ''));
+    $dir = build_data_dir();
+    return [
+        'Settings file found' => $file ? 'yes (' . (str_contains($file, '/private-data/') ? 'in private-data' : 'in home folder') . ')' : 'NO',
+        'Key in settings file' => $key === '' ? 'NO' : (str_starts_with($key, 'sk-ant-') ? 'yes, starts correctly' : 'yes, but it does not start with sk-ant-'),
+        'PHP can call the internet (curl)' => function_exists('curl_init') ? 'yes' : 'NO',
+        'Folder for counts and log' => $dir ? 'yes (' . (str_contains($dir, '/private-data') ? 'private-data in the site' : 'psp-website-data in home') . ')' : 'NO',
+        'Home folder reachable by PHP' => @is_dir(dirname(__DIR__, 2)) ? 'yes' : 'NO (host limits PHP to the site folder)',
+        'PHP version' => PHP_VERSION,
+    ];
+}
+
 /** One line per event in HOME/psp-website-data/build-preview-log.txt (no keys, no visitor details beyond the website address). Keeps the last 300 lines. */
 function build_log(string $line): void
 {
-    $dir = dirname(__DIR__, 2) . '/psp-website-data';
-    if (!is_dir($dir) && !@mkdir($dir, 0700, true)) { error_log('Build your own: ' . $line); return; }
+    $dir = build_data_dir();
+    if (!$dir) { error_log('Build your own: ' . $line); return; }
     $file = $dir . '/build-preview-log.txt';
     $lines = is_file($file) ? (array)@file($file, FILE_IGNORE_NEW_LINES) : [];
     $lines[] = date('Y-m-d H:i:s') . '  ' . str_replace(["\r", "\n"], ' ', $line);
@@ -48,8 +93,8 @@ function build_preview_enabled(): bool
 function build_preview_allowed(string $visitor): bool
 {
     $s = build_secrets();
-    $dir = dirname(__DIR__, 2) . '/psp-website-data';
-    if (!is_dir($dir) && !@mkdir($dir, 0700, true)) return false;
+    $dir = build_data_dir();
+    if (!$dir) return false;
     $file = $dir . '/preview-counts-' . date('Y-m-d') . '.json';
     $fh = @fopen($file, 'c+');
     if (!$fh) return false;
