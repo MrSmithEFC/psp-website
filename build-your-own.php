@@ -232,7 +232,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($sent) {
                 $first = $clean(explode(' ', $old['name'])[0]);
                 // "Under review" email. The update email with the full preview and health check is sent later, from the dashboard, after Mr Smith approves it.
-                $msg = "Thanks for building your project with Paul Smith Publications. Your project is now under review: we're looking at your current website and putting your own business into the example you chose, with your dashboard to match. You'll hear from us within 24 hours with your full preview and your free website health check.";
+                $msg = "Thanks for building your project with Paul Smith Publications. Your project is now under review: we're looking at your current website and putting your own business into the example you chose, with your dashboard to match. You'll hear from us within 1 business day with your full preview and your free website health check.";
                 $replyText = "Hi $first,\n\n$msg\n\nYour choices:\nExample: {$chosen['label']}\nYour website: {$old['site']}\n\nBest wishes,\n{$config['site_name']}\n{$config['email']}" . (!empty($config['show_phone']) ? " · {$config['phone_display']}" : '') . "\n";
                 $replyHtml = email_html(
                     'Your project is under review',
@@ -392,7 +392,7 @@ page_hero('Build your own', 'See your project come together', 'Three simple step
         <div class="kit-panel">
             <h3 class="kit-h3 kit-panel__title">Your details</h3>
             <?php if (isset($_GET['sent'])): ?>
-            <div class="kit-info" role="status"><p class="kit-info__title">Thank you</p><p>Your project is under review. Within 24 hours we'll email you your full preview and your free website health check. A confirmation is on its way to your inbox.</p></div>
+            <div class="kit-info" role="status"><p class="kit-info__title">Thank you</p><p>Your project is under review. Within 1 business day we'll email you your full preview and your free website health check. A confirmation is on its way to your inbox.</p></div>
             <?php endif; ?>
             <?php if ($errors): ?>
             <div class="kit-info kit-info--error" role="alert"><p class="kit-info__title">Please check the form</p><ul><?php foreach ($errors as $err): ?><li><?= e($err) ?></li><?php endforeach; ?></ul></div>
@@ -454,7 +454,7 @@ page_hero('Build your own', 'See your project come together', 'Three simple step
             <h3 class="kit-h3 kit-panel__title">What happens next</h3>
             <?php psp_list([
                 'Straight away: a quick taster of your home page in your chosen design.',
-                'Within 24 hours: we email you your full preview, with your website and dashboard, and a free website health check showing your Google and AI search scores and the top problems we found.',
+                'Within 1 business day: we email you your full preview, with your website and dashboard, and a free website health check showing your Google and AI search scores and the top problems we found.',
                 'At your free consultation: we go through the full findings with you and plan your project. No obligation.',
                 'When you\'re ready: you buy tokens and we start building.',
             ]); ?>
@@ -480,7 +480,7 @@ page_hero('Build your own', 'See your project come together', 'Three simple step
         </div>
         <div class="psp-build-full" id="psp-build-full" hidden>
             <div class="psp-build-journey">
-                <p><b>We're preparing your full preview.</b> This is just a taster. We're now looking at your website properly. Within 24 hours we'll email you your full preview, with your website and dashboard, and your free website health check.</p>
+                <p><b>We're preparing your full preview.</b> This is just a taster. We're now looking at your website properly. Within 1 business day we'll email you your full preview, with your website and dashboard, and your free website health check.</p>
             </div>
         </div>
     </div>

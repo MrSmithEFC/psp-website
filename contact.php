@@ -104,12 +104,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($sent) {
                 $first = $clean(explode(' ', $old['name'])[0]);
                 $replyText = "Hi $first,\n\n"
-                    . "Thanks for getting in touch with Paul Smith Publications. We've got your message and will reply within one working day to arrange your free consultation, by phone or video call, whichever suits you.\n\n"
+                    . "Thanks for getting in touch with Paul Smith Publications. We've got your message and will reply within 1 business day to arrange your free consultation, by phone or video call, whichever suits you.\n\n"
                     . "Best wishes,\n{$config['site_name']}\n{$config['email']}" . (!empty($config['show_phone']) ? " · {$config['phone_display']}" : '') . "\n";
                 $replyHtml = email_html(
                     'Thanks for getting in touch',
                     '<p style="margin:0 0 16px;">Hi ' . $h($first) . ',</p>'
-                    . '<p style="margin:0 0 16px;">Thanks for getting in touch with Paul Smith Publications. We\'ve got your message and will reply within one working day to arrange your free consultation, by phone or video call, whichever suits you.</p>'
+                    . '<p style="margin:0 0 16px;">Thanks for getting in touch with Paul Smith Publications. We\'ve got your message and will reply within 1 business day to arrange your free consultation, by phone or video call, whichever suits you.</p>'
                     . '<p style="margin:0 0 8px;">Here\'s a copy of what you sent us:</p>',
                     ['Interested in' => $old['services'] ? implode(', ', $old['services']) : '-', 'Message' => $old['message']],
                     '<p style="margin:0;">Best wishes,<br><strong>' . e($config['site_name']) . '</strong></p>',
@@ -132,7 +132,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $page = ['title' => 'Contact', 'description' => 'Book a free consultation by phone or video call with Paul Smith Publications. Tell us about your business and we will show you what is possible.', 'nav' => 'contact'];
 require __DIR__ . '/includes/header.php';
-page_hero('Get in touch', 'Tell us what you need', 'Book a free consultation by phone or video call. We\'ll reply within one working day.', 'hero.jpg');
+page_hero('Get in touch', 'Tell us what you need', 'Book a free consultation by phone or video call. We\'ll reply within 1 business day.', 'hero.jpg');
 ?>
 <section class="kit-section psp-navy">
 <div class="kit-container">
@@ -140,7 +140,7 @@ page_hero('Get in touch', 'Tell us what you need', 'Book a free consultation by 
         <div class="kit-panel">
             <h2 class="kit-h3 kit-panel__title">Send us a message</h2>
             <?php if (isset($_GET['sent'])): ?>
-            <div class="kit-info" role="status"><p class="kit-info__title">Thank you</p><p>Your message has been sent. We'll be in touch within one working day. A copy of the confirmation is on its way to your inbox.</p></div>
+            <div class="kit-info" role="status"><p class="kit-info__title">Thank you</p><p>Your message has been sent. We'll be in touch within 1 business day. A copy of the confirmation is on its way to your inbox.</p></div>
             <?php endif; ?>
             <?php if ($errors): ?>
             <div class="kit-info kit-info--error" role="alert"><p class="kit-info__title">Please check the form</p><ul><?php foreach ($errors as $err): ?><li><?= e($err) ?></li><?php endforeach; ?></ul></div>
