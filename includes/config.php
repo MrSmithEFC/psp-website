@@ -106,6 +106,9 @@ return [
     // A starting guide for Paul to adjust; the written plan always gives the real figure.
     // Token estimator (/estimate). 'tokens' are the fallback; the row with the same 'key' on the master
     // price list (Mr Smith's dashboard) wins, so change prices THERE, not here.
+    // Add-on picks saving: the same rule as Settings > Add-on picks saving on Mr Smith's dashboard
+    // ("bag of sweets": take 3 or more add-ons at once and save 10%, rounded up to whole tokens).
+    'addon_picks'    => ['percent' => 10, 'min' => 3],
     'estimator'      => [
         'website'   => ['label' => 'How big is the website?', 'options' => [
             ['label' => 'Small: up to 5 pages', 'key' => 'site-small', 'tokens' => [8, 14]],
@@ -123,10 +126,10 @@ return [
             ['label' => 'A few connected tools', 'key' => 'software-few', 'tokens' => [30, 60]],
             ['label' => 'A complete system', 'key' => 'software-complete', 'tokens' => [60, 120]],
         ]],
-        'dashboard' => ['label' => 'How much will your dashboard do?', 'options' => [
-            ['label' => 'The essentials: up to 5 sections', 'key' => 'dashboard-essentials', 'tokens' => [10, 20]],
-            ['label' => 'Growing: 6 to 12 sections', 'key' => 'dashboard-growing', 'tokens' => [20, 40]],
-            ['label' => 'Everything in one place: 13 or more', 'key' => 'dashboard-everything', 'tokens' => [40, 70]],
+        // Dashboard (his decision 16 Dec 2026): the Core dashboard, then each add-on they tick at its own price
+        // (add-ons come from the 'Dashboard add-ons' rows of the master price list).
+        'dashboard' => ['label' => 'Your dashboard', 'options' => [
+            ['label' => 'Core dashboard', 'key' => 'dashboard-core', 'tokens' => [20, 20]],
         ]],
         'content'   => ['label' => 'Are your words and photos ready?', 'options' => [
             ['label' => 'Yes, all ready', 'tokens' => [0, 0]],

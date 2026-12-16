@@ -16,12 +16,15 @@ require_once __DIR__ . '/build-preview.php';   // build_secrets(), build_data_di
 
 const PSP_PRICE_FRESH = 3600;   // seconds a copy is used before asking the dashboard again
 const PSP_PRICE_RETRY = 600;    // after a failed ask, wait this long before trying again
+// Dashboard sizes replaced by the Core dashboard (20 tokens) plus add-ons, 16 Dec 2026
+const PSP_PRICE_RETIRED = ['dashboard-essentials', 'dashboard-growing', 'dashboard-everything'];
 
 /** Checks a feed is the right shape; returns the items or null. */
 function psp_price_items_ok($d): ?array {
     if (!is_array($d) || ($d['unit'] ?? '') !== 'tokens' || !is_array($d['items'] ?? null)) return null;
     $out = [];
     foreach ($d['items'] as $it) {
+        if (in_array($it['key'] ?? null, PSP_PRICE_RETIRED, true)) continue;   // old rows the website no longer shows
         if (!is_array($it) || !is_string($it['key'] ?? null) || !is_string($it['name'] ?? null) || !is_int($it['tokens_from'] ?? null)) continue;
         $to = $it['tokens_to'] ?? null;
         $out[] = [

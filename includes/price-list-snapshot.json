@@ -1,7 +1,7 @@
 {
  "ok": true,
  "unit": "tokens",
- "changed_at": "2026-12-14 snapshot",
+ "changed_at": "2026-12-16T09:40:00Z",
  "items": [
   {
    "key": "site-small",
@@ -104,34 +104,14 @@
    "label": "60 to 120 tokens"
   },
   {
-   "key": "dashboard-essentials",
+   "key": "dashboard-core",
    "category": "Dashboards",
-   "name": "Dashboard: the essentials, up to 5 sections",
-   "description": "",
-   "tokens_from": 10,
-   "tokens_to": 20,
-   "from": true,
-   "label": "10 to 20 tokens"
-  },
-  {
-   "key": "dashboard-growing",
-   "category": "Dashboards",
-   "name": "Dashboard: growing, 6 to 12 sections",
-   "description": "",
+   "name": "Core dashboard",
+   "description": "Everything built in: home page, contacts, calendar, things to do, reports, team and sign-in, settings, help and support tickets. Add-ons are bought on top.",
    "tokens_from": 20,
-   "tokens_to": 40,
-   "from": true,
-   "label": "20 to 40 tokens"
-  },
-  {
-   "key": "dashboard-everything",
-   "category": "Dashboards",
-   "name": "Dashboard: everything in one place, 13 or more",
-   "description": "",
-   "tokens_from": 40,
-   "tokens_to": 70,
-   "from": true,
-   "label": "40 to 70 tokens"
+   "tokens_to": null,
+   "from": false,
+   "label": "20 tokens"
   },
   {
    "key": "addon-stages",

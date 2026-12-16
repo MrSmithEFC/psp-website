@@ -54,7 +54,7 @@ ksort($bands);
 <?php if ($bands): ?>
 <section class="kit-section" id="add-ons">
 <div class="kit-container">
-    <?php section_head('Dashboard add-ons', 'Add-ons, bought once', 'Each add-on plugs into your dashboard and already knows your clients. You pay once in tokens and it\'s yours: no monthly fee for each one.'); ?>
+    <?php section_head('Dashboard add-ons', 'Add-ons, bought once', 'Each add-on plugs into your dashboard and already knows your clients. You pay once in tokens and it\'s yours: no monthly fee for each one. Each add-on goes on top of the Core dashboard' . (!empty($config['addon_picks']['percent']) ? ', and taking ' . (int)$config['addon_picks']['min'] . ' or more at once saves ' . (int)$config['addon_picks']['percent'] . '%' : '') . '.'); ?>
     <div class="kit-grid kit-grid--2 psp-light-grid psp-replace">
         <?php foreach ($bands as $n => $names): sort($names); ?>
         <article class="psp-light-card">

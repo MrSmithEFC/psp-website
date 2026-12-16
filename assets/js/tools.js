@@ -69,6 +69,16 @@
           lo += +inp.getAttribute('data-min'); hi += +inp.getAttribute('data-max');
         });
       }
+      // Dashboard add-ons: each at its own price; picks saving when enough are taken at once (rounded up to whole tokens)
+      var picks = JSON.parse(es.getAttribute('data-picks') || '{}'), addTotal = 0, addCount = 0, saving = 0;
+      var dash = es.querySelector('.psp-est__part[data-for="dashboard"]');
+      if (any && dash && !dash.hidden) {
+        es.querySelectorAll('input[data-addon]:checked').forEach(function (inp) { addTotal += +inp.getAttribute('data-addon'); addCount++; });
+        if (picks.percent > 0 && addCount >= (picks.min || 3)) saving = addTotal - Math.ceil(addTotal * (100 - picks.percent) / 100);
+        lo += addTotal - saving; hi += addTotal - saving;
+      }
+      var sRow = es.querySelector('[data-saving-row]');
+      if (sRow) { sRow.hidden = saving <= 0; o('saving').textContent = '\u2212' + saving + (saving === 1 ? ' token' : ' tokens') + ' (' + picks.percent + '% off)'; }
       o('tokens').textContent = range(lo, hi, function (n) { return n; });
       var t2 = document.querySelector('[data-out="tokens2"]'); if (t2) t2.textContent = o('tokens').textContent;
       o('hours').textContent = range(lo / 2, hi / 2, function (n) { return n.toLocaleString('en-GB'); }) + ' hours';
