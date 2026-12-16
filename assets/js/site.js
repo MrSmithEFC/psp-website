@@ -412,3 +412,96 @@
   var first = out.querySelector('.psp-finder__hit');
   if (first && document.querySelector('.psp-example--found')) setTimeout(function () { go(first.getAttribute('href').slice(5)); }, 300);
 })();
+/* "What do you do?" box on the forms (Mr Smith 16 Dec 2026). The visitor starts typing their job and picks it from
+   the list (loaded from /job-list the first time they click into the box). Typo-friendly: the same scoring as the
+   dashboard's job search. Not on the list? They just keep their own words. Up/down arrows and Enter work too. */
+(function () {
+  var inputs = document.querySelectorAll('input[data-jobpick]');
+  if (!inputs.length) return;
+  var data = null, loading = null;
+  function load(url) {
+    if (data || loading) return loading;
+    loading = fetch(url, { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); })
+      .then(function (d) { data = d && d.list ? d : { list: [], cats: {} }; })
+      .catch(function () { data = { list: [], cats: {} }; });
+    return loading;
+  }
+  function key(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]/g, ''); }
+  function dist(a, b) {
+    var n = a.length, m = b.length, r = [], i, j;
+    for (i = 0; i <= n; i++) r[i] = [i];
+    for (j = 0; j <= m; j++) r[0][j] = j;
+    for (i = 1; i <= n; i++) for (j = 1; j <= m; j++) {
+      var c = a[i - 1] === b[j - 1] ? 0 : 1;
+      r[i][j] = Math.min(r[i - 1][j] + 1, r[i][j - 1] + 1, r[i - 1][j - 1] + c);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) r[i][j] = Math.min(r[i][j], r[i - 2][j - 2] + 1);
+    }
+    return r[n][m];
+  }
+  function score(q, w) {
+    if (!w) return 0;
+    if (q === w) return 100;
+    if (w.indexOf(q) === 0) return 90;
+    if (q.length >= 3 && w.indexOf(q) >= 0) return 80;
+    if (w.length >= 4 && q.indexOf(w) >= 0) return 75;
+    var allow = q.length <= 4 ? 1 : (q.length <= 8 ? 2 : 3);
+    var dd = Math.min(dist(q, w), w.length > q.length ? dist(q, w.slice(0, q.length)) : 99);
+    return (dd <= allow && q.length >= 3) ? 70 - dd * 5 : 0;
+  }
+  function find(raw) {
+    var q = key(raw), hits = [];
+    if (!data || q.length < 2) return hits;
+    data.list.forEach(function (j) {
+      var best = 0;
+      j.w.forEach(function (w) { best = Math.max(best, score(q, w)); });
+      if (best) hits.push({ j: j, s: best });
+    });
+    hits.sort(function (a, b) { return b.s - a.s || a.j.n.length - b.j.n.length || (a.j.n < b.j.n ? -1 : 1); });
+    if (hits.length && hits[0].s >= 90) hits = hits.filter(function (h) { return h.s >= 70; });
+    return hits.slice(0, 7);
+  }
+  inputs.forEach(function (input, n) {
+    var box = document.createElement('div');
+    box.className = 'psp-jobpick__list'; box.id = 'psp-jobpick-' + n; box.setAttribute('role', 'listbox'); box.hidden = true;
+    var note = document.createElement('p');
+    note.className = 'kit-field__hint psp-jobpick__note'; note.setAttribute('aria-live', 'polite');
+    input.setAttribute('role', 'combobox'); input.setAttribute('aria-autocomplete', 'list');
+    input.setAttribute('aria-controls', box.id); input.setAttribute('aria-expanded', 'false');
+    input.insertAdjacentElement('afterend', box);
+    box.insertAdjacentElement('afterend', note);
+    var hits = [], at = -1;
+    function close() { box.hidden = true; input.setAttribute('aria-expanded', 'false'); at = -1; }
+    function pick(j) { input.value = j.n; close(); note.textContent = 'Thanks, that helps us suggest the right tools for you.'; }
+    function mark() {
+      var items = box.querySelectorAll('.psp-jobpick__item');
+      items.forEach(function (b, i) { b.classList.toggle('is-on', i === at); b.setAttribute('aria-selected', i === at ? 'true' : 'false'); });
+    }
+    function show() {
+      var raw = input.value.trim();
+      box.innerHTML = ''; note.textContent = '';
+      if (raw.length < 2) { close(); return; }
+      if (!data) { load(input.getAttribute('data-jobpick')).then(show); return; }
+      hits = find(raw); at = -1;
+      if (!hits.length) { close(); note.textContent = 'Not on our list? That\'s fine, keep your own words.'; return; }
+      hits.forEach(function (h) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'psp-jobpick__item'; b.setAttribute('role', 'option');
+        b.textContent = h.j.n;
+        b.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+        b.addEventListener('click', function () { pick(h.j); input.focus(); });
+        box.appendChild(b);
+      });
+      box.hidden = false; input.setAttribute('aria-expanded', 'true');
+    }
+    input.addEventListener('focus', function () { load(input.getAttribute('data-jobpick')); });
+    input.addEventListener('input', show);
+    input.addEventListener('keydown', function (ev) {
+      if (box.hidden) return;
+      if (ev.key === 'ArrowDown') { ev.preventDefault(); at = Math.min(at + 1, hits.length - 1); mark(); }
+      else if (ev.key === 'ArrowUp') { ev.preventDefault(); at = Math.max(at - 1, 0); mark(); }
+      else if (ev.key === 'Enter') { ev.preventDefault(); pick(hits[Math.max(at, 0)].j); }
+      else if (ev.key === 'Escape') close();
+    });
+    input.addEventListener('blur', function () { setTimeout(close, 150); });
+  });
+})();

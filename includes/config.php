@@ -30,6 +30,9 @@ return [
     // their last copy if it can't be reached. includes/price-list-snapshot.json is the copy of last resort.
     // Empty '' = use only the snapshot and the figures below.
     'price_feed_url' => 'https://studio.paulsmithpublications.com/prices/feed.json',
+    // "What do you do?" job list on the forms (Mr Smith 16 Dec 2026): read from his dashboard the same way as the
+    // prices (copy kept for an hour; includes/job-types-snapshot.json if it can't be reached). '' = snapshot only.
+    'job_types_feed_url' => 'https://studio.paulsmithpublications.com/job-types/feed.json',
     'token_packs'    => [
         ['tokens' => 1,  'price' => '£50',    'each' => null],
         ['tokens' => 10, 'price' => '£400',   'each' => '£40 each'],

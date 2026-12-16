@@ -127,10 +127,11 @@ $consentVersion = '2026-12-05';   // change this date whenever the wording above
 
 $chosen = example_lookup((string)($_POST['example'] ?? $_GET['example'] ?? ''));
 require_once __DIR__ . '/includes/lead-source.php';
+require_once __DIR__ . '/includes/job-types.php';   // "What do you do?" box (16 Dec)
 
 if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(16));
 $errors = [];
-$old = ['name' => '', 'business' => '', 'email' => '', 'phone' => '', 'site' => '', 'notes' => '', 'heard_about' => '', 'consent' => false];
+$old = ['name' => '', 'business' => '', 'business_job' => '', 'email' => '', 'phone' => '', 'site' => '', 'notes' => '', 'heard_about' => '', 'consent' => false];
 
 // The page's script sends the form in the background and shows the preview on the page.
 $wantsJson = str_contains((string)($_SERVER['HTTP_ACCEPT'] ?? ''), 'application/json');
@@ -139,6 +140,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $old = [
         'name'     => trim((string)($_POST['name'] ?? '')),
         'business' => trim((string)($_POST['business'] ?? '')),
+        'business_job' => psp_job_clean((string)($_POST['business_job'] ?? '')),   // "What do you do?" (16 Dec), optional
         'email'    => trim((string)($_POST['email'] ?? '')),
         'phone'    => trim((string)($_POST['phone'] ?? '')),
         'site'     => trim((string)($_POST['site'] ?? '')),
@@ -196,6 +198,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $rows = [
                 'Name'            => $old['name'],
                 'Business'        => $old['business'] ?: '-',
+                'What they do'    => $old['business_job'] ?: '-',
                 'Email'           => $old['email'],
                 'Phone'           => $old['phone'] ?: '-',
                 'Example chosen'  => $chosen['label'],
@@ -222,7 +225,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             require_once __DIR__ . '/includes/dashboard-leads.php';
             $leadId = dashboard_lead_queue([
                 'kind' => 'build_your_own', 'enquiry_type' => 'Build your own',
-                'name' => $old['name'], 'email' => $old['email'], 'phone' => $old['phone'], 'business' => $old['business'],
+                'name' => $old['name'], 'email' => $old['email'], 'phone' => $old['phone'], 'business' => $old['business'], 'business_job' => $old['business_job'],
                 'website' => $old['site'], 'message' => $old['notes'], 'page' => '/build-your-own',
                 'example' => $chosen['code'], 'example_label' => $chosen['label'], 'example_url' => $chosen['url'] ?? '',
                 'consents' => dashboard_lead_consents($consentText, $old['consent'], gmdate('c'), (string)($_SERVER['REMOTE_ADDR'] ?? ''), $consentVersion),
@@ -423,6 +426,7 @@ page_hero('Build your own', 'See your project come together', 'Three simple step
                         <input class="kit-input" id="business" name="business" autocomplete="organization" maxlength="150" value="<?= e($old['business']) ?>">
                     </div>
                 </div>
+                <?php psp_job_field($old['business_job']); ?>
                 <div class="kit-form__row">
                     <div class="kit-field">
                         <label class="kit-field__label" for="email">Email <span class="kit-req" aria-hidden="true">*</span></label>

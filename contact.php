@@ -4,6 +4,7 @@ $config = require __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/parts.php';   // e() is needed by the thank-you email, before the page header loads
 require_once __DIR__ . '/includes/example-lookup.php';
 require_once __DIR__ . '/includes/lead-source.php';
+require_once __DIR__ . '/includes/job-types.php';   // "What do you do?" box (16 Dec)
 
 // Which example website sent them here (from ?example=NN-TT, then kept in a hidden field)
 $liked = example_lookup((string)($_POST['example'] ?? $_GET['example'] ?? ''));
@@ -19,7 +20,7 @@ if (empty($_SESSION['csrf'])) {
 }
 
 $errors = [];
-$old = ['name' => '', 'business' => '', 'email' => '', 'phone' => '', 'services' => $liked ? ['Websites'] : [], 'budget' => '', 'heard_about' => '', 'message' => ''];
+$old = ['name' => '', 'business' => '', 'business_job' => '', 'email' => '', 'phone' => '', 'services' => $liked ? ['Websites'] : [], 'budget' => '', 'heard_about' => '', 'message' => ''];
 
 // Arriving from an example website's "Like this website?" button: /contact?example=01-01
 if ($liked) {
@@ -34,6 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $old = [
         'name'     => trim((string)($_POST['name'] ?? '')),
         'business' => trim((string)($_POST['business'] ?? '')),
+        'business_job' => psp_job_clean((string)($_POST['business_job'] ?? '')),   // "What do you do?" (16 Dec), optional
         'email'    => trim((string)($_POST['email'] ?? '')),
         'phone'    => trim((string)($_POST['phone'] ?? '')),
         'services' => array_values(array_intersect((array)($_POST['services'] ?? []), $config['services'])),
@@ -68,6 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'Enquiry type'  => $enquiryType,      // also the lead "type" for the dashboard's Things to do
                 'Name'          => $old['name'],
                 'Business'      => $old['business'] ?: '-',
+                'What they do'  => $old['business_job'] ?: '-',
                 'Email'         => $old['email'],
                 'Phone'         => $old['phone'] ?: '-',
                 'Interested in' => $old['services'] ? implode(', ', $old['services']) : '-',
@@ -95,7 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             require_once __DIR__ . '/includes/dashboard-leads.php';
             dashboard_lead_queue([
                 'kind' => 'enquiry', 'enquiry_type' => $enquiryType,
-                'name' => $old['name'], 'email' => $old['email'], 'phone' => $old['phone'], 'business' => $old['business'],
+                'name' => $old['name'], 'email' => $old['email'], 'phone' => $old['phone'], 'business' => $old['business'], 'business_job' => $old['business_job'],
                 'services' => $old['services'], 'budget' => $old['budget'], 'message' => $old['message'],
                 'page' => $from404 ? '/contact (from a missing page: ' . $missing . ')' : '/contact',
                 'example' => $liked['code'] ?? '', 'example_label' => $liked['label'] ?? '', 'example_url' => $liked['url'] ?? '',
@@ -178,6 +181,7 @@ page_hero('Get in touch', 'Tell us what you need', 'Book a free consultation by 
                         <input class="kit-input" id="business" name="business" autocomplete="organization" maxlength="150" value="<?= e($old['business']) ?>">
                     </div>
                 </div>
+                <?php psp_job_field($old['business_job']); ?>
                 <div class="kit-form__row">
                     <div class="kit-field">
                         <label class="kit-field__label" for="email">Email <span class="kit-req" aria-hidden="true">*</span></label>
