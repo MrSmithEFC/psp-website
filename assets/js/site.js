@@ -172,6 +172,70 @@
     });
   });
 
+  // Amber & Silk "My work" magazine on the home page, after Mr Smith's own Curl Edit
+  // on amberandsilkhair.com: a page turns over every few seconds (only while it's on
+  // screen), always forwards; back / pause / next buttons work. People who switch
+  // off motion get a gentle crossfade and no automatic turning.
+  document.querySelectorAll('[data-psp-book]').forEach(function (book) {
+    var box = book.parentNode, pauseBtn = box.querySelector('[data-book="pause"]');
+    var pages = Array.prototype.slice.call(book.querySelectorAll('.psp-as__pages > .psp-as__page'));
+    var slotL = book.querySelector('.psp-as__slot--left'), slotR = book.querySelector('.psp-as__slot--right');
+    var n = pages.length, at = 0, busy = false, paused = !!still, seen = false, timer = null;
+    if (n < 4) return;
+    if (still) pauseBtn.setAttribute('aria-pressed', 'true');
+    function pg(i) { return pages[((i % n) + n) % n].cloneNode(true); }
+    function fill(slot, i) { slot.innerHTML = ''; slot.appendChild(pg(i)); }
+    function face(cls, i) {
+      var f = document.createElement('div'); f.className = 'psp-as__face ' + cls;
+      f.appendChild(pg(i));
+      var sh = document.createElement('span'); sh.className = 'psp-as__shade'; f.appendChild(sh);
+      return f;
+    }
+    function go(dir) {
+      if (busy) return;
+      var to = at + 2 * dir;
+      if (still) {
+        at = to; fill(slotL, at); fill(slotR, at + 1);
+        book.classList.remove('is-fading'); void book.offsetWidth; book.classList.add('is-fading');
+        return;
+      }
+      busy = true;
+      var leaf = document.createElement('div');
+      if (dir > 0) {            // right-hand page lifts and lands on the left
+        leaf.className = 'psp-as__leaf psp-as__leaf--right';
+        leaf.appendChild(face('psp-as__face--front psp-as__slot--right', at + 1));
+        leaf.appendChild(face('psp-as__face--back psp-as__slot--left', at + 2));
+        fill(slotR, at + 3);
+      } else {                  // left-hand page lifts back over to the right
+        leaf.className = 'psp-as__leaf psp-as__leaf--left';
+        leaf.appendChild(face('psp-as__face--front psp-as__slot--left', at));
+        leaf.appendChild(face('psp-as__face--back psp-as__slot--right', at - 1));
+        fill(slotL, at - 2);
+      }
+      book.appendChild(leaf);
+      leaf.addEventListener('animationend', function done(e) {
+        if (e.target !== leaf) return;
+        leaf.removeEventListener('animationend', done);
+        at = to; fill(slotL, at); fill(slotR, at + 1);
+        leaf.remove(); busy = false;
+      });
+    }
+    function tick() { if (!paused && seen && !document.hidden) go(1); }
+    function restart() { clearInterval(timer); timer = setInterval(tick, 4000); }
+    box.querySelector('[data-book="next"]').addEventListener('click', function () { go(1); restart(); });
+    box.querySelector('[data-book="prev"]').addEventListener('click', function () { go(-1); restart(); });
+    pauseBtn.addEventListener('click', function () {
+      paused = !paused;
+      pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      pauseBtn.setAttribute('aria-label', paused ? 'Start the page turning' : 'Pause the page turning');
+      restart();
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { seen = en[0].isIntersecting; }, { threshold: 0.4 }).observe(book);
+    } else { seen = true; }
+    restart();
+  });
+
   // Before and after slider
   document.querySelectorAll('[data-psp-ba]').forEach(function (ba) {
     var range = ba.querySelector('.psp-ba__range'), frame = ba.querySelector('.psp-ba__frame');

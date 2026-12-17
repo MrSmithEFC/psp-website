@@ -154,7 +154,7 @@ function blueprint(string $image): void { ?>
 /** 4. Mini example site with the "show photos" switch, like the real examples. */
 function photo_teaser(): void { ?>
 <div class="psp-teaser psp-fx">
-    <div class="psp-browser" aria-label="Example website preview: Amber &amp; Silk Hair, with photos of Jodi at work in her salon and two of her happy clients" role="img">
+    <div class="psp-browser" role="group" aria-label="Example website preview: Amber &amp; Silk Hair, with photos of Jodi at work in her salon and two of her happy clients">
         <div class="psp-browser__bar"><span></span><span></span><span></span><em>amberandsilkhair.com</em></div>
         <div class="psp-mini psp-as">
             <div class="psp-as__announce"><span>Curl, Colour &amp; Extension Specialist</span><i>|</i><span>Extensions by Consultation Only</span></div>
@@ -174,17 +174,24 @@ function photo_teaser(): void { ?>
             </div>
             <div class="psp-as__work">
                 <strong>My work</strong><span class="psp-as__underline" aria-hidden="true"></span>
-                <div class="psp-as__book">
-                    <div class="psp-as__spread">
-                    <div class="psp-as__page psp-as__page--left"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/client-copper-waves.jpg" alt="A client with long copper waves" loading="lazy"><span>Photo</span></div><p><i>1</i><q>Long copper wavy hair extensions by Jodi Amber</q></p></div>
-                    <div class="psp-as__page psp-as__page--right"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/client-blonde-waves.jpg" alt="A client with soft blonde waves" loading="lazy"><span>Photo</span></div><p><i>2</i><q>Soft blonde waves by Jodi Amber</q></p></div>
-                    </div>
-                    <div class="psp-as__spread psp-as__spread--next">
-                    <div class="psp-as__page psp-as__page--left"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/jodi-in-the-salon.jpg" alt="Jodi in the Amber &amp; Silk salon" loading="lazy"><span>Photo</span></div><p><i>3</i><q>Jodi Amber in the salon</q></p></div>
-                    <div class="psp-as__page psp-as__page--right"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/jodi-styling-page.jpg" alt="Jodi styling a client's hair" loading="lazy"><span>Photo</span></div><p><i>4</i><q>Curls, colour and care, by Jodi Amber</q></p></div>
+                <!-- "The Curl Edit" magazine, after Mr Smith's own one on amberandsilkhair.com:
+                     site.js turns the pages (forwards for ever, back with the button). Without
+                     JavaScript the first two pages simply show. -->
+                <div class="psp-as__book" data-psp-book>
+                    <div class="psp-as__slot psp-as__slot--left"><div class="psp-as__page"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/client-copper-waves.jpg" alt="A client with long copper waves" loading="lazy"><span>Photo</span></div><p><i>1</i><q>Long copper wavy hair extensions by Jodi Amber</q></p></div></div>
+                    <div class="psp-as__slot psp-as__slot--right"><div class="psp-as__page"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/client-blonde-waves.jpg" alt="A client with soft blonde waves" loading="lazy"><span>Photo</span></div><p><i>2</i><q>Soft blonde waves by Jodi Amber</q></p></div></div>
+                    <div class="psp-as__pages" hidden>
+                        <div class="psp-as__page"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/client-copper-waves.jpg" alt="A client with long copper waves" loading="lazy"><span>Photo</span></div><p><i>1</i><q>Long copper wavy hair extensions by Jodi Amber</q></p></div>
+                        <div class="psp-as__page"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/client-blonde-waves.jpg" alt="A client with soft blonde waves" loading="lazy"><span>Photo</span></div><p><i>2</i><q>Soft blonde waves by Jodi Amber</q></p></div>
+                        <div class="psp-as__page"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/jodi-in-the-salon.jpg" alt="Jodi in the Amber &amp; Silk salon" loading="lazy"><span>Photo</span></div><p><i>3</i><q>Jodi Amber in the salon</q></p></div>
+                        <div class="psp-as__page"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/jodi-styling-page.jpg" alt="Jodi styling a client's hair" loading="lazy"><span>Photo</span></div><p><i>4</i><q>Curls, colour and care, by Jodi Amber</q></p></div>
                     </div>
                 </div>
-                <span class="psp-as__ctrl" aria-hidden="true"><i>&#8249;</i><i>II</i><i>&#8250;</i></span>
+                <span class="psp-as__ctrl">
+                    <button type="button" data-book="prev" aria-label="Turn back a page">&#8249;</button>
+                    <button type="button" data-book="pause" aria-label="Pause the page turning" aria-pressed="false"><span class="psp-as__pause">II</span><span class="psp-as__play">&#9654;</span></button>
+                    <button type="button" data-book="next" aria-label="Turn to the next page">&#8250;</button>
+                </span>
                 <span class="psp-as__all">View all photos</span>
             </div>
         </div>

@@ -1888,25 +1888,47 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-as__work { display: flex; flex-direction: column; align-items: center; padding: 18px 16px 4px; text-align: center; }
 .psp-as__work > strong { font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-weight: 400; font-size: 24px; color: #6E3418; line-height: 1.1; }
 .psp-as__underline { display: block; width: 28px; height: 1px; background: #A85328; margin: 8px 0 14px; }
-.psp-as__book { display: grid; width: 100%; box-shadow: 0 10px 24px -12px rgba(90, 66, 53, .45); }
-.psp-as__spread { grid-area: 1 / 1; display: grid; grid-template-columns: 1fr 1fr; background: #FBF8F4; }
-.psp-as__spread--next { opacity: 0; animation: psp-as-turn 10s ease-in-out infinite; }
-@keyframes psp-as-turn { 0%, 42% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
-.psp-as__page { padding: 10px 12px 8px; text-align: left; }
-.psp-as__page--left { background: linear-gradient(90deg, #FBF8F4 80%, #EDE4DA 100%); }
-.psp-as__page--right { background: linear-gradient(270deg, #FBF8F4 80%, #EDE4DA 100%); }
+.psp-as__book { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: 100%; perspective: 1800px; box-shadow: 0 10px 24px -12px rgba(90, 66, 53, .45); background: #FBF8F3; }
+.psp-as__slot { position: relative; }
+.psp-as__slot--left .psp-as__page { background: linear-gradient(90deg, #FBF8F3 80%, #EDE4DA 100%); }
+.psp-as__slot--right .psp-as__page { background: linear-gradient(270deg, #FBF8F3 80%, #EDE4DA 100%); }
+.psp-as__slot--right .psp-as__page > small { text-align: right; }
+.psp-as__slot--right .psp-as__page p { flex-direction: row-reverse; }
+/* The turning page ("leaf"), same feel as the real Curl Edit: 900 ms, hinged on
+   the spine, shade darkening as it lifts and lightening as it lands. */
+.psp-as__leaf { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 5; transform-style: preserve-3d; will-change: transform; }
+.psp-as__leaf--right { left: 50%; transform-origin: 0 50%; }
+.psp-as__leaf--left { left: 0; transform-origin: 100% 50%; }
+.psp-as__face { position: absolute; inset: 0; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; transform: translateZ(0); box-shadow: 0 10px 30px -12px rgba(60, 35, 20, .35); }
+.psp-as__face--back { transform: rotateY(180deg) translateZ(0); }
+.psp-as__face > .psp-as__page { height: 100%; box-sizing: border-box; }
+.psp-as__shade { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: linear-gradient(90deg, rgba(40, 25, 15, .35), rgba(40, 25, 15, .12)); opacity: 0; }
+.psp-as__leaf .psp-as__face--front .psp-as__shade { animation: psp-as-shade-up 900ms ease-in forwards; }
+.psp-as__leaf .psp-as__face--back .psp-as__shade { animation: psp-as-shade-down 900ms ease-out forwards; }
+.psp-as__leaf--right { animation: psp-as-fwd 900ms cubic-bezier(.45, .05, .35, 1) forwards; }
+.psp-as__leaf--left { animation: psp-as-back 900ms cubic-bezier(.45, .05, .35, 1) forwards; }
+@keyframes psp-as-fwd { from { transform: rotateY(0deg); } to { transform: rotateY(-180deg); } }
+@keyframes psp-as-back { from { transform: rotateY(0deg); } to { transform: rotateY(180deg); } }
+@keyframes psp-as-shade-up { from { opacity: 0; } to { opacity: 1; } }
+@keyframes psp-as-shade-down { from { opacity: 1; } to { opacity: 0; } }
+/* Reduced motion: no turning, just a gentle crossfade (like the real one) */
+.psp-as__book.is-fading .psp-as__slot { animation: psp-as-fade .35s ease; }
+@keyframes psp-as-fade { from { opacity: .1; } to { opacity: 1; } }
+.psp-as__page { padding: 10px 12px 8px; text-align: left; background: #FBF8F3; }
 .psp-as__page > small { display: block; font-size: 6px; letter-spacing: .3em; text-transform: uppercase; color: #6E3418; margin-bottom: 7px; }
-.psp-as__page--right > small { text-align: right; }
 .psp-as__page .psp-mini__slot { aspect-ratio: 4 / 5; border-radius: 0; background: linear-gradient(160deg, #E9DED3 0%, #D6C5B5 100%); }
 .psp-as__page .psp-mini__slot span { color: #806556; }
 .psp-as__page p { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin: 6px 0 0; }
-.psp-as__page--right p { flex-direction: row-reverse; }
 .psp-as__page p i { font-style: normal; font-size: 6px; color: #806556; }
 .psp-as__page p q { quotes: none; font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-style: italic; font-size: 9.5px; color: #5A4235; }
 .psp-as__ctrl { display: flex; gap: 8px; margin-top: 12px; }
-.psp-as__ctrl i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid #D9CBBE; font-style: normal; font-size: 10px; color: #5A4235; background: #FBF8F4; }
+.psp-as__ctrl button { display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1px solid #D9CBBE; font: inherit; font-size: 10px; line-height: 1; color: #5A4235; background: #FBF8F4; cursor: pointer; transition: border-color .2s, color .2s; }
+.psp-as__ctrl button:hover, .psp-as__ctrl button:focus-visible { border-color: #A85328; color: #6E3418; }
+.psp-as__ctrl button:focus-visible { outline: 2px solid #6E3418; outline-offset: 2px; }
+.psp-as__play { display: none; font-size: 7px; }
+.psp-as__ctrl [aria-pressed="true"] .psp-as__pause { display: none; }
+.psp-as__ctrl [aria-pressed="true"] .psp-as__play { display: inline; }
 .psp-as__all { margin-top: 7px; font-size: 9px; color: #5A4235; border-bottom: 1px solid #C99A55; padding-bottom: 1px; }
-@media (prefers-reduced-motion: reduce) { .psp-as__spread--next { animation: none; } }
 /* the switch's "words go white on the photo" rule doesn't apply here: words sit on cream */
 .psp-teaser.psp-photos-on .psp-as .psp-mini__words { color: inherit; text-shadow: none; }
 @media (max-width: 600px) {
@@ -1917,4 +1939,9 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
   .psp-as__hero { aspect-ratio: 4 / 3; }
   .psp-as__herotext { width: 52%; }
   .psp-as__heropic.psp-mini__slot { left: 30%; }
+}
+@media (max-width: 600px) {
+  /* every page keeps room for a two-line caption, so turning pages never clip */
+  .psp-as__page p { min-height: 2.7em; align-items: flex-start; }
+  .psp-as__page p q { line-height: 1.3; }
 }
