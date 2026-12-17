@@ -220,6 +220,8 @@
         leaf.remove(); busy = false;
       });
     }
+    var loaded = false;   // fetch every page's photo once the magazine is in view, so turns never wait
+    function preload() { if (loaded) return; loaded = true; pages.forEach(function (p) { var im = p.querySelector('img'); if (im) (new Image()).src = im.getAttribute('src'); }); }
     function tick() { if (!paused && seen && !document.hidden) go(1); }
     function restart() { clearInterval(timer); timer = setInterval(tick, 4000); }
     box.querySelector('[data-book="next"]').addEventListener('click', function () { go(1); restart(); });
@@ -231,7 +233,7 @@
       restart();
     });
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) { seen = en[0].isIntersecting; }, { threshold: 0.4 }).observe(book);
+      new IntersectionObserver(function (en) { seen = en[0].isIntersecting; if (seen) preload(); }, { threshold: 0.4 }).observe(book);
     } else { seen = true; }
     restart();
   });
