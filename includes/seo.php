@@ -78,19 +78,26 @@ function psp_org_schema(array $config): array {
     return $org;
 }
 
+/** The browser-tab / search-result title: leads with PSP, keeps the full name (Mr Smith 17 Dec 2026).
+ *  Home: "PSP | Paul Smith Publications: Websites, software and dashboards"; other pages: "Prices | PSP | Paul Smith Publications". */
+function psp_page_title(array $page, array $config): string {
+    $brand = $config['brand_title'] ?? $config['site_name'];
+    return psp_path() === '/' ? $brand . ': ' . $page['title'] : $page['title'] . ' | ' . $brand;
+}
+
 /** Everything that goes in <head> for search engines, social sharing and AI tools. */
 function seo_head(array $page, array $config): void {
     $url = rtrim($config['site_url'], '/');
     $path = psp_path();
     $canonical = $url . ($path === '/' ? '/' : $path);
-    $title = $page['title'] . ' | ' . $config['site_name'];
+    $title = psp_page_title($page, $config);
     $image = $url . '/assets/img/' . ($page['og_image'] ?? 'og.jpg');
     $live = psp_is_live($config) && empty($page['noindex']);
     if (!$live && !headers_sent()) header('X-Robots-Tag: noindex, nofollow');
 
     $graph = [
         psp_org_schema($config),
-        ['@type' => 'WebSite', '@id' => $url . '/#website', 'url' => $url . '/', 'name' => $config['site_name'], 'inLanguage' => 'en-GB', 'publisher' => ['@id' => $url . '/#business']],
+        ['@type' => 'WebSite', '@id' => $url . '/#website', 'url' => $url . '/', 'name' => $config['short_name'], 'alternateName' => [$config['brand_title'] ?? $config['site_name'], $config['site_name']], 'inLanguage' => 'en-GB', 'publisher' => ['@id' => $url . '/#business']],
         ['@type' => $page['schema_type'] ?? 'WebPage', '@id' => $canonical . '#page', 'url' => $canonical, 'name' => $title, 'description' => $page['description'], 'inLanguage' => 'en-GB', 'isPartOf' => ['@id' => $url . '/#website'], 'about' => ['@id' => $url . '/#business']],
     ];
     if (!empty($page['main_entity'])) $graph[2]['mainEntity'] = $page['main_entity'];
@@ -106,7 +113,7 @@ function seo_head(array $page, array $config): void {
     <meta name="robots" content="<?= $live ? 'index, follow, max-image-preview:large' : 'noindex, nofollow' ?>">
     <link rel="canonical" href="<?= e($canonical) ?>">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="<?= e($config['site_name']) ?>">
+    <meta property="og:site_name" content="<?= e($config['brand_title'] ?? $config['site_name']) ?>">
     <meta property="og:locale" content="en_GB">
     <meta property="og:title" content="<?= e($title) ?>">
     <meta property="og:description" content="<?= e($page['description']) ?>">

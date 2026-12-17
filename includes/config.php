@@ -5,6 +5,7 @@ return [
     // contact page, search-engine data (schema) and llms.txt all read from here.
     'site_name'      => 'Paul Smith Publications',
     'short_name'     => 'PSP',
+    'brand_title'    => 'PSP | Paul Smith Publications', // lead with PSP (Mr Smith 17 Dec): browser tabs, sharing cards, search results
     'founder'        => 'Paul Smith',
     'founder_role'   => 'Business systems architect',
     'site_url'       => 'https://paulsmithpublications.com',   // the real address, used for search engines
