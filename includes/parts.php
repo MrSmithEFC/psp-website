@@ -156,16 +156,36 @@ function photo_teaser(): void { ?>
 <div class="psp-teaser psp-fx">
     <div class="psp-browser" aria-label="Example website preview: Amber &amp; Silk Hair, with photos of Jodi at work in her salon and two of her happy clients" role="img">
         <div class="psp-browser__bar"><span></span><span></span><span></span><em>amberandsilkhair.com</em></div>
-        <div class="psp-mini">
-            <div class="psp-mini__nav"><b>Amber &amp; Silk Hair</b><i>Home</i><i>Prices</i><i>Book</i></div>
-            <div class="psp-mini__hero">
-                <div class="psp-mini__slot psp-mini__slot--hero"><img src="/assets/img/teaser/jodi-styling.jpg" alt="Jodi styling a client's hair" loading="lazy"><span>Photo</span></div>
-                <div class="psp-mini__words"><strong>Look good, feel great</strong><small>Book your next appointment online</small><u>Book now</u></div>
+        <div class="psp-mini psp-as">
+            <div class="psp-as__announce"><span>Curl, Colour &amp; Extension Specialist</span><i>|</i><span>Extensions by Consultation Only</span></div>
+            <div class="psp-as__header">
+                <span class="psp-as__logo"><b>Amber &amp; Silk</b><small>Hair Extensions</small><em>by Jodi Amber</em></span>
+                <span class="psp-as__nav"><i class="is-on">Home</i><i>Services <b aria-hidden="true">&#8964;</b></i><i>Extensions</i><i>About</i><i>Contact</i></span>
+                <u class="psp-as__btn psp-as__btn--small">Book Now</u>
             </div>
-            <div class="psp-mini__row">
-                <div class="psp-mini__slot"><img src="/assets/img/teaser/client-copper-waves.jpg" alt="A client with long copper waves" loading="lazy"><span>Photo</span></div>
-                <div class="psp-mini__slot"><img src="/assets/img/teaser/client-blonde-waves.jpg" alt="A client with soft blonde waves" loading="lazy"><span>Photo</span></div>
-                <div class="psp-mini__slot"><img src="/assets/img/teaser/jodi-in-the-salon.jpg" alt="Jodi in the Amber &amp; Silk salon" loading="lazy"><span>Photo</span></div>
+            <div class="psp-as__hero">
+                <div class="psp-mini__slot psp-as__heropic"><img src="/assets/img/teaser/jodi-styling.jpg" alt="Jodi styling a client's hair" loading="lazy"></div>
+                <div class="psp-as__herotext">
+                    <span class="psp-as__logo psp-as__logo--lg"><b>Amber &amp; Silk</b><small>Hair Extensions</small><em>by Jodi Amber</em></span>
+                    <span class="psp-as__rule" aria-hidden="true"></span>
+                    <span class="psp-as__tagline">Luxury Colour &amp;<br>Custom Extensions</span>
+                    <u class="psp-as__btn">Explore Extensions</u>
+                </div>
+            </div>
+            <div class="psp-as__work">
+                <strong>My work</strong><span class="psp-as__underline" aria-hidden="true"></span>
+                <div class="psp-as__book">
+                    <div class="psp-as__spread">
+                    <div class="psp-as__page psp-as__page--left"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/client-copper-waves.jpg" alt="A client with long copper waves" loading="lazy"><span>Photo</span></div><p><i>1</i><q>Long copper wavy hair extensions by Jodi Amber</q></p></div>
+                    <div class="psp-as__page psp-as__page--right"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/client-blonde-waves.jpg" alt="A client with soft blonde waves" loading="lazy"><span>Photo</span></div><p><i>2</i><q>Soft blonde waves by Jodi Amber</q></p></div>
+                    </div>
+                    <div class="psp-as__spread psp-as__spread--next">
+                    <div class="psp-as__page psp-as__page--left"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/jodi-in-the-salon.jpg" alt="Jodi in the Amber &amp; Silk salon" loading="lazy"><span>Photo</span></div><p><i>3</i><q>Jodi Amber in the salon</q></p></div>
+                    <div class="psp-as__page psp-as__page--right"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/jodi-styling-page.jpg" alt="Jodi styling a client's hair" loading="lazy"><span>Photo</span></div><p><i>4</i><q>Curls, colour and care, by Jodi Amber</q></p></div>
+                    </div>
+                </div>
+                <span class="psp-as__ctrl" aria-hidden="true"><i>&#8249;</i><i>II</i><i>&#8250;</i></span>
+                <span class="psp-as__all">View all photos</span>
             </div>
         </div>
     </div>

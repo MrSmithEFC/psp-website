@@ -1,5 +1,5 @@
 <?php
-$page = ['title' => 'Websites, software and dashboards', 'description' => 'Paul Smith Publications designs and builds websites, software and dashboards around your business, paid for in simple time tokens.', 'nav' => 'home', 'extra_fonts' => 'family=Playfair+Display:ital,wght@0,500;0,700;1,500'];
+$page = ['title' => 'Websites, software and dashboards', 'description' => 'Paul Smith Publications designs and builds websites, software and dashboards around your business, paid for in simple time tokens.', 'nav' => 'home', 'extra_fonts' => 'family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&family=Allura'];
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="psp-hh" aria-labelledby="hero-title">
