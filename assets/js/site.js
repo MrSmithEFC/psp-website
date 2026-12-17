@@ -172,72 +172,6 @@
     });
   });
 
-  // Amber & Silk "My work" magazine on the home page, after Mr Smith's own Curl Edit
-  // on amberandsilkhair.com: a page turns over every few seconds (only while it's on
-  // screen), always forwards; back / pause / next buttons work. People who switch
-  // off motion get a gentle crossfade and no automatic turning.
-  document.querySelectorAll('[data-psp-book]').forEach(function (book) {
-    var box = book.parentNode, pauseBtn = box.querySelector('[data-book="pause"]');
-    var pages = Array.prototype.slice.call(book.querySelectorAll('.psp-as__pages > .psp-as__page'));
-    var slotL = book.querySelector('.psp-as__slot--left'), slotR = book.querySelector('.psp-as__slot--right');
-    var n = pages.length, at = 0, busy = false, paused = !!still, seen = false, timer = null;
-    if (n < 4) return;
-    if (still) pauseBtn.setAttribute('aria-pressed', 'true');
-    function pg(i) { return pages[((i % n) + n) % n].cloneNode(true); }
-    function fill(slot, i) { slot.innerHTML = ''; slot.appendChild(pg(i)); }
-    function face(cls, i) {
-      var f = document.createElement('div'); f.className = 'psp-as__face ' + cls;
-      f.appendChild(pg(i));
-      var sh = document.createElement('span'); sh.className = 'psp-as__shade'; f.appendChild(sh);
-      return f;
-    }
-    function go(dir) {
-      if (busy) return;
-      var to = at + 2 * dir;
-      if (still) {
-        at = to; fill(slotL, at); fill(slotR, at + 1);
-        book.classList.remove('is-fading'); void book.offsetWidth; book.classList.add('is-fading');
-        return;
-      }
-      busy = true;
-      var leaf = document.createElement('div');
-      if (dir > 0) {            // right-hand page lifts and lands on the left
-        leaf.className = 'psp-as__leaf psp-as__leaf--right';
-        leaf.appendChild(face('psp-as__face--front psp-as__slot--right', at + 1));
-        leaf.appendChild(face('psp-as__face--back psp-as__slot--left', at + 2));
-        fill(slotR, at + 3);
-      } else {                  // left-hand page lifts back over to the right
-        leaf.className = 'psp-as__leaf psp-as__leaf--left';
-        leaf.appendChild(face('psp-as__face--front psp-as__slot--left', at));
-        leaf.appendChild(face('psp-as__face--back psp-as__slot--right', at - 1));
-        fill(slotL, at - 2);
-      }
-      book.appendChild(leaf);
-      leaf.addEventListener('animationend', function done(e) {
-        if (e.target !== leaf) return;
-        leaf.removeEventListener('animationend', done);
-        at = to; fill(slotL, at); fill(slotR, at + 1);
-        leaf.remove(); busy = false;
-      });
-    }
-    var loaded = false;   // fetch every page's photo once the magazine is in view, so turns never wait
-    function preload() { if (loaded) return; loaded = true; pages.forEach(function (p) { var im = p.querySelector('img'); if (im) (new Image()).src = im.getAttribute('src'); }); }
-    function tick() { if (!paused && seen && !document.hidden) go(1); }
-    function restart() { clearInterval(timer); timer = setInterval(tick, 4000); }
-    box.querySelector('[data-book="next"]').addEventListener('click', function () { go(1); restart(); });
-    box.querySelector('[data-book="prev"]').addEventListener('click', function () { go(-1); restart(); });
-    pauseBtn.addEventListener('click', function () {
-      paused = !paused;
-      pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-      pauseBtn.setAttribute('aria-label', paused ? 'Start the page turning' : 'Pause the page turning');
-      restart();
-    });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) { seen = en[0].isIntersecting; if (seen) preload(); }, { threshold: 0.4 }).observe(book);
-    } else { seen = true; }
-    restart();
-  });
-
   // Before and after slider
   document.querySelectorAll('[data-psp-ba]').forEach(function (ba) {
     var range = ba.querySelector('.psp-ba__range'), frame = ba.querySelector('.psp-ba__frame');
@@ -570,4 +504,421 @@
     });
     input.addEventListener('blur', function () { setTimeout(close, 150); });
   });
+})();
+
+/* Amber & Silk example on the home page: "The Curl Edit" magazine.
+   Copied from Mr Smith's own amberandsilkhair.com (main.js section 6, A&S report
+   17 Dec 2026) so it turns, times and behaves exactly the same. PSP changes only:
+   no <head> safety timer (the plain grid shows until this starts), the photo viewer
+   is a small copy of hers built into this block, and it looks for its own viewer. */
+/* ---- 6. "The Curl Edit" — magazine page-turning gallery -------------------
+   Shows the "My work" photos as a magazine: it opens from its cover, then the
+   right-hand page turns every few seconds (setting 'curl_edit_interval').
+   - Only runs while the magazine is on screen and the tab is visible.
+   - Pauses while the mouse is over it, while a photo is open, or when the
+     visitor presses pause or turns a page themselves (until they press play).
+   - Phones / small screens: one page at a time. Swipe to turn.
+   - "Reduce motion" setting: no turning or autoplay — the arrows crossfade.
+   - Clicking a page photo (or "View all photos") opens the photo viewer.  */
+(function () {
+  'use strict';
+
+  var root = document.querySelector('[data-curl-edit]');
+  if (!root) return;
+
+  var data;
+  try { data = JSON.parse(root.querySelector('[data-ce-data]').textContent); } catch (err) { data = null; }
+  if (!data || !data.pages || !data.pages.length) {
+    return;   // the plain grid stays
+    return;
+  }
+  document.documentElement.classList.add('js-mag');   // show the magazine, hide the plain grid
+
+  var book      = root.querySelector('.curl-edit__book');
+  var stage     = root.querySelector('.curl-edit__stage');
+  var slotL     = root.querySelector('.ce-slot--left');
+  var slotR     = root.querySelector('.ce-slot--right');
+  var status    = root.querySelector('[data-ce-status]');
+  var toggleBtn = root.querySelector('[data-ce="toggle"]');
+
+  var pages = data.pages;
+  var N = pages.length;
+  var INTERVAL   = data.interval || 3000;  // between page turns
+  var FLIP       = 900;                    // one page turn (matches --flip-ms)
+  var OPEN       = 1000;                   // cover opening / closing
+  var FIRST_WAIT = 1200;                   // after first coming into view
+  var LOOP_PAUSE = 2000;                   // on the cover before starting again
+
+  var smallScreen = window.matchMedia('(max-width: 820px)');
+  var lessMotion  = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var single = smallScreen.matches;
+  var calm   = lessMotion.matches;
+
+  var pos = -1;          // -1 = closed (cover); else spread number (or page number in single view)
+  var busy = false;      // a page is turning
+  var timer = null;
+  var hasOpened = false;
+  var state = { userPaused: false, hover: false, visible: false };
+
+  /* -- building pages ------------------------------------------------------ */
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+  function picture(src) {
+    var pic = document.createElement('picture');
+    if (src.webp) {
+      var s = document.createElement('source');
+      s.type = 'image/webp';
+      s.srcset = src.webp;
+      pic.appendChild(s);
+    }
+    var img = document.createElement('img');
+    img.src = src.jpg;
+    img.alt = '';
+    img.decoding = 'async';
+    pic.appendChild(img);
+    return pic;
+  }
+  function makePage(i, side) {
+    var page = el('div', 'ce-page ce-page--' + side);
+    if (i >= N) {                                   // odd number of photos: closing page
+      page.classList.add('ce-page--end');
+      page.appendChild(el('p', 'ce-end__text', data.endPage || ''));
+      return page;
+    }
+    var p = pages[i];
+    page.appendChild(el('span', 'ce-page__header', data.header));
+    var btn = el('button', 'ce-page__photo');
+    btn.type = 'button';
+    btn.setAttribute('data-photo', String(i));
+    btn.setAttribute('aria-label', 'Open photo ' + (i + 1) + ' of ' + N + ': ' + p.caption);
+    btn.appendChild(picture(p));
+    page.appendChild(btn);
+    var foot = el('div', 'ce-page__foot');
+    foot.appendChild(el('p', 'ce-page__caption', p.caption));
+    foot.appendChild(el('span', 'ce-page__num', String(i + 1)));
+    page.appendChild(foot);
+    return page;
+  }
+  function makeCover() {
+    var c = data.cover;
+    var cover = el('div', 'ce-cover');
+    cover.appendChild(picture(c));
+    var t = el('div', 'ce-cover__text');
+    if (c.issue)  t.appendChild(el('span', 'ce-cover__issue', c.issue));
+    t.appendChild(el('p', 'ce-cover__masthead', c.masthead));
+    if (c.byline) t.appendChild(el('span', 'ce-cover__byline', c.byline));
+    if (c.line)   t.appendChild(el('p', 'ce-cover__line', c.line));
+    cover.appendChild(t);
+    return cover;
+  }
+  function paperBack() { return el('div', 'ce-page ce-page--left'); }   // plain back of a page
+
+  function fill(slot, node) {
+    while (slot.firstChild) slot.removeChild(slot.firstChild);
+    if (node) { slot.appendChild(node); slot.classList.remove('is-empty'); }
+    else slot.classList.add('is-empty');
+  }
+  function takeFrom(face) { return face.removeChild(face.firstChild); }  // reuse a page (no reload/flash)
+
+  function maxPos() { return single ? N - 1 : Math.ceil(N / 2) - 1; }
+
+  /* Draw the resting state for the current position. */
+  function render() {
+    book.classList.toggle('is-closed', pos === -1);
+    if (single) {
+      fill(slotL, null);
+      fill(slotR, pos === -1 ? makeCover() : makePage(pos, 'right'));
+    } else if (pos === -1) {
+      fill(slotL, null);
+      fill(slotR, makeCover());
+    } else {
+      fill(slotL, makePage(2 * pos, 'left'));
+      fill(slotR, makePage(2 * pos + 1, 'right'));
+    }
+    preload();
+  }
+
+  /* Load only the next two photos ahead of time; the rest load when reached. */
+  function preload() {
+    var next = single ? [pos + 1, pos + 2] : [2 * pos + 2, 2 * pos + 3];
+    next.forEach(function (i) {
+      if (i >= 0 && i < N) { var img = new Image(); img.src = pages[i].webp || pages[i].jpg; }
+    });
+  }
+
+  /* -- turning pages ----------------------------------------------------------- */
+  function wait(ms) { return new Promise(function (resolve) { window.setTimeout(resolve, ms); }); }
+
+  function makeLeaf(side, front, back) {
+    var leaf = el('div', 'ce-leaf ce-leaf--' + side);
+    var f = el('div', 'ce-face ce-face--front');
+    var b = el('div', 'ce-face ce-face--back');
+    if (front) f.appendChild(front);
+    if (back)  b.appendChild(back);
+    f.appendChild(el('span', 'ce-shade'));
+    b.appendChild(el('span', 'ce-shade'));
+    leaf.appendChild(f);
+    leaf.appendChild(b);
+    return leaf;
+  }
+  function turn(leaf, animation, ms) {
+    leaf.style.setProperty('--turn-ms', ms + 'ms');
+    book.appendChild(leaf);
+    void leaf.offsetWidth;                       // start from the resting position
+    leaf.classList.add('is-turning', animation);
+    return wait(ms + 40);
+  }
+  function crossfade(to) {                       // reduced motion: no turning
+    book.classList.add('is-fading');
+    return wait(300).then(function () {
+      pos = to;
+      render();
+      book.classList.remove('is-fading');
+      return wait(300);
+    }).then(function () { busy = false; });
+  }
+
+  function forward() {
+    if (busy) return Promise.resolve();
+    if (pos >= maxPos()) return close();         // after the last page: back to the cover
+    busy = true;
+    var from = pos, to = pos + 1, leaf;
+    if (calm) return crossfade(to);
+
+    if (single) {
+      leaf = makeLeaf('right', from === -1 ? makeCover() : makePage(from, 'right'), paperBack());
+      fill(slotR, makePage(to, 'right'));       // the next page waits underneath
+      book.classList.remove('is-closed');
+      return turn(leaf, 'ce-turn-out', from === -1 ? OPEN : FLIP).then(function () {
+        leaf.remove(); pos = to; busy = false; preload();
+      });
+    }
+    if (from === -1) {                           // the cover opens
+      leaf = makeLeaf('right', makeCover(), makePage(0, 'left'));
+      fill(slotL, null);
+      fill(slotR, makePage(1, 'right'));
+      book.classList.remove('is-closed');        // slides to the centre as it opens
+    } else {                                     // the right page turns over to the left
+      leaf = makeLeaf('right', makePage(2 * from + 1, 'right'), makePage(2 * to, 'left'));
+      fill(slotR, makePage(2 * to + 1, 'right'));
+    }
+    return turn(leaf, 'ce-turn-fwd', from === -1 ? OPEN : FLIP).then(function () {
+      fill(slotL, takeFrom(leaf.querySelector('.ce-face--back')));
+      leaf.remove(); pos = to; busy = false; preload();
+    });
+  }
+
+  function backward() {
+    if (busy || pos === -1) return Promise.resolve();
+    if (pos === 0) return close();
+    busy = true;
+    var from = pos, to = pos - 1, leaf;
+    if (calm) return crossfade(to);
+
+    if (single) {                                // the previous page swings back in
+      leaf = makeLeaf('right', makePage(to, 'right'), paperBack());
+      return turn(leaf, 'ce-turn-in', FLIP).then(function () {
+        fill(slotR, takeFrom(leaf.querySelector('.ce-face--front')));
+        leaf.remove(); pos = to; busy = false; preload();
+      });
+    }
+    leaf = makeLeaf('left', makePage(2 * from, 'left'), makePage(2 * to + 1, 'right'));
+    fill(slotL, makePage(2 * to, 'left'));
+    return turn(leaf, 'ce-turn-back', FLIP).then(function () {
+      fill(slotR, takeFrom(leaf.querySelector('.ce-face--back')));
+      leaf.remove(); pos = to; busy = false; preload();
+    });
+  }
+
+  function close() {                             // straight back to the cover
+    if (busy || pos === -1) return Promise.resolve();
+    busy = true;
+    var leaf;
+    if (calm) return crossfade(-1);
+
+    if (single) {
+      leaf = makeLeaf('right', makeCover(), paperBack());
+      return turn(leaf, 'ce-turn-in', OPEN).then(function () {
+        fill(slotR, takeFrom(leaf.querySelector('.ce-face--front')));
+        leaf.remove(); pos = -1; book.classList.add('is-closed'); busy = false;
+      });
+    }
+    leaf = makeLeaf('left', makePage(2 * pos, 'left'), makeCover());
+    fill(slotL, null);
+    book.classList.add('is-closed');             // slides back as it closes
+    return turn(leaf, 'ce-turn-back', OPEN).then(function () {
+      fill(slotR, takeFrom(leaf.querySelector('.ce-face--back')));
+      leaf.remove(); pos = -1; busy = false; preload();
+    });
+  }
+
+
+  /* -- the photo viewer (a copy of her section 3 "Gallery lightbox", reading the
+     magazine's own page list instead of a grid of links) ----------------------- */
+  var viewer = (function () {
+    var box = root.parentNode.querySelector('.ce-lightbox');
+    if (!box || typeof box.showModal !== 'function') return null;
+    var img = box.querySelector('.ce-lightbox__img'), caption = box.querySelector('.ce-lightbox__caption');
+    var current = 0, opener = null;
+    function show(index) {
+      current = (index + N) % N;
+      img.src = pages[current].jpg;
+      img.alt = pages[current].alt;
+      caption.textContent = pages[current].caption + '  \u00b7  ' + (current + 1) + ' of ' + N;
+    }
+    function open(index, trigger) {
+      opener = trigger || null;
+      show(index);
+      box.showModal();
+      document.documentElement.style.overflow = 'hidden';
+      box.querySelector('.ce-lightbox__close').focus();
+    }
+    function close() { if (box.open) box.close(); }
+    box.addEventListener('close', function () {
+      document.documentElement.style.overflow = '';
+      img.src = '';
+      if (opener) opener.focus();
+    });
+    box.querySelector('.ce-lightbox__close').addEventListener('click', close);
+    box.querySelector('.ce-lightbox__prev').addEventListener('click', function () { show(current - 1); });
+    box.querySelector('.ce-lightbox__next').addEventListener('click', function () { show(current + 1); });
+    box.addEventListener('click', function (event) {
+      if (event.target === box || event.target.classList.contains('ce-lightbox__frame')) close();
+    });
+    box.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowLeft')  { event.preventDefault(); show(current - 1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); show(current + 1); }
+    });
+    var sx = null;
+    box.addEventListener('touchstart', function (event) { sx = event.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', function (event) {
+      if (sx === null) return;
+      var dx = event.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+      sx = null;
+    });
+    return { open: open };
+  })();
+
+  /* -- autoplay ------------------------------------------------------------------- */
+  function lightboxOpen() {
+    var lb = root.parentNode.querySelector('.ce-lightbox');
+    return !!(lb && lb.open);
+  }
+  function canPlay() {
+    return !calm && !state.userPaused && !state.hover && state.visible && !document.hidden && !lightboxOpen();
+  }
+  function schedule() {
+    window.clearTimeout(timer);
+    timer = null;
+    if (!canPlay()) return;
+    var delay = pos === -1 ? (hasOpened ? LOOP_PAUSE : FIRST_WAIT) : INTERVAL;
+    timer = window.setTimeout(function () {
+      if (!canPlay() || busy) { schedule(); return; }
+      var wasClosed = pos === -1;
+      forward().then(function () {
+        if (wasClosed) hasOpened = true;
+        schedule();
+      });
+    }, delay);
+  }
+
+  /* -- controls ---------------------------------------------------------------------- */
+  function describe() {
+    if (pos === -1) return 'Cover: ' + data.cover.masthead;
+    if (single) return 'Photo ' + (pos + 1) + ' of ' + N;
+    var a = 2 * pos + 1, b = Math.min(2 * pos + 2, N);
+    return 'Photos ' + a + (b > a ? '–' + b : '') + ' of ' + N;
+  }
+  function setPaused(paused) {
+    state.userPaused = paused;
+    toggleBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    toggleBtn.setAttribute('aria-label', paused ? 'Play the magazine' : 'Pause the magazine');
+    status.setAttribute('aria-live', paused ? 'polite' : 'off');   // stay quiet during autoplay
+    schedule();
+  }
+  function manual(step) {
+    window.clearTimeout(timer);
+    setPaused(true);                              // turning by hand pauses autoplay
+    step().then(function () { status.textContent = describe(); });
+  }
+
+  root.querySelector('[data-ce="next"]').addEventListener('click', function () { manual(forward); });
+  root.querySelector('[data-ce="prev"]').addEventListener('click', function () { manual(backward); });
+  toggleBtn.addEventListener('click', function () { setPaused(!state.userPaused); });
+
+  root.addEventListener('keydown', function (event) {
+    if (event.key === 'ArrowRight') { event.preventDefault(); manual(forward); }
+    if (event.key === 'ArrowLeft')  { event.preventDefault(); manual(backward); }
+  });
+
+  // Click a page photo (or "View all photos") to open the photo viewer.
+  book.addEventListener('click', function (event) {
+    var photo = event.target.closest('.ce-page__photo');
+    if (!photo || !viewer || photo.closest('.ce-leaf')) return;
+    window.clearTimeout(timer);
+    viewer.open(parseInt(photo.getAttribute('data-photo'), 10), photo);
+  });
+  root.querySelector('[data-ce="all"]').addEventListener('click', function (event) {
+    if (!viewer) return;
+    window.clearTimeout(timer);
+    viewer.open(0, event.currentTarget);
+  });
+  var lb = root.parentNode.querySelector('.ce-lightbox');
+  if (lb) lb.addEventListener('close', schedule);
+
+  // Pause while the mouse is over the magazine (desktop).
+  stage.addEventListener('pointerenter', function (event) {
+    if (event.pointerType === 'mouse') { state.hover = true; window.clearTimeout(timer); }
+  });
+  stage.addEventListener('pointerleave', function (event) {
+    if (event.pointerType === 'mouse') { state.hover = false; schedule(); }
+  });
+
+  // Swipe left/right to turn pages (touch screens).
+  var startX = null;
+  stage.addEventListener('touchstart', function (event) { startX = event.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', function (event) {
+    if (startX === null) return;
+    var dx = event.changedTouches[0].clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 40) manual(dx < 0 ? forward : backward);
+  });
+
+  // Only run while on screen, and while the browser tab is visible.
+  var observer = new IntersectionObserver(function (entries) {
+    state.visible = entries[entries.length - 1].isIntersecting;
+    schedule();
+  }, { threshold: 0.35 });
+  observer.observe(root);
+  document.addEventListener('visibilitychange', schedule);
+
+  // Screen size / motion preference can change while the page is open.
+  function applyMode() {
+    if (busy) { window.setTimeout(applyMode, 200); return; }
+    var nowSingle = smallScreen.matches;
+    if (nowSingle !== single) {
+      if (pos !== -1) pos = nowSingle ? Math.min(pos * 2, N - 1) : Math.floor(pos / 2);
+      single = nowSingle;
+      root.classList.toggle('curl-edit--single', single);
+      render();
+    }
+    calm = lessMotion.matches;
+    root.classList.toggle('curl-edit--calm', calm);
+    toggleBtn.hidden = calm;                      // no autoplay with reduced motion
+    schedule();
+  }
+  [smallScreen, lessMotion].forEach(function (mq) {
+    if (mq.addEventListener) mq.addEventListener('change', applyMode);
+    else if (mq.addListener) mq.addListener(applyMode);
+  });
+
+  root.classList.toggle('curl-edit--single', single);
+  root.classList.toggle('curl-edit--calm', calm);
+  toggleBtn.hidden = calm;
+  render();
 })();

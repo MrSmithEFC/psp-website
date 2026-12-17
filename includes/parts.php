@@ -151,6 +151,75 @@ function blueprint(string $image): void { ?>
 </div>
 <?php }
 
+/** The Amber & Silk "My work" magazine ("The Curl Edit") inside the home page example.
+ *  A faithful copy of Mr Smith's own magazine on amberandsilkhair.com (his A&S report,
+ *  17 Dec 2026): opens from its cover, a page turns every 3 seconds, closes back to the
+ *  cover after the last page; one page at a time on phones; Back / Pause / Next, swipe,
+ *  arrow keys, pause on hover; click a photo or "View all photos" for the photo viewer;
+ *  "reduce motion" = no turning, just a crossfade. Built by site.js from the data below.
+ *  To add photos: add a line to $pages (photo in assets/img/teaser/, 4:5, about 400x500). */
+function psp_curl_edit(): void {
+    $img = '/assets/img/teaser/';
+    $pages = [
+        ['client-copper-waves.jpg', 'A client with long copper waves', 'Long copper wavy hair extensions by Jodi Amber'],
+        ['client-blonde-waves.jpg', 'A client with soft blonde waves', 'Soft blonde waves by Jodi Amber'],
+        ['jodi-in-the-salon.jpg', 'Jodi in the Amber & Silk salon', 'Jodi Amber in the salon'],
+        ['jodi-styling-page.jpg', "Jodi styling a client's hair", 'Curls, colour and care, by Jodi Amber'],
+        ['work-copper-curls.jpg', 'A smiling client with natural copper curls', 'Natural copper curls by Jodi Amber'],
+        ['work-beach-blonde.jpg', 'A client with long, textured blonde waves', 'Beach blonde waves by Jodi Amber'],
+        ['work-blonde-balayage.jpg', 'Long blonde balayage waves, seen from behind', 'Blonde balayage lengths by Jodi Amber'],
+        ['work-golden-curls.jpg', 'Soft curls caught in the evening light in the salon mirror', 'Golden hour curls in the salon'],
+        ['work-brunette-waves.jpg', 'A client with rich brunette waves', 'Rich brunette waves by Jodi Amber'],
+        ['work-copper-balayage.jpg', 'A client with warm copper balayage waves', 'Warm copper balayage by Jodi Amber'],
+        ['work-brunette-layers.jpg', 'A smiling client with long brunette layers', 'Long brunette layers by Jodi Amber'],
+        ['work-brunette-gloss.jpg', 'Long glossy brunette hair, seen from the side', 'Glossy brunette lengths by Jodi Amber'],
+        ['work-platinum-pink.jpg', 'Long platinum hair with pastel pink tips', 'Platinum with pastel pink tips by Jodi Amber'],
+        ['work-dark-curls.jpg', 'Long, defined dark curls, seen from behind', 'Defined dark curls by Jodi Amber'],
+    ];
+    $data = [
+        'interval' => 3000,
+        'header'   => 'The Curl Edit',
+        'endPage'  => 'Because no two curls are the same.',
+        'cover'    => ['webp' => '', 'jpg' => $img . 'client-copper-waves.jpg', 'masthead' => 'The Curl Edit',
+                       'byline' => 'by Amber & Silk', 'line' => 'Natural textures, made to match', 'issue' => 'Issue 01'],
+        'pages'    => array_map(static fn ($p) => ['webp' => '', 'jpg' => $img . $p[0], 'alt' => $p[1], 'caption' => $p[2]], $pages),
+    ];
+    $ico = static fn (string $d) => '<svg class="ce-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $d . '</svg>';
+    $left = $ico('<polyline points="15 18 9 12 15 6"/>'); $right = $ico('<polyline points="9 18 15 12 9 6"/>');
+    ?>
+            <div class="psp-as__work">
+                <strong>My work</strong><span class="psp-as__underline" aria-hidden="true"></span>
+                <div class="curl-edit" data-curl-edit role="region" aria-label="The Curl Edit: photo gallery" tabindex="0">
+                    <div class="curl-edit__stage">
+                        <div class="curl-edit__book is-closed">
+                            <div class="ce-slot ce-slot--left is-empty"></div>
+                            <div class="ce-slot ce-slot--right"></div>
+                        </div>
+                    </div>
+                    <div class="curl-edit__controls">
+                        <button type="button" class="ce-btn" data-ce="prev" aria-label="Previous page"><?= $left ?></button>
+                        <button type="button" class="ce-btn" data-ce="toggle" aria-label="Pause the magazine" aria-pressed="false"><span class="ce-icon-pause"><?= $ico('<line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/>') ?></span><span class="ce-icon-play"><?= $ico('<polygon points="7 4 19 12 7 20 7 4"/>') ?></span></button>
+                        <button type="button" class="ce-btn" data-ce="next" aria-label="Next page"><?= $right ?></button>
+                    </div>
+                    <p class="kit-sr-only" aria-live="off" data-ce-status></p>
+                    <p class="curl-edit__all"><button type="button" class="ce-all" data-ce="all">View all photos</button></p>
+                    <script type="application/json" data-ce-data><?= json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+                </div>
+                <!-- Without JavaScript: the cover and a plain grid of the photos -->
+                <div class="curl-edit-fallback">
+                    <ul class="ce-grid">
+                        <?php foreach ($pages as $p): ?><li class="psp-mini__slot"><img src="<?= e($img . $p[0]) ?>" alt="<?= e($p[1]) ?>" loading="lazy"></li><?php endforeach; ?>
+                    </ul>
+                </div>
+                <dialog class="ce-lightbox" aria-label="Photo viewer">
+                    <div class="ce-lightbox__frame"><img class="ce-lightbox__img" src="" alt=""><p class="ce-lightbox__caption"></p></div>
+                    <button type="button" class="ce-lightbox__btn ce-lightbox__close" aria-label="Close"><?= $ico('<line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/>') ?></button>
+                    <button type="button" class="ce-lightbox__btn ce-lightbox__prev" aria-label="Previous photo"><?= $left ?></button>
+                    <button type="button" class="ce-lightbox__btn ce-lightbox__next" aria-label="Next photo"><?= $right ?></button>
+                </dialog>
+            </div>
+<?php }
+
 /** 4. Mini example site with the "show photos" switch, like the real examples. */
 function photo_teaser(): void { ?>
 <div class="psp-teaser psp-fx">
@@ -172,38 +241,7 @@ function photo_teaser(): void { ?>
                     <u class="psp-as__btn">Explore Extensions</u>
                 </div>
             </div>
-            <div class="psp-as__work">
-                <strong>My work</strong><span class="psp-as__underline" aria-hidden="true"></span>
-                <!-- "The Curl Edit" magazine, after Mr Smith's own one on amberandsilkhair.com:
-                     site.js turns the pages (forwards for ever, back with the button). Without
-                     JavaScript the first two pages simply show. -->
-                <div class="psp-as__book" data-psp-book>
-                    <div class="psp-as__slot psp-as__slot--left"><div class="psp-as__page"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/client-copper-waves.jpg" alt="A client with long copper waves" loading="lazy"><span>Photo</span></div><p><i>1</i><q>Long copper wavy hair extensions by Jodi Amber</q></p></div></div>
-                    <div class="psp-as__slot psp-as__slot--right"><div class="psp-as__page"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/client-blonde-waves.jpg" alt="A client with soft blonde waves" loading="lazy"><span>Photo</span></div><p><i>2</i><q>Soft blonde waves by Jodi Amber</q></p></div></div>
-                    <div class="psp-as__pages" hidden>
-                        <div class="psp-as__page"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/client-copper-waves.jpg" alt="A client with long copper waves" loading="lazy"><span>Photo</span></div><p><i>1</i><q>Long copper wavy hair extensions by Jodi Amber</q></p></div>
-                        <div class="psp-as__page"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/client-blonde-waves.jpg" alt="A client with soft blonde waves" loading="lazy"><span>Photo</span></div><p><i>2</i><q>Soft blonde waves by Jodi Amber</q></p></div>
-                        <div class="psp-as__page"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/jodi-in-the-salon.jpg" alt="Jodi in the Amber &amp; Silk salon" loading="lazy"><span>Photo</span></div><p><i>3</i><q>Jodi Amber in the salon</q></p></div>
-                        <div class="psp-as__page"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/jodi-styling-page.jpg" alt="Jodi styling a client's hair" loading="lazy"><span>Photo</span></div><p><i>4</i><q>Curls, colour and care, by Jodi Amber</q></p></div>
-                        <div class="psp-as__page"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/work-copper-curls.jpg" alt="A smiling client with natural copper curls" loading="lazy"><span>Photo</span></div><p><i>5</i><q>Natural copper curls by Jodi Amber</q></p></div>
-                        <div class="psp-as__page"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/work-beach-blonde.jpg" alt="A client with long, textured blonde waves" loading="lazy"><span>Photo</span></div><p><i>6</i><q>Beach blonde waves by Jodi Amber</q></p></div>
-                        <div class="psp-as__page"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/work-blonde-balayage.jpg" alt="Long blonde balayage waves, seen from behind" loading="lazy"><span>Photo</span></div><p><i>7</i><q>Blonde balayage lengths by Jodi Amber</q></p></div>
-                        <div class="psp-as__page"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/work-golden-curls.jpg" alt="Soft curls caught in the evening light in the salon mirror" loading="lazy"><span>Photo</span></div><p><i>8</i><q>Golden hour curls in the salon</q></p></div>
-                        <div class="psp-as__page"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/work-brunette-waves.jpg" alt="A client with rich brunette waves" loading="lazy"><span>Photo</span></div><p><i>9</i><q>Rich brunette waves by Jodi Amber</q></p></div>
-                        <div class="psp-as__page"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/work-copper-balayage.jpg" alt="A client with warm copper balayage waves" loading="lazy"><span>Photo</span></div><p><i>10</i><q>Warm copper balayage by Jodi Amber</q></p></div>
-                        <div class="psp-as__page"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/work-brunette-layers.jpg" alt="A smiling client with long brunette layers" loading="lazy"><span>Photo</span></div><p><i>11</i><q>Long brunette layers by Jodi Amber</q></p></div>
-                        <div class="psp-as__page"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/work-brunette-gloss.jpg" alt="Long glossy brunette hair, seen from the side" loading="lazy"><span>Photo</span></div><p><i>12</i><q>Glossy brunette lengths by Jodi Amber</q></p></div>
-                        <div class="psp-as__page"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/work-platinum-pink.jpg" alt="Long platinum hair with pastel pink tips" loading="lazy"><span>Photo</span></div><p><i>13</i><q>Platinum with pastel pink tips by Jodi Amber</q></p></div>
-                        <div class="psp-as__page"><small>The Curl Edit</small><div class="psp-mini__slot"><img src="/assets/img/teaser/work-dark-curls.jpg" alt="Long, defined dark curls, seen from behind" loading="lazy"><span>Photo</span></div><p><i>14</i><q>Defined dark curls by Jodi Amber</q></p></div>
-                    </div>
-                </div>
-                <span class="psp-as__ctrl">
-                    <button type="button" data-book="prev" aria-label="Turn back a page">&#8249;</button>
-                    <button type="button" data-book="pause" aria-label="Pause the page turning" aria-pressed="false"><span class="psp-as__pause">II</span><span class="psp-as__play">&#9654;</span></button>
-                    <button type="button" data-book="next" aria-label="Turn to the next page">&#8250;</button>
-                </span>
-                <span class="psp-as__all">View all photos</span>
-            </div>
+            <?php psp_curl_edit(); ?>
         </div>
     </div>
     <div class="psp-teaser__control">
