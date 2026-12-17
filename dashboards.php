@@ -1,7 +1,7 @@
 <?php
 $page = ['title' => 'Dashboards', 'description' => 'One login for everything you run. A business dashboard built around you replaces separate subscriptions with one place that is yours to keep.', 'nav' => 'dashboards'];
 require __DIR__ . '/includes/header.php';
-page_hero('Dashboards', 'Everything you run, in one place', 'One login for everything you run. Replace separate subscriptions with one place that\'s yours.', 'dashboards.jpg');
+page_hero('Dashboards', 'Everything you run, in one place', 'One login for everything you run. Replace separate subscriptions with one place that\'s yours.', 'real/dashboards.jpg');
 ?>
 <section class="kit-section">
 <div class="kit-container">
@@ -10,10 +10,10 @@ page_hero('Dashboards', 'Everything you run, in one place', 'One login for every
             <span class="kit-label">Dashboards</span>
             <h2 class="kit-h2">The problem</h2>
             <?= wave() ?>
-            <p>Most small businesses end up paying for a different service for every job. A salon might pay one company for bookings, another for payments, another for reminders, another for reviews and another for marketing.</p>
+            <p>Most businesses end up paying for a different service for every job. A salon might pay one company for bookings, another for payments, another for reminders, another for reviews and another for marketing.</p>
             <p>That's five logins, five monthly bills, and information that never quite matches up.</p>
         </div>
-        <div class="kit-split__media"><img class="kit-photo kit-photo--4x3" src="/assets/img/dashboards.jpg" alt="" width="1200" height="900" loading="lazy"></div>
+        <div class="kit-split__media"><img class="kit-photo kit-photo--4x3 psp-screen" src="/assets/img/dash/builder-thumb.jpg" alt="A builder's dashboard in forest green: jobs on the go, money owed and what is ready to invoice, all on one screen" width="960" height="600" loading="lazy"></div>
     </div>
 </div>
 </section>
@@ -54,7 +54,7 @@ page_hero('Dashboards', 'Everything you run, in one place', 'One login for every
         <h2 class="kit-h2">Better with the rest</h2>
         <?= wave() ?>
         <p class="kit-intro__text">A dashboard is the control room for your website and software. See <a class="kit-text-link" href="/package">the package</a>.</p>
-        <div class="kit-btn-row"><a class="kit-btn" href="/contact">Get in touch</a><a class="kit-btn kit-btn--outline" href="/build-your-own">Build your own</a></div>
+        <div class="kit-btn-row"><a class="kit-btn" href="/contact">Book a free consultation</a></div>
     </div>
 </section>
 <?php cta_band(); require __DIR__ . '/includes/footer.php'; ?>

@@ -1,7 +1,7 @@
 <?php
-$page = ['title' => 'Software', 'description' => 'Custom software built around the way your business works, from booking systems to internal tools, designed to join up with your website and dashboard.', 'nav' => 'software'];
+$page = ['title' => 'Software', 'description' => 'Ready-made add-ons that replace the apps your business rents, bought once with tokens and plugged into your dashboard, plus software built around the way you work.', 'nav' => 'software'];
 require __DIR__ . '/includes/header.php';
-page_hero('Software', 'Software shaped around your business', 'Not the other way round.', 'software.jpg');
+page_hero('Software', 'Software shaped around your business', 'Not the other way round.', 'real/software.jpg');
 ?>
 <section class="kit-section">
 <div class="kit-container">
@@ -10,10 +10,10 @@ page_hero('Software', 'Software shaped around your business', 'Not the other way
             <span class="kit-label">Software</span>
             <h2 class="kit-h2">Built for you</h2>
             <?= wave() ?>
-            <p>Booking systems, client portals, quoting tools, stock and job tracking: anything you'd normally rent from a separate service, built to fit how you actually work.</p>
+            <p>Bookings, reminders, email campaigns, invoices, job tracking and more: ready-made add-ons for the jobs you'd normally rent a separate app for. Each one is bought once with tokens, plugs into your dashboard and already knows your clients. Need something different? We can build that too.</p>
             <p>We start by mapping your business: who does what, what information moves where, and what slows you down. Then we design the software around that, so it's simple to use from day one.</p>
         </div>
-        <div class="kit-split__media"><img class="kit-photo kit-photo--4x3" src="/assets/img/software.jpg" alt="" width="1200" height="900" loading="lazy"></div>
+        <div class="kit-split__media"><img class="kit-photo kit-photo--4x3 psp-screen" src="/assets/img/dash/diary-thumb.jpg" alt="The Bookings add-on in a dashboard: today's diary with each person's appointments on one line, in navy, plum and green" width="960" height="600" loading="lazy"></div>
     </div>
 </div>
 </section>
@@ -76,7 +76,7 @@ page_hero('Software', 'Software shaped around your business', 'Not the other way
         <h2 class="kit-h2">Part of something bigger</h2>
         <?= wave() ?>
         <p class="kit-intro__text">Software works best alongside a website that brings customers in and a dashboard to run it from. See <a class="kit-text-link" href="/package">the package</a>.</p>
-        <div class="kit-btn-row"><a class="kit-btn" href="/contact">Get in touch</a><a class="kit-btn kit-btn--outline" href="/build-your-own">Build your own</a></div>
+        <div class="kit-btn-row"><a class="kit-btn" href="/contact">Book a free consultation</a><a class="kit-btn kit-btn--outline" href="/build-your-own">Build your own</a></div>
     </div>
 </section>
 <?php cta_band(); require __DIR__ . '/includes/footer.php'; ?>

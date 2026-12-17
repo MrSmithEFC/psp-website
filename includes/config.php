@@ -106,6 +106,16 @@ return [
             ['what' => 'Consent forms signed online', 'service' => 'DocuSign Personal', 'monthly' => 9.00],
         ],
     ],
+    // Home page "What we replace" strip (Mr Smith's yes, 17 Dec 2026): which add-ons from 'replaces' to show.
+    'home_swaps'     => ['Bookings', 'Email campaigns', 'Reviews', 'Invoices & payments', 'E-signatures', 'Tasks & task boards'],
+    // Home page "Our first client" story. The quote only shows once 'quote' is filled in
+    // (Mr Smith is asking Jodi for one in her own words; never make one up).
+    'first_client'   => [
+        'name'  => 'Amber & Silk Hair Extensions',
+        'url'   => 'https://amberandsilkhair.com',
+        'quote' => '',
+        'quote_by' => 'Jodi Amber, Amber & Silk',
+    ],
     // ---- Token estimator (/estimate): rough token ranges [low, high] for each answer.
     // A starting guide for Paul to adjust; the written plan always gives the real figure.
     // Token estimator (/estimate). 'tokens' are the fallback; the row with the same 'key' on the master

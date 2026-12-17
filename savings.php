@@ -6,7 +6,7 @@ $page = [
     'scripts' => ['/assets/js/tools.js'],
 ];
 require __DIR__ . '/includes/header.php';
-page_hero('Savings calculator', 'What are your subscriptions costing you?', 'Tick the tools you pay for each month. See what they add up to, and what that money could build instead.', 'dashboards.jpg');
+page_hero('Savings calculator', 'What are your subscriptions costing you?', 'Tick the tools you pay for each month. See what they add up to, and what that money could build instead.', 'real/dashboards.jpg');
 ?>
 <section class="kit-section">
 <div class="kit-container">

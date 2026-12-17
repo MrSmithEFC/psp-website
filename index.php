@@ -1,6 +1,7 @@
 <?php
 $page = ['title' => 'Websites, software and dashboards', 'description' => 'Paul Smith Publications designs and builds websites, software and dashboards around your business, paid for in simple time tokens.', 'nav' => 'home', 'extra_fonts' => 'family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&family=Allura'];
 require __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/home-extras.php';
 ?>
 <section class="psp-hh" aria-labelledby="hero-title">
     <div class="psp-hh__media"><img src="/assets/img/hero.jpg" alt="" width="1920" height="1280"></div>
@@ -20,16 +21,27 @@ require __DIR__ . '/includes/header.php';
     </div>
 </section>
 
-<section class="kit-section psp-navy">
+<section class="kit-section psp-navy psp-services-home">
 <div class="kit-container">
     <?php section_head('What we build', 'Three services'); ?>
     <div class="kit-grid kit-grid--3">
         <?php
-        service_card('Websites', 'Fast, clear websites that win you enquiries and are easy to keep up to date.', '/websites', 'websites.jpg', 'A website that works as hard as you do');
-        service_card('Software', 'Tools built for the way you work, from booking systems to internal apps.', '/software', 'software.jpg', 'Software shaped around your business');
-        service_card('Dashboards', 'One login for everything you run. Replace separate subscriptions with one place that\'s yours.', '/dashboards', 'dashboards.jpg', 'Everything you run, in one place');
+        service_card('Websites', 'Fast, clear websites that win you enquiries and are easy to keep up to date. 250 examples to start from.', '/websites', 'real/websites.jpg', 'A website that works as hard as you do');
+        service_card('Software', 'Ready-made add-ons that replace the apps you rent, bought once with tokens.', '/software', 'real/software.jpg', 'Software shaped around your business');
+        service_card('Dashboards', 'One login for everything you run. Replace separate subscriptions with one place that\'s yours.', '/dashboards', 'real/dashboards.jpg', 'Everything you run, in one place');
         ?>
     </div>
+    <p class="psp-swipe-hint" aria-hidden="true">Swipe to see all three →</p>
+    <p class="psp-together"><b>Better together.</b> Planned as one system, so everything connects and you have one point of contact. <a class="kit-text-link" href="/package">Explore the package</a></p>
+</div>
+</section>
+
+<section class="kit-section kit-section--alt psp-ex3-band">
+<div class="kit-container">
+    <?php section_head('Pick a look you love', 'Websites with dashboards to match', 'A few of our 250 example websites, each with its dashboard in the same colours. Or keep your own colours: everything still matches.'); ?>
+    <?php home_examples(); ?>
+    <p class="psp-swipe-hint" aria-hidden="true">Swipe to see more →</p>
+    <div class="kit-btn-row"><a class="kit-btn kit-btn--outline" href="/websites#examples">Browse all 250 examples</a></div>
 </div>
 </section>
 
@@ -41,37 +53,25 @@ require __DIR__ . '/includes/header.php';
 </div>
 </section>
 
-<section class="kit-cta kit-cta--light" aria-labelledby="together-title">
-    <div class="kit-container">
-        <span class="kit-label">The Package</span>
-        <h2 class="kit-h2" id="together-title">Better together</h2>
-        <p class="kit-cta__text">Your website, the software behind it and the dashboard you run it from, planned as one system. Everything connects, nothing is duplicated, and you have one point of contact.</p>
-        <div class="kit-btn-row"><a class="kit-btn" href="/package">Explore the package</a><a class="kit-btn kit-btn--outline" href="/build-your-own">Build your own</a></div>
-    </div>
-</section>
 
-<section class="kit-section" id="how">
+<section class="kit-section kit-section--alt psp-swaps-band">
 <div class="kit-container">
-    <?php section_head('From first chat to first build', 'How it works'); ?>
-    <?php steps(); ?>
+    <?php section_head('What we replace', 'One system instead of a stack of apps', 'Each add-on does the job of an app many businesses rent every month. You buy it once with tokens, it plugs into your dashboard, and it already knows your clients.'); ?>
+    <?php home_replaces($config); ?>
 </div>
 </section>
 
-<section class="kit-section kit-section--alt">
+<section class="kit-section psp-how-home" id="how">
 <div class="kit-container">
-    <?php section_head('Try it for yourself', 'Two quick tools', 'See what your subscriptions really cost, and get a rough idea of what your project might need.'); ?>
-    <div class="kit-grid kit-grid--2 psp-light-grid">
-        <article class="psp-light-card">
-            <h3 class="kit-h3 psp-light-card__title"><svg class="kit-icon psp-light-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h6"/></svg>Savings calculator</h3>
-            <p>Tick the apps and subscriptions you pay for and see what they add up to each year, and what that money could build instead.</p>
-            <p><a class="kit-btn kit-btn--outline" href="/savings">Work out my savings</a></p>
-        </article>
-        <article class="psp-light-card">
-            <h3 class="kit-h3 psp-light-card__title"><svg class="kit-icon psp-light-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Token estimator</h3>
-            <p>Answer a few quick questions for a rough guide to the tokens your website, software or dashboard might need.</p>
-            <p><a class="kit-btn kit-btn--outline" href="/estimate">Estimate my project</a></p>
-        </article>
-    </div>
+    <?php section_head('From first chat to first build', 'How it works'); ?>
+    <?php steps(); ?>
+    <p class="psp-how-home__more"><a class="kit-text-link" href="/how-it-works">How it works, step by step</a></p>
+</div>
+</section>
+
+<section class="kit-section kit-section--alt psp-first-home">
+<div class="kit-container">
+    <?php first_client($config); ?>
 </div>
 </section>
 
@@ -83,14 +83,14 @@ require __DIR__ . '/includes/header.php';
             <h2 class="kit-h2">Simple, fair tokens</h2>
             <?= wave() ?>
             <p class="psp-lead">One token is 30 minutes of work. You buy tokens up front, see each one used, and get a summary every evening. No surprise invoices.</p>
-            <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn kit-btn--outline" href="/how-it-works">How tokens work</a><a class="kit-btn kit-btn--outline" href="/build-your-own">Build your own</a></div>
+            <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn kit-btn--outline" href="/how-it-works">How tokens work</a><a class="kit-btn kit-btn--outline" href="/prices">See every price</a></div>
         </div>
         <div><?php token_prices($config); ?></div>
     </div>
 </div>
 </section>
 
-<section class="kit-section">
+<section class="kit-section psp-about-home">
 <div class="kit-container">
     <div class="kit-split">
         <div class="kit-split__media"><img class="kit-photo kit-photo--4x5" src="/assets/img/about-plans-portrait.jpg" alt="An architect's hands drawing on building plans with a pencil and scale ruler" width="800" height="1000" loading="lazy"></div>
@@ -99,7 +99,7 @@ require __DIR__ . '/includes/header.php';
             <h2 class="kit-h2">The architect behind it</h2>
             <?= wave() ?>
             <p>Paul Smith Publications is led by Paul Smith, a systems architect. We see how a service is built and plan yours carefully before anything is built. Then we build it carefully, test it thoroughly and support it as your business grows.</p>
-            <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn kit-btn--outline" href="/about">More about us</a><a class="kit-btn kit-btn--outline" href="/build-your-own">Build your own</a></div>
+            <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn kit-btn--outline" href="/about">More about us</a></div>
         </div>
     </div>
 </div>

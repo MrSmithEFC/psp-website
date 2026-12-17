@@ -275,7 +275,7 @@ if ($wantsJson && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $page = ['title' => 'Build your own', 'description' => 'Pick an example website, see your dashboard in the same colours, then see your own business in the new look.', 'nav' => 'build', 'scripts' => ['/assets/js/build.js']];
 require __DIR__ . '/includes/header.php';
-page_hero('Build your own', 'See your project come together', 'Three simple steps: pick a website, see your dashboard to match, then see your own business in it.', 'websites.jpg');
+page_hero('Build your own', 'See your project come together', 'Three simple steps: pick a website, see your dashboard to match, then see your own business in it.', 'real/websites.jpg');
 ?>
 <script type="application/json" id="psp-build-data"><?= json_encode($data, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 

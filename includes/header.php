@@ -26,6 +26,7 @@ $v = fn(string $file) => (string)@filemtime(dirname(__DIR__) . $file);
     <link rel="stylesheet" href="/assets/css/kit-theme.css?v=<?= $v('/assets/css/kit-theme.css') ?>">
     <link rel="stylesheet" href="/assets/css/kit.css?v=<?= $v('/assets/css/kit.css') ?>">
     <link rel="stylesheet" href="/assets/css/site.css?v=<?= $v('/assets/css/site.css') ?>">
+    <link rel="stylesheet" href="/assets/css/improve.css?v=<?= $v('/assets/css/improve.css') ?>">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">

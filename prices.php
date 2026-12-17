@@ -35,14 +35,14 @@ ksort($bands);
 
 <section class="kit-section kit-section--alt" id="what-things-cost">
 <div class="kit-container">
-    <?php section_head('Our work', 'What things cost', 'Every project is different, so most of these are "from" prices. After your free consultation you get a written plan with every part costed in tokens, and nothing starts until you\'re happy with it.'); ?>
+    <?php section_head('Our work', 'What things cost', 'Every project is different, so most of these are "from" prices. After your free consultation you get a written plan with every part costed in tokens, and nothing starts until you\'re happy with it. The pound figures show the range from our best-value pack (£' . number_format(min(array_map(fn($p) => (float)preg_replace('/[^\d.]/', '', $p['price']) / $p['tokens'], $config['token_packs'])), 0) . ' a token) to a single token (£' . number_format(max(array_map(fn($p) => (float)preg_replace('/[^\d.]/', '', $p['price']) / $p['tokens'], $config['token_packs'])), 0) . ').'); ?>
     <div class="kit-grid kit-grid--2 psp-light-grid psp-replace">
         <?php foreach ($groups as $cat => $items): ?>
         <article class="psp-light-card">
             <h3 class="kit-h3 psp-light-card__title"><?= e($cat) ?></h3>
             <ul class="psp-replace__list">
                 <?php foreach ($items as $it): ?>
-                <li><span class="psp-replace__addon"><?= e($it['name']) ?></span><span class="psp-replace__instead"><?= e(psp_price_label($it, true)) ?></span></li>
+                <li><span class="psp-replace__addon"><?= e($it['name']) ?></span><span class="psp-replace__instead"><?= e(psp_price_label($it, true)) ?><?php if ($gbp = psp_pounds((int)$it['tokens_from'], $config['token_packs'])): ?><small class="psp-gbp"><?= e(($it['from'] || $it['tokens_to'] !== null ? 'from ' : '') . $gbp) ?></small><?php endif; ?></span></li>
                 <?php endforeach; ?>
             </ul>
         </article>
@@ -59,6 +59,7 @@ ksort($bands);
         <?php foreach ($bands as $n => $names): sort($names); ?>
         <article class="psp-light-card">
             <h3 class="kit-h3 psp-light-card__title"><?= (int)$n ?> token<?= $n === 1 ? '' : 's' ?> each</h3>
+            <p class="psp-gbp psp-gbp--band"><?= e(psp_pounds((int)$n, $config['token_packs'])) ?> each</p>
             <ul class="psp-replace__list psp-prices__names">
                 <?php foreach ($names as $nm): ?><li><span class="psp-replace__addon"><?= e($nm) ?></span></li><?php endforeach; ?>
             </ul>

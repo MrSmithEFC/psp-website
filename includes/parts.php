@@ -34,7 +34,6 @@ function cta_band(bool $light = true): void { ?>
         <div class="kit-btn-row">
             <a class="kit-btn<?= $light ? '' : ' kit-btn--on-dark' ?>" href="/contact">Book a free consultation</a>
             <a class="kit-btn<?= $light ? ' kit-btn--outline' : ' kit-btn--outline-on-dark' ?>" href="/how-it-works">How it works</a>
-            <a class="kit-btn<?= $light ? ' kit-btn--outline' : ' kit-btn--outline-on-dark' ?>" href="/build-your-own">Build your own</a>
         </div>
     </div>
 </section>
@@ -147,7 +146,6 @@ function blueprint(string $image): void { ?>
         <rect x="266" y="160" width="104" height="70" pathLength="100"/>
         <path d="M30 248 H200 M30 262 H150 M260 255 H370" pathLength="100"/>
     </svg>
-    <span class="psp-blueprint__tag" aria-hidden="true">Design first</span>
 </div>
 <?php }
 

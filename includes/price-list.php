@@ -118,6 +118,19 @@ function psp_price_label(array $it, bool $fromOnly = false): string {
     return ($it['from'] ? 'from ' : '') . $n . ($n === 1 ? ' token' : ' tokens');
 }
 
+/** Rough pounds for a token count, from the cheapest and dearest token in config 'token_packs'
+ *  (e.g. 8 tokens = "about £200 to £400"). Mr Smith's yes, 17 Dec 2026. */
+function psp_pounds(int $tokens, array $packs): string {
+    $each = [];
+    foreach ($packs as $p) {
+        $price = (float)preg_replace('/[^\d.]/', '', $p['price']);
+        if ($p['tokens'] > 0 && $price > 0) $each[] = $price / $p['tokens'];
+    }
+    if (!$each || $tokens < 1) return '';
+    $lo = (int)round($tokens * min($each)); $hi = (int)round($tokens * max($each));
+    return $lo === $hi ? 'about £' . number_format($lo) : 'about £' . number_format($lo) . ' to £' . number_format($hi);
+}
+
 /** Puts the master list's numbers into the estimator (matched by 'key'); unknown keys keep config's figures. */
 function psp_price_estimator(array $est): array {
     foreach ($est as $q => $block) {

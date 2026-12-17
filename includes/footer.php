@@ -12,9 +12,9 @@
 <footer class="kit-footer">
     <div class="kit-container kit-footer__grid">
         <div>
-            <a class="kit-logo" href="/" aria-label="<?= e($config['site_name']) ?>: home">
-                <span class="kit-logo__name">Paul Smith</span>
-                <span class="kit-logo__sub">Publications</span>
+            <a class="kit-logo psp-foot-logo" href="/" aria-label="<?= e($config['site_name']) ?>: home">
+                <span class="kit-logo__name psp-foot-logo__psp">PSP</span>
+                <span class="kit-logo__sub psp-foot-logo__full">Paul Smith Publications</span>
             </a>
             <p class="kit-footer__tagline">Websites, software and dashboards, built around your business.</p>
         </div>
@@ -57,5 +57,7 @@
         </div>
     </div>
 </footer>
+<?php require_once __DIR__ . '/home-extras.php'; phone_book_bar($current ?? ''); ?>
+<script src="/assets/js/improve.js?v=<?= $v('/assets/js/improve.js') ?>" defer></script>
 </body>
 </html>
