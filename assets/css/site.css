@@ -1851,3 +1851,22 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
   .psp-logo-box .psp-logo__psp { font-size: 23px; }
   .psp-logo-box .psp-logo__full { font-size: 8px; letter-spacing: .1em; margin-right: -.1em; }
 }
+
+/* ==========================================================================
+   "Every example works like this" (Mr Smith, 17 Dec 2026): the real Amber &
+   Silk photos (Jodi and her clients) are portrait, so the banner photo sits on
+   the right with the words on a warm dark panel, and the three small slots
+   are portrait (4:5).
+   ========================================================================== */
+.psp-mini__slot--hero img { left: auto; right: 0; width: 52%; }
+.psp-mini__slot--hero::before { content: ""; position: absolute; inset: 0 52% 0 0; background: #3A2A20; opacity: 0; transition: opacity .7s ease; }
+.psp-teaser.psp-photos-on .psp-mini__slot--hero::before { opacity: 1; }
+.psp-mini__words { z-index: 1; }
+.psp-mini__words u { background: #B8935A; color: #1B2740; }
+.psp-mini__row .psp-mini__slot { aspect-ratio: 4 / 5; }
+@media (max-width: 600px) {
+  .psp-mini__slot--hero { aspect-ratio: 16 / 11; }
+  .psp-mini__words { padding: 0 6px; }
+  .psp-mini__words strong { font-size: 15px; letter-spacing: .05em; }
+  .psp-mini__words small { font-size: 11px; line-height: 1.35; }
+}

@@ -1,6 +1,6 @@
-Salon photos for the home page photo switch demo.
-All from Pixabay (Pixabay Content License, free to use, no attribution required).
-salon-banner-amber.jpg = the hero photo on amberandsilkhair.com (Pixabay, supplied by Mr Smith), widened with a soft background
-salon-interior.jpg = examples/images/04-01/contact-interior.jpg
-salon-styling.jpg  = examples/images/04-03/cat-hair.jpg
-salon-colour.jpg   = examples/images/04-03/cat-colour.jpg
+Photos for the home page "Every example works like this" switch demo (17 Dec 2026).
+Real Amber & Silk photos supplied by Mr Smith (his daughter Jodi's salon, amberandsilkhair.com), used with permission.
+jodi-styling.jpg         = Jodi styling a client (banner photo)
+client-copper-waves.jpg  = a client with long copper waves
+client-blonde-waves.jpg  = a client with soft blonde waves
+jodi-in-the-salon.jpg    = Jodi in the salon

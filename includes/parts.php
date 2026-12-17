@@ -154,18 +154,18 @@ function blueprint(string $image): void { ?>
 /** 4. Mini example site with the "show photos" switch, like the real examples. */
 function photo_teaser(): void { ?>
 <div class="psp-teaser psp-fx">
-    <div class="psp-browser" aria-label="Example website preview" role="img">
+    <div class="psp-browser" aria-label="Example website preview: Amber &amp; Silk Hair, with photos of Jodi at work in her salon and two of her happy clients" role="img">
         <div class="psp-browser__bar"><span></span><span></span><span></span><em>amberandsilkhair.com</em></div>
         <div class="psp-mini">
             <div class="psp-mini__nav"><b>Amber &amp; Silk Hair</b><i>Home</i><i>Prices</i><i>Book</i></div>
             <div class="psp-mini__hero">
-                <div class="psp-mini__slot psp-mini__slot--hero"><img src="/assets/img/teaser/salon-banner-amber.jpg" alt="" loading="lazy"><span>Photo</span></div>
+                <div class="psp-mini__slot psp-mini__slot--hero"><img src="/assets/img/teaser/jodi-styling.jpg" alt="Jodi styling a client's hair" loading="lazy"><span>Photo</span></div>
                 <div class="psp-mini__words"><strong>Look good, feel great</strong><small>Book your next appointment online</small><u>Book now</u></div>
             </div>
             <div class="psp-mini__row">
-                <div class="psp-mini__slot"><img src="/assets/img/teaser/salon-interior.jpg" alt="" loading="lazy"><span>Photo</span></div>
-                <div class="psp-mini__slot"><img src="/assets/img/teaser/salon-styling.jpg" alt="" loading="lazy"><span>Photo</span></div>
-                <div class="psp-mini__slot"><img src="/assets/img/teaser/salon-colour.jpg" alt="" loading="lazy"><span>Photo</span></div>
+                <div class="psp-mini__slot"><img src="/assets/img/teaser/client-copper-waves.jpg" alt="A client with long copper waves" loading="lazy"><span>Photo</span></div>
+                <div class="psp-mini__slot"><img src="/assets/img/teaser/client-blonde-waves.jpg" alt="A client with soft blonde waves" loading="lazy"><span>Photo</span></div>
+                <div class="psp-mini__slot"><img src="/assets/img/teaser/jodi-in-the-salon.jpg" alt="Jodi in the Amber &amp; Silk salon" loading="lazy"><span>Photo</span></div>
             </div>
         </div>
     </div>
