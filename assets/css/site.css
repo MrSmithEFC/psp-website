@@ -1745,3 +1745,89 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-jobpick__item:hover, .psp-jobpick__item.is-on, .psp-jobpick__item:focus-visible { background: rgba(36, 52, 79, .07); border-left-color: var(--kit-main); }
 .psp-jobpick__note { margin: 6px 0 0; }
 .psp-jobpick__note:empty { display: none; }
+
+/* ===== Home page hero (approved 17 Dec 2026): words left, sample website + matching dashboard right.
+   Gold only on navy (caption gold on navy about 5:1); cream text on navy about 12:1. ===== */
+.psp-hh { position: relative; overflow: hidden; background: #172338; color: #F3EEDC; padding: clamp(40px, 6vw, 88px) 0 clamp(48px, 6vw, 96px); }
+.psp-hh__media { position: absolute; inset: 0; }
+.psp-hh__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.psp-hh__media::after { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 80% at 80% 40%, rgba(184,147,90,.16), transparent 70%), linear-gradient(90deg, rgba(23,35,56,.96), rgba(23,35,56,.90) 55%, rgba(23,35,56,.86)); }
+.psp-hh__in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 64px); align-items: center; max-width: 1320px; }
+@media (max-width: 900px) { .psp-hh__in { grid-template-columns: minmax(0, 1fr); } }
+.psp-hh__label { font-size: 13px; letter-spacing: .26em; text-transform: uppercase; color: #B8935A; font-weight: 700; }
+.psp-hh__title { font-family: var(--kit-font-heading); text-transform: uppercase; letter-spacing: .05em; font-size: clamp(30px, 3.2vw, 46px); line-height: 1.15; margin: 12px 0 14px; font-weight: 600; color: #F3EEDC; }
+.psp-hh .kit-wave { display: block; color: #B8935A; margin: 0 0 18px; }
+.psp-hh__lead { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; max-width: 42ch; color: rgba(243,238,220,.92); margin: 0 0 24px; }
+.psp-hh__ticks { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; color: rgba(243,238,220,.92); }
+.psp-hh__ticks li::before { content: ""; display: inline-block; width: 10px; height: 5px; border-left: 2px solid #B8935A; border-bottom: 2px solid #B8935A; transform: rotate(-45deg); margin: 0 9px 4px 0; }
+.psp-hh__pic{container-type:inline-size;position:relative;margin:0}
+.psp-hh__pic .stage{position:relative;font-size:1.9cqw;padding-bottom:6em}
+@media(prefers-reduced-motion:no-preference){.psp-hh__pic .site{animation:psp-hh-up .9s ease-out both}
+.psp-hh__pic .dash{animation:psp-hh-up .9s .25s ease-out both}
+@keyframes psp-hh-up{from{opacity:0;transform:translateY(14px)}}
+}
+.psp-hh__pic .site{width:78%;background:#FBF7F0;border-radius:.6em;overflow:hidden;box-shadow:0 2em 4em rgba(0,0,0,.5);color:#1E3A44}
+.psp-hh__pic .bar{background:#E6E1D8;padding:.6em .8em;display:flex;gap:.45em;align-items:center}
+.psp-hh__pic .bar i{width:.8em;height:.8em;border-radius:50%;background:#C9C2B6}
+.psp-hh__pic .bar span{flex:1;background:#fff;border-radius:.3em;height:1.3em;margin-left:.8em;font-size:.75em;color:#6B7A80;padding:0 .8em;line-height:1.7em}
+.psp-hh__pic .snav{display:flex;justify-content:space-between;align-items:center;padding:.9em 1.4em;font-size:.8em}
+.psp-hh__pic .snav b{font-family:"Playfair Display",Georgia,serif;font-size:1.5em;letter-spacing:.02em;color:#16414D}
+.psp-hh__pic .snav b em{color:#C46A4E;font-style:italic}
+.psp-hh__pic .snav span{display:flex;gap:1.3em;color:#4B6068}
+.psp-hh__pic .shero{display:grid;grid-template-columns:1fr 1.15fr;min-height:15em}
+.psp-hh__pic .stext{background:#16414D;color:#FBF3E6;padding:1.8em 1.4em}
+.psp-hh__pic .stext small{font-size:.7em;letter-spacing:.25em;text-transform:uppercase;color:#E9C9A0}
+.psp-hh__pic .stext .h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:1.9em;line-height:1.1;margin:.4em 0 .5em}
+.psp-hh__pic .stext .h2 em{color:#F0B79E}
+.psp-hh__pic .stext p{font-size:.8em;line-height:1.5;margin:0 0 1.1em;opacity:.9}
+.psp-hh__pic .stext .sbtn{display:inline-block;background:#E8A487;color:#16414D;font-weight:700;font-size:.75em;padding:.7em 1.2em;border-radius:2em}
+.psp-hh__pic .room{position:relative;overflow:hidden}
+.psp-hh__pic .room svg{position:absolute;inset:0;width:100%;height:100%}
+.psp-hh__pic .srow{display:grid;grid-template-columns:repeat(3,1fr);gap:.8em;padding:1em 1.4em 1.3em}
+.psp-hh__pic .srow div{border-radius:.4em;height:4.2em;position:relative;overflow:hidden}
+.psp-hh__pic .srow div:nth-child(1){background:linear-gradient(160deg,#F0B79E,#C46A4E)}
+.psp-hh__pic .srow div:nth-child(2){background:linear-gradient(160deg,#7FA8A9,#16414D)}
+.psp-hh__pic .srow div:nth-child(3){background:linear-gradient(160deg,#EFD9A8,#B98B4E)}
+.psp-hh__pic .srow span{position:absolute;left:.6em;bottom:.5em;font-size:.65em;color:#fff;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.psp-hh__pic .dash{position:absolute;right:0;bottom:0;width:68%;background:#F6F1E8;border-radius:.6em;overflow:hidden;box-shadow:0 2.4em 5em rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.08);color:#1E3A44;display:grid;grid-template-columns:3.6em 1fr}
+.psp-hh__pic .side{background:#16414D;padding:.9em 0;display:flex;flex-direction:column;align-items:center;gap:1em}
+.psp-hh__pic .side i{display:block;width:1.5em;height:1.5em;border-radius:.4em;background:rgba(251,243,230,.25)}
+.psp-hh__pic .side i.on{background:#E8A487}
+.psp-hh__pic .side i:first-child{border-radius:50%;background:#F0B79E;width:1.8em;height:1.8em;margin-bottom:.4em}
+.psp-hh__pic .main{padding:.9em 1em 1em}
+.psp-hh__pic .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.7em}
+.psp-hh__pic .top b{font-family:"Playfair Display",Georgia,serif;font-size:1.15em;color:#16414D}
+.psp-hh__pic .top span{font-size:.62em;color:#5B6D73}
+.psp-hh__pic .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.5em;margin-bottom:.6em}
+.psp-hh__pic .k{background:#fff;border-radius:.45em;padding:.55em .6em;border-top:.25em solid var(--c)}
+.psp-hh__pic .k small{display:block;font-size:.55em;color:#5B6D73;line-height:1.2}
+.psp-hh__pic .k b{display:block;font-size:1.05em;color:#16414D;margin-top:.15em}
+.psp-hh__pic .k em{font-style:normal;font-size:.55em;font-weight:700;color:#2E7D6B}
+.psp-hh__pic .row2{display:grid;grid-template-columns:1.6fr 1fr;gap:.5em;margin-bottom:.5em}
+.psp-hh__pic .card{background:#fff;border-radius:.45em;padding:.6em .7em}
+.psp-hh__pic .card .h4{margin:0 0 .5em;font-size:.62em;color:#16414D;display:flex;justify-content:space-between}
+.psp-hh__pic .card .h4 span{color:#5B6D73;font-weight:400}
+.psp-hh__pic .bars{display:flex;align-items:flex-end;gap:.35em;height:5.4em}
+.psp-hh__pic .bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:.2em}
+.psp-hh__pic .bars i{display:block;width:100%;border-radius:.2em .2em 0 0;background:linear-gradient(#2F7F8C,#16414D)}
+.psp-hh__pic .bars div:nth-child(5) i{background:linear-gradient(#F0B79E,#C46A4E)}
+.psp-hh__pic .bars span{font-size:.48em;color:#5B6D73}
+.psp-hh__pic .donut{display:flex;align-items:center;gap:.6em}
+.psp-hh__pic .donut svg{width:4.6em;height:4.6em;flex:none}
+.psp-hh__pic .donut ul{list-style:none;margin:0;padding:0;font-size:.52em;line-height:1.7;color:#33474E}
+.psp-hh__pic .donut li::before{content:"";display:inline-block;width:.8em;height:.8em;border-radius:.2em;background:var(--c);margin-right:.4em;vertical-align:-.05em}
+.psp-hh__pic .list .r{display:grid;grid-template-columns:3.4em 1fr auto;gap:.5em;align-items:center;font-size:.58em;padding:.35em 0;border-bottom:1px solid #EFE7DA}
+.psp-hh__pic .list .r:last-child{border:0}
+.psp-hh__pic .list .r b{color:#16414D}
+.psp-hh__pic .tagp{font-size:.85em;font-weight:700;padding:.15em .6em;border-radius:1em;background:var(--c);color:#16414D}
+.psp-hh__pic .cap{margin:18px 0 0;font-size:14px;line-height:1.4;color:rgba(243,238,220,.8)}
+.psp-hh__pic .cap b{display:block;color:#B8935A;font-family:Cinzel,Georgia,serif;letter-spacing:.08em;font-size:14px;text-transform:uppercase;margin-bottom:2px}
+@media(max-width:560px){.psp-hh__pic .stage{font-size:2.3cqw;padding-bottom:9em}
+.psp-hh__pic .site{width:92%}
+.psp-hh__pic .dash{width:82%}
+}
+
+.psp-hh__pic .card .h4 { font-weight: 700; }
+.psp-hh__pic p.h2, .psp-hh__pic p.h4 { color: inherit; }
+.psp-hh__pic .card .h4 { color: #16414D; }
+.psp-hh .kit-btn { letter-spacing: .12em; padding-left: 22px; padding-right: 22px; }

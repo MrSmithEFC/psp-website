@@ -1,21 +1,22 @@
 <?php
-$page = ['title' => 'Websites, software and dashboards', 'description' => 'Paul Smith Publications designs and builds websites, software and dashboards around your business, paid for in simple time tokens.', 'nav' => 'home'];
+$page = ['title' => 'Websites, software and dashboards', 'description' => 'Paul Smith Publications designs and builds websites, software and dashboards around your business, paid for in simple time tokens.', 'nav' => 'home', 'extra_fonts' => 'family=Playfair+Display:ital,wght@0,500;0,700;1,500'];
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="kit-hero kit-hero--photo" aria-labelledby="hero-title">
-    <div class="kit-hero__media"><img src="/assets/img/hero.jpg" alt="" width="1920" height="1280"></div>
-    <div class="kit-container kit-hero__inner">
-        <div class="kit-hero__content">
-            <span class="kit-label">Paul Smith Publications</span>
-            <h1 class="kit-h1" id="hero-title">Websites, software and dashboards, built around your business</h1>
+<section class="psp-hh" aria-labelledby="hero-title">
+    <div class="psp-hh__media"><img src="/assets/img/hero.jpg" alt="" width="1920" height="1280"></div>
+    <div class="kit-container psp-hh__in">
+        <div class="psp-hh__words">
+            <span class="psp-hh__label">PSP · Paul Smith Publications</span>
+            <h1 class="psp-hh__title" id="hero-title">Websites, software and dashboards, built for your business</h1>
             <?= wave() ?>
-            <p class="kit-hero__text">You know your business. We build the systems around it, so you stop paying for tools that don't talk to each other.</p>
-            <div class="kit-btn-row">
-                <a class="kit-btn kit-btn--on-dark" href="/contact">Book a free consultation</a>
+            <p class="psp-hh__lead">You know your business. We build the systems around it, so you stop paying for tools that don't talk to each other.</p>
+            <div class="kit-btn-row kit-btn-row--left">
+                <a class="kit-btn" href="/contact">Book a free consultation</a>
                 <a class="kit-btn kit-btn--outline-on-dark" href="#how">See how it works</a>
-                <a class="kit-btn kit-btn--outline-on-dark" href="/build-your-own">Build your own</a>
             </div>
+            <ul class="psp-hh__ticks"><li>Free first consultation</li><li>Pay in simple time tokens</li><li>One point of contact</li></ul>
         </div>
+        <?php require __DIR__ . '/includes/home-hero-picture.php'; ?>
     </div>
 </section>
 
