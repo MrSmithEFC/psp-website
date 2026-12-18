@@ -7,7 +7,7 @@ legal_page('These terms cover consultations, plans, tokens and ownership of the 
     'Tokens' => 'One token is 30 minutes of work. Time is totalled per project each day and rounded up to the next 30 minutes. Tokens are bought in advance, last 12 months from purchase, and the oldest tokens are used first. We will email you before your balance runs low.',
     'Estimates' => 'Token estimates are our best judgement at the time of the plan. If the work changes or turns out larger than expected, we will tell you before using more tokens than planned.',
     'Refunds' => 'Tokens are not refunded through your client account. If something has gone wrong, please contact us and we will put it right.',
-    'AI tools' => 'We use AI tools to speed up our work. Every change is checked and approved by us before it goes live.',
+    'AI tools' => 'We may use AI tools to help cut down the token time you pay for. Every change is still checked and approved by us before it goes live.',
     'Ownership' => 'Once paid for, the website content and software built specifically for you belong to you. Our own products, such as PSP Tokens, are licensed to you rather than sold outright.',
 ]);
 require __DIR__ . '/includes/footer.php';
