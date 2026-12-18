@@ -22,6 +22,7 @@ return [
     'Working together' => [
         ['Is the first consultation really free?', 'Yes. It is a phone or video call, whichever suits you, and there is no obligation. You will come away with a clearer picture of what is possible.'],
         ['Who will I be working with?', 'Every system is designed by Paul Smith and built by our team, with Paul overseeing every stage. You have one point of contact throughout.'],
+        ['Do you use AI?', 'Yes. We use AI tools to speed up our work. Every change is checked and approved by us before it goes live.'],
         ['How long does a project take?', 'It depends on what you need. Your written plan sets out the work in stages, so you know what comes first and can see progress every day.'],
         ['Can I start with just one part?', 'Yes. You can start with a website, software or a dashboard and add the others later. We plan it so they join up when you do.'],
         ['Do you work with businesses outside your area?', 'Yes. We are based in the UK and work with businesses across the country by phone and video call.'],
