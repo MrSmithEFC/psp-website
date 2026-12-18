@@ -15,23 +15,8 @@
 .psp-ex3__card { background: #FBF8EE; border: 1px solid #D9CFB3; display: flex; flex-direction: column; min-width: 0; }
 .psp-ex3__pic { position: relative; margin: 0; container-type: inline-size; padding: 14px 14px 0; }
 .psp-ex3__pic img { display: block; width: 78%; height: auto; aspect-ratio: 960 / 604; object-fit: cover; border-radius: 4px; box-shadow: 0 8px 22px rgba(23, 35, 56, .25); }
-.psp-ex3__dash { position: absolute; right: 14px; bottom: -14px; width: 60%; display: flex; background: var(--bg); color: var(--tx);
-  border-radius: .5em; overflow: hidden; box-shadow: 0 12px 28px rgba(23, 35, 56, .35); font: 400 2.3cqw/1.25 Inter, system-ui, sans-serif; }
-.psp-ex3__dash .side { width: 13%; background: var(--pr); display: flex; flex-direction: column; align-items: center; gap: .7em; padding-top: 1em; }
-.psp-ex3__dash .side i { width: 1.3em; height: 1.3em; border-radius: .3em; background: rgba(255, 255, 255, .45); }
-.psp-ex3__dash .side i.on { background: #fff; }
-.psp-ex3__dash .main { flex: 1; padding: .9em 1em 1em; min-width: 0; }
-.psp-ex3__dash .hi { display: block; font-size: 1.35em; font-weight: 600; margin-bottom: .6em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.psp-ex3__dash .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5em; }
-.psp-ex3__dash .kpis div { background: var(--pa); border-top: .25em solid var(--pr); padding: .45em .5em; border-radius: .25em; min-width: 0; }
-.psp-ex3__dash .kpis small { display: block; font-size: .8em; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.psp-ex3__dash .kpis b { display: block; font-size: 1.25em; font-weight: 600; white-space: nowrap; }
-.psp-ex3__dash .bars { display: flex; align-items: flex-end; gap: .45em; height: 4.4em; margin: .8em 0 .6em; padding: .4em; background: var(--pa); border-radius: .25em; }
-.psp-ex3__dash .bars i { flex: 1; background: var(--pr); border-radius: .15em .15em 0 0; }
-.psp-ex3__dash .bars i.hot { background: var(--ac); }
-.psp-ex3__dash .row { display: flex; justify-content: space-between; align-items: center; gap: .5em; font-size: .95em; }
-.psp-ex3__dash .row span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.psp-ex3__dash .row em { font-style: normal; font-weight: 600; background: var(--pa); color: var(--tx); border: .1em solid var(--pr); padding: .15em .6em; border-radius: 1em; font-size: .85em; }
+/* Real dashboard screenshots (dash-{code}.jpg, 800x450) from the PSP dashboard in each example's matching look. */
+.psp-ex3__pic img.psp-ex3__dash { position: absolute; right: 14px; bottom: -14px; width: 62%; aspect-ratio: 16 / 9; object-fit: cover; object-position: left top; border-radius: 6px; border: 1px solid rgba(23, 35, 56, .18); box-shadow: 0 12px 28px rgba(23, 35, 56, .35); background: #fff; }
 .psp-ex3__body { padding: 34px 22px 22px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .psp-ex3__kind { font-size: 14px; font-weight: 600; color: #4A5568; }
 .psp-ex3__title { margin: 0; }

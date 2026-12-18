@@ -7,7 +7,7 @@
 /**
  * "Websites with dashboards to match": six real example websites (2 rows of 3 on computers, sideways swipe on phones) (screenshots in assets/img/examples/,
  * taken from the finished examples) each with a small dashboard in front, drawn in that example's own
- * colours from includes/templates.php. To swap one, change 'code' and put {code}.jpg (960x604) in
+ * colours (real screenshot dash-{code}.jpg from the PSP dashboard with that example's matching look). To swap one, change 'code' and put {code}.jpg (960x604) in
  * assets/img/examples/. Colours in the alt text are named in words for Mr Smith.
  */
 function home_examples(): void {
@@ -34,7 +34,6 @@ function home_examples(): void {
          'colours' => 'plum purple with a bright leaf green accent', 'hello' => 'Good morning, Ruth',
          'kpis' => [['Dogs in today', '8'], ['Walks booked', '14'], ['Owed to you', '£640']], 'list' => 'Full groom · Bramble'],
     ];
-    $bars = [44, 58, 50, 72, 64, 88, 76];
     ?>
 <div class="psp-ex3">
     <?php foreach ($examples as $ex):
@@ -44,20 +43,11 @@ function home_examples(): void {
         $cat = (int)substr($ex['code'], 0, 2);
         $url = $found['url'] ?? ('/websites#cat-' . substr($ex['code'], 0, 2));
         $newTab = !empty($found['url']);
-        $style = sprintf('--bg:%s;--tx:%s;--pr:%s;--ac:%s;--pa:%s', $t['bg'], $t['tx'], $t['pr'], $t['ac'], $t['pa']);
         ?>
     <article class="psp-ex3__card">
         <figure class="psp-ex3__pic" role="img" aria-label="<?= e('Example website for ' . strtolower($ex['kind']) . ' in ' . $ex['colours'] . ', with its matching business dashboard in front in the same colours') ?>">
             <img src="/assets/img/examples/<?= e($ex['code']) ?>.jpg" alt="" width="960" height="604" loading="lazy">
-            <div class="psp-ex3__dash" style="<?= e($style) ?>" aria-hidden="true">
-                <div class="side"><i class="on"></i><i></i><i></i><i></i></div>
-                <div class="main">
-                    <b class="hi"><?= e($ex['hello']) ?></b>
-                    <div class="kpis"><?php foreach ($ex['kpis'] as [$label, $value]): ?><div><small><?= e($label) ?></small><b><?= e($value) ?></b></div><?php endforeach; ?></div>
-                    <div class="bars"><?php foreach ($bars as $i => $h): ?><i style="height:<?= $h ?>%"<?= $i === 5 ? ' class="hot"' : '' ?>></i><?php endforeach; ?></div>
-                    <div class="row"><span><?= e($ex['list']) ?></span><em>Booked</em></div>
-                </div>
-            </div>
+            <img class="psp-ex3__dash" src="/assets/img/examples/dash-<?= e($ex['code']) ?>.jpg" alt="" width="800" height="450" loading="lazy">
         </figure>
         <div class="psp-ex3__body">
             <span class="psp-ex3__kind"><?= e($ex['kind']) ?></span>
