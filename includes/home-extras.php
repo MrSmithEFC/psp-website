@@ -5,7 +5,7 @@
  */
 
 /**
- * "Websites with dashboards to match": three real example websites (screenshots in assets/img/examples/,
+ * "Websites with dashboards to match": six real example websites (2 rows of 3 on computers, sideways swipe on phones) (screenshots in assets/img/examples/,
  * taken from the finished examples) each with a small dashboard in front, drawn in that example's own
  * colours from includes/templates.php. To swap one, change 'code' and put {code}.jpg (960x604) in
  * assets/img/examples/. Colours in the alt text are named in words for Mr Smith.
@@ -24,6 +24,15 @@ function home_examples(): void {
         ['code' => '16-04', 'kind' => 'Landscapers and gardeners', 'who' => 'Bramblegate Landscapes',
          'colours' => 'warm copper brown with a rose pink accent', 'hello' => 'Good morning, Tom',
          'kpis' => [['Garden visits', '4'], ['Jobs on the go', '6'], ['To invoice', '£3,150']], 'list' => 'Patio quote · Mrs Hale'],
+        ['code' => '03-07', 'kind' => 'Cafés and restaurants', 'who' => 'Juniper & Crumb Kitchen',
+         'colours' => 'sea green with a coral accent', 'hello' => 'Good morning, Sam',
+         'kpis' => [['Tables today', '18'], ['Click & collect', '9'], ['Takings', '£1,260']], 'list' => 'Table for 6 · 12:30'],
+        ['code' => '11-05', 'kind' => 'Gyms and personal trainers', 'who' => 'Ironleaf Fitness Studio',
+         'colours' => 'deep indigo with a gold accent', 'hello' => 'Good morning, Jess',
+         'kpis' => [['Classes today', '6'], ['Members', '214'], ['Renewals due', '11']], 'list' => 'HIIT class · 18:00'],
+        ['code' => '21-04', 'kind' => 'Pet care and grooming', 'who' => 'Fernhollow Pet Care',
+         'colours' => 'plum purple with a bright leaf green accent', 'hello' => 'Good morning, Ruth',
+         'kpis' => [['Dogs in today', '8'], ['Walks booked', '14'], ['Owed to you', '£640']], 'list' => 'Full groom · Bramble'],
     ];
     $bars = [44, 58, 50, 72, 64, 88, 76];
     ?>
@@ -113,4 +122,66 @@ function first_client(array $config): void {
 function phone_book_bar(string $current): void {
     if (in_array($current, ['contact', 'build', 'savings', 'estimate'], true)) return; ?>
 <div class="psp-phonebar" hidden><a class="kit-btn" href="/contact">Book a free call</a></div>
+<?php }
+
+/**
+ * "Bring the AI you already use" (his request 18 Dec 2026). Kept honest to the dashboard: the AI assistant
+ * menu item opens the person's own AI in a new tab (Claude first, then ChatGPT, Gemini, Copilot, Grok,
+ * chosen in Settings > AI assistant). Nothing from the dashboard is shared with it unless they copy it in.
+ */
+function home_ai(): void {
+    $ais = [['Claude', 'Recommended'], ['ChatGPT', ''], ['Gemini', ''], ['Copilot', ''], ['Grok', '']]; ?>
+<div class="kit-split psp-ai">
+    <div class="kit-split__body">
+        <span class="kit-label">Your own AI</span>
+        <h2 class="kit-h2">Bring the AI you already use</h2>
+        <?= wave() ?>
+        <p class="psp-lead">Every dashboard has an AI assistant button in its menu. Choose the one you like and it's one click away, signed in to your own account, whenever you need a hand.</p>
+        <?php psp_list([
+            'Write emails, posts and replies to customers in seconds',
+            'Turn what you say into a clear support request for us',
+            'Your choice of AI, and you can change it any time in Settings',
+            'Private by default: nothing from your dashboard is shared with it unless you copy it in yourself',
+        ]); ?>
+        <p class="psp-ai__small">AI names are shown so you know which ones work. They belong to their owners, who are not connected with us.</p>
+    </div>
+    <div class="psp-ai__mock" role="img" aria-label="The AI assistant page of a dashboard: Claude marked as recommended, then ChatGPT, Gemini, Copilot and Grok, each with an Open button">
+        <div class="psp-ai__bar"><span></span><span></span><span></span><b>AI assistant</b></div>
+        <div class="psp-ai__panel">
+            <p class="psp-ai__hint">Open your AI assistant in a new tab to help with writing.</p>
+            <ul>
+                <?php foreach ($ais as [$name, $tag]): ?>
+                <li<?= $tag ? ' class="is-top"' : '' ?>><span class="psp-ai__dot" aria-hidden="true"><?= e($name[0]) ?></span><b><?= e($name) ?></b><?php if ($tag): ?><em><?= e($tag) ?></em><?php endif; ?><i>Open</i></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    </div>
+</div>
+<?php }
+
+/**
+ * "Support that's quick and easy" (his request 18 Dec 2026). Matches the dashboard's Support tickets:
+ * Create a ticket > pick what it's about > say it (Speak button or your own AI) > "Is this what you mean?"
+ * written out clearly > Yes, send it > Sent / Received / Being worked on / Done, with an email when done.
+ */
+function home_support(): void {
+    $steps = [
+        ['Pick what it\'s about', 'Tap Create a ticket in your dashboard and choose a subject, such as a website change, dashboard help or "show me how".'],
+        ['Say it your way', 'Press Speak and just talk, or let your own AI write it for you. No technical words needed.'],
+        ['"Is this what you mean?"', 'Your request comes back written out clearly and properly set out, so you can check it\'s right or change something.'],
+        ['Press Send', 'That\'s it. It lands straight in our job list, with everything we need to get started.'],
+    ];
+    $track = ['Sent', 'Received', 'Being worked on', 'Done']; ?>
+<ol class="psp-sup">
+    <?php foreach ($steps as $i => [$title, $text]): ?>
+    <li class="psp-sup__step"><span class="psp-sup__num" aria-hidden="true"><?= $i + 1 ?></span><h3 class="kit-h3"><?= e($title) ?></h3><p><?= e($text) ?></p></li>
+    <?php endforeach; ?>
+</ol>
+<div class="psp-sup__track">
+    <p class="psp-sup__track-title">Then watch it move along, right in your dashboard:</p>
+    <ul aria-label="Ticket progress">
+        <?php foreach ($track as $i => $t): ?><li<?= $i === 3 ? ' class="is-done"' : '' ?>><?= e($t) ?></li><?php endforeach; ?>
+    </ul>
+    <p class="psp-sup__note">You get an email the moment it's done. About a minute to ask, no forms to wrestle with and no waiting on hold. Any time we spend shows in tokens, so you always know what a fix costs.</p>
+</div>
 <?php }

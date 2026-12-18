@@ -61,6 +61,19 @@ require_once __DIR__ . '/includes/home-extras.php';
 </div>
 </section>
 
+<section class="kit-section psp-ai-home">
+<div class="kit-container">
+    <?php home_ai(); ?>
+</div>
+</section>
+
+<section class="kit-section psp-navy psp-sup-home">
+<div class="kit-container">
+    <?php section_head('Help when you need it', 'Support that\'s quick and easy', 'Need a change, or stuck on something? Ask from your dashboard in about a minute, in your own words.'); ?>
+    <?php home_support(); ?>
+</div>
+</section>
+
 <section class="kit-section psp-how-home" id="how">
 <div class="kit-container">
     <?php section_head('From first chat to first build', 'How it works'); ?>
