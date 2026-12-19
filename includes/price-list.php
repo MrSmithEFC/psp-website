@@ -17,7 +17,7 @@ require_once __DIR__ . '/build-preview.php';   // build_secrets(), build_data_di
 const PSP_PRICE_FRESH = 3600;   // seconds a copy is used before asking the dashboard again
 const PSP_PRICE_RETRY = 600;    // after a failed ask, wait this long before trying again
 // Dashboard sizes replaced by the Core dashboard (20 tokens) plus add-ons, 16 Dec 2026
-const PSP_PRICE_RETIRED = ['dashboard-essentials', 'dashboard-growing', 'dashboard-everything'];
+const PSP_PRICE_RETIRED = ['dashboard-essentials', 'dashboard-growing', 'dashboard-everything', 'addon-journey'];   // Hair Journey = Jodi's own tool, not sold (his decision 19 Dec 2026)
 
 /** Checks a feed is the right shape; returns the items or null. */
 function psp_price_items_ok($d): ?array {

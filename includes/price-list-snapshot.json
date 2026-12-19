@@ -334,16 +334,6 @@
    "label": "8 tokens"
   },
   {
-   "key": "addon-journey",
-   "category": "Dashboard add-ons",
-   "name": "Hair Journey",
-   "description": "Bought once, owned outright.",
-   "tokens_from": 8,
-   "tokens_to": null,
-   "from": false,
-   "label": "8 tokens"
-  },
-  {
    "key": "addon-invoices",
    "category": "Dashboard add-ons",
    "name": "Invoices & payments",
