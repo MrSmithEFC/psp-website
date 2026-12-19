@@ -31,6 +31,7 @@ function cta_band(bool $light = true): void { ?>
         <span class="kit-label<?= $light ? '' : ' kit-label--on-dark' ?>">Free consultation</span>
         <h2 class="kit-h2">Tell us what you need</h2>
         <p class="kit-cta__text">A free consultation by phone or video call. You'll leave with a clearer picture of what's possible.</p>
+        <p class="kit-cta__text psp-cta__extra"><strong>Need something we don't list?</strong> Tell us about it. We can often build custom software to fit.</p>
         <div class="kit-btn-row">
             <a class="kit-btn<?= $light ? '' : ' kit-btn--on-dark' ?>" href="/contact">Book a free consultation</a>
             <a class="kit-btn<?= $light ? ' kit-btn--outline' : ' kit-btn--outline-on-dark' ?>" href="/how-it-works">How it works</a>
