@@ -1,6 +1,8 @@
 Options -Indexes
-DirectoryIndex index.php
+DirectoryIndex index.php index.html
 ErrorDocument 404 /404.php
+# Blocked or folder-only addresses show the same friendly page
+ErrorDocument 403 /404.php
 
 RewriteEngine On
 
@@ -8,8 +10,13 @@ RewriteEngine On
 # a redirect here loops behind StackCP's load balancer.
 
 # Block private folders and files
-RewriteRule ^(includes|\.git)(/|$) - [F,L]
+RewriteRule ^(includes|private-data|\.git)(/|$) - [F,L]
 RewriteRule ^(README\.md|router\.php)$ - [F,L]
+
+# Search engines and AI tools: these are built by PHP from config.php
+RewriteRule ^robots\.txt$ robots.php [L]
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^llms\.txt$ llms.php [L]
 
 # Clean addresses: /websites serves websites.php
 RewriteCond %{REQUEST_FILENAME} !-f
@@ -29,5 +36,7 @@ RewriteRule ^([a-z0-9-]+)/?$ $1.php [L]
   ExpiresActive On
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
   ExpiresByType text/css "access plus 7 days"
 </IfModule>

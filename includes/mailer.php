@@ -20,7 +20,7 @@ function email_html(string $heading, string $introHtml, array $rows = [], string
 
     $footer = $h($config['site_name'] ?? 'Paul Smith Publications') . '<br>'
         . '<a href="mailto:' . $h($config['email'] ?? '') . '" style="color:' . $cream . ';">' . $h($config['email'] ?? '') . '</a>'
-        . ' &middot; ' . $h($config['phone_display'] ?? '');
+        . (!empty($config['show_phone']) ? ' &middot; ' . $h($config['phone_display'] ?? '') : '');
 
     return '<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' . $h($heading) . '</title></head>'
         . '<body style="margin:0;padding:0;background:' . $cream . ';">'
