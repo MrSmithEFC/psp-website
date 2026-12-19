@@ -96,9 +96,10 @@ page_hero('About', 'The architect behind it', 'We design it properly first, then
     <?php section_head('A note from Paul', 'Why I started Paul Smith Publications', ''); ?>
     <div class="psp-about-note">
         <p>I've spent my working life looking at how things are put together. It's simply the way my mind works. Whatever I'm looking at, I want to know how it works: what each part does, how the parts connect, and why. Anyone can copy something. But until you truly understand it, you can't make it better, and you can't build it to fit a business that works differently. That way of seeing things has shaped everything I've done, including more than 25 years in marketing, where I learned first-hand what brings customers in and what keeps them coming back.</p>
-        <p>Again and again, I met the same problem: good small businesses held back by systems that were never designed, just added one at a time. A booking app here, a payments service there, a spreadsheet to hold it all together.</p>
-        <p>It's also why we design every detail of the systems we build. Every section of your dashboard is there for a reason: to make the most of each part of your business, and to tell you exactly what you need to know, when you need to know it.</p>
-        <p>Paul Smith Publications exists to give small and growing businesses what larger companies take for granted: a system designed around how they work, built properly, and owned by them.</p>
+        <p>Again and again, I met the same problem: good businesses held back by systems that were never designed, just added one at a time. A booking app here, a payments service there, a spreadsheet to hold it all together.</p>
+        <p>So I set out to do it properly. That's why we design every detail of the systems we build. Every section of your dashboard is there for a reason: to make the most of each part of your business, and to tell you exactly what you need to know, when you need to know it.</p>
+        <p>Paul Smith Publications exists to give growing businesses what larger companies take for granted: a system designed around how they work, built properly, and owned by them.</p>
+        <p>When you work with us, you deal with me. I'll listen first, ask a lot of questions, and only build what will genuinely help. And if you need something we don't offer yet, we'll do our very best to build it just for you. That's the part of the job that makes us happiest.</p>
         <p class="psp-about-sign">Paul Smith</p>
     </div>
 </div>
