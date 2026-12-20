@@ -3,6 +3,21 @@
 A short record written each time Mr Smith says "wrap up". Newest first.
 The live preview site is built from branch claude/project-thread-fymgae (PR 3), packaged with scripts/make-uploads.sh.
 
+## Monday 14 to Sunday 20 December 2026
+
+All on branch claude/project-thread-fymgae (PR 3, still waits for his go to merge into main). Uploaded to preview.paulsmithpublications.com as each change was made.
+
+- 929c4bc Every enquiry and Build your own request goes to Leads on his dashboard (signed, queued, retried). 9c0b296 Prices page and estimator read the one master token price list from his dashboard. e9336ee contact form thank-you crash fixed.
+- c901e38 Reply promise "within 1 business day" everywhere. c8b0376 Estimator: Core dashboard 20 tokens plus each add-on, 10% picks saving from 3.
+- ae1b0d9 "What do you do?" job search on the Contact and Build your own forms.
+- 17 Dec: new homepage top (5b59ea3), lead with PSP as the short brand (8f871b3), Amber & Silk example with real photos and the turning "My work" magazine, 8 review improvements (3813f68).
+- 18 Dec: six example cards with real dashboard screenshots, "Bring the AI you already use" and "Support that's quick and easy"; Terms + FAQ AI tools line.
+- 19 Dec: Hair Journey removed from prices (Jodi's own tool); "Need something we don't list?" custom software line; "A note from Paul" reworded.
+- 20 Dec: e6f645d Client login "coming soon" page; be89e3b Terms + FAQ minimum charge 1 token (small jobs on one project in a day share it).
+
+**Still open**
+- PR 3 waits for his go. Agreed this week: one-press Deploy for PSP-hosted client sites (StackCP Git Version Control). Main address paulsmithpublications.com target Sun 28 Feb 2027.
+
 ## Saturday 12 to Monday 14 December 2026
 
 - a7b0437 PSP favicon and iPhone home-screen icon (cream PSP on slate navy #24344F). Merged from claude/project-thread-uc0ks0; uploaded by Mr Smith.
