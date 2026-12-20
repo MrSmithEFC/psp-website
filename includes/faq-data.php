@@ -9,7 +9,7 @@ return [
         ['What is a token?', 'One token is 30 minutes of work. You buy tokens in advance, and they are used as we work on your project. You can see every token used in your client account.'],
         ['How much do tokens cost?', 'Larger packs cost less per token: ' . $packs . '. We are not VAT registered, so there is no VAT to add.'],
         ['How many tokens will my project need?', 'After your free consultation we send a written plan with every part estimated in tokens, so you know before anything starts. For a rough idea now, try our <a class="kit-text-link" href="/estimate">token estimator</a>.'],
-        ['How is my time counted?', 'Time is added up for each project every day and rounded up to the next 30 minutes. You get a summary email every evening showing what was done and the tokens used.'],
+        ['How is my time counted?', 'The minimum charge for any piece of work is 1 token. Time is added up for each project every day and rounded up to the next 30 minutes, so several small jobs on the same project in one day share that minimum. You get a summary email every evening showing what was done and the tokens used.'],
         ['Do tokens run out?', 'Tokens last 12 months from the day you buy them, and the oldest are always used first. We will remind you before any are due to run out.'],
         ['What happens if I run low?', 'We email you when your balance is getting low, so you can top up before work needs to pause.'],
         ['Can I get a refund?', 'Tokens are not refunded through your client account. If something has gone wrong, please contact us and we will put it right.'],
