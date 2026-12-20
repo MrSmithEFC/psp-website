@@ -19,7 +19,8 @@ return [
     // Only these addresses are shown to search engines. Everywhere else (the preview site)
     // gets "noindex" and a robots.txt that says keep out, so Google never lists the preview.
     'live_hosts'     => ['paulsmithpublications.com', 'www.paulsmithpublications.com'],
-    'client_login'   => 'https://tokens.paulsmithpublications.com',
+    // "Client login" shows a coming-soon page for now (his choice 2026-12-20). Later: clients sign in to their own dashboard.
+    'client_login'   => '/client-login',
     // "Start your journey now" buttons (Build your own page, website health check). There is no
     // token-buying page yet, so this goes to the contact form; change it here once one exists.
     'buy_tokens_url' => '/contact',
