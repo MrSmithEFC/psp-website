@@ -126,6 +126,7 @@ $consentText = "I own this website, or have the owner's permission, and I'm happ
 $consentVersion = '2026-12-05';   // change this date whenever the wording above changes (it travels with each lead)
 
 $chosen = example_lookup((string)($_POST['example'] ?? $_GET['example'] ?? ''));
+$shownAs = example_shown_as((string)($_POST['as'] ?? $_GET['as'] ?? ''));   // their type of business, when it isn't the design's own (21 Dec)
 require_once __DIR__ . '/includes/lead-source.php';
 require_once __DIR__ . '/includes/job-types.php';   // "What do you do?" box (16 Dec)
 
@@ -183,7 +184,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $previewToken = bin2hex(random_bytes(12));
                 $_SESSION['build_preview_job'] = [
                     'token' => $previewToken, 'at' => time(), 'site' => $old['site'],
-                    'category' => $chosen['category'], 'label' => $chosen['label'], 'code' => $chosen['code'],
+                    'category' => $shownAs['name'] ?? $chosen['category'], 'label' => example_label_as($chosen, $shownAs), 'code' => $chosen['code'],
                     'name' => $old['name'], 'email' => $old['email'],
                 ];
             } else {
@@ -201,7 +202,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'What they do'    => $old['business_job'] ?: '-',
                 'Email'           => $old['email'],
                 'Phone'           => $old['phone'] ?: '-',
-                'Example chosen'  => $chosen['label'],
+                'Example chosen'  => example_label_as($chosen, $shownAs),
                 'Current website' => $old['site'],
                 'Permission'      => "Yes: website, images and review. Ticked on $when from IP address " . ($_SERVER['REMOTE_ADDR'] ?? 'unknown') . ".\nWording agreed: \"$consentText\"",
                 'Notes'           => $old['notes'] ?: '-',
@@ -227,7 +228,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'kind' => 'build_your_own', 'enquiry_type' => 'Build your own',
                 'name' => $old['name'], 'email' => $old['email'], 'phone' => $old['phone'], 'business' => $old['business'], 'business_job' => $old['business_job'],
                 'website' => $old['site'], 'message' => $old['notes'], 'page' => '/build-your-own',
-                'example' => $chosen['code'], 'example_label' => $chosen['label'], 'example_url' => $chosen['url'] ?? '',
+                'example' => $chosen['code'], 'example_label' => example_label_as($chosen, $shownAs),
+                'example_url' => ($chosen['url'] ?? '') !== '' ? $chosen['url'] . ($shownAs ? '?as=' . $shownAs['code'] : '') : '',
                 'consents' => dashboard_lead_consents($consentText, $old['consent'], gmdate('c'), (string)($_SERVER['REMOTE_ADDR'] ?? ''), $consentVersion),
             ] + $source);
             if ($previewToken) $_SESSION['build_preview_job']['lead_id'] = $leadId;
@@ -236,11 +238,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $first = $clean(explode(' ', $old['name'])[0]);
                 // "Under review" email. The update email with the full preview and health check is sent later, from the dashboard, after Mr Smith approves it.
                 $msg = "Thanks for building your project with Paul Smith Publications. Your project is now under review: we're looking at your current website and putting your own business into the example you chose, with your dashboard to match. You'll hear from us within 1 business day with your full preview and your free website health check.";
-                $replyText = "Hi $first,\n\n$msg\n\nYour choices:\nExample: {$chosen['label']}\nYour website: {$old['site']}\n\nBest wishes,\n{$config['site_name']}\n{$config['email']}" . (!empty($config['show_phone']) ? " · {$config['phone_display']}" : '') . "\n";
+                $replyText = "Hi $first,\n\n$msg\n\nYour choices:\nExample: " . example_label_as($chosen, $shownAs) . "\nYour website: {$old['site']}\n\nBest wishes,\n{$config['site_name']}\n{$config['email']}" . (!empty($config['show_phone']) ? " · {$config['phone_display']}" : '') . "\n";
                 $replyHtml = email_html(
                     'Your project is under review',
                     '<p style="margin:0 0 16px;">Hi ' . $h($first) . ',</p><p style="margin:0 0 16px;">' . $h($msg) . '</p><p style="margin:0 0 8px;">Your choices:</p>',
-                    ['Example' => $chosen['label'], 'Your website' => $old['site']],
+                    ['Example' => example_label_as($chosen, $shownAs), 'Your website' => $old['site']],
                     '<p style="margin:0;">Best wishes,<br><strong>' . $h($config['site_name']) . '</strong></p>',
                     $config
                 );
@@ -260,7 +262,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit;
             }
             $_SESSION['csrf'] = bin2hex(random_bytes(16));
-            header('Location: /build-your-own?sent=1&example=' . rawurlencode($chosen['code']) . '#stage-3', true, 303);
+            header('Location: /build-your-own?sent=1&example=' . rawurlencode($chosen['code']) . ($shownAs ? '&as=' . $shownAs['code'] : '') . '#stage-3', true, 303);
             exit;
         }
     }
@@ -291,10 +293,18 @@ page_hero('Build your own', 'See your project come together', 'Three simple step
 
 <section class="kit-section psp-navy" id="stage-1">
 <div class="kit-container">
-    <?php section_head('Step 1', 'Pick your website', 'Choose your type of business, then pick the example you like best. You can also press "Add to build my project" on any example website.'); ?>
+    <?php section_head('Step 1', 'Pick your website', 'Choose your type of business, then pick the example you like best. Prefer a design from another type of business? Choose it in the second box and we\'ll show it with yours. You can also press "Add to build my project" on any example website.'); ?>
     <div class="psp-build-pick">
+        <?php $mine = $shownAs['code'] ?? ($chosen ? substr($chosen['code'], 0, 2) : ''); ?>
         <label class="kit-field__label" for="psp-build-cat">Your type of business</label>
         <select class="kit-select" id="psp-build-cat">
+            <option value="">Choose one</option>
+            <?php foreach ($categories as $i => $c): ?>
+            <option value="<?= sprintf('%02d', $i + 1) ?>"<?= $mine === sprintf('%02d', $i + 1) ? ' selected' : '' ?>><?= e($c[0]) ?></option>
+            <?php endforeach; ?>
+        </select>
+        <label class="kit-field__label psp-build-pick__second" for="psp-build-from">Show me designs made for</label>
+        <select class="kit-select" id="psp-build-from">
             <option value="">Choose one</option>
             <?php foreach ($categories as $i => $c): ?>
             <option value="<?= sprintf('%02d', $i + 1) ?>"<?= $chosen && (int)substr($chosen['code'], 0, 2) === $i + 1 ? ' selected' : '' ?>><?= e($c[0]) ?></option>
@@ -403,10 +413,11 @@ page_hero('Build your own', 'See your project come together', 'Three simple step
             <div class="psp-liked" id="psp-build-formchoice" role="note"<?= $chosen ? '' : ' hidden' ?>>
                 <p class="psp-liked__label">Your chosen website</p>
                 <p class="psp-liked__name" id="psp-build-formname"><?= $chosen ? e($chosen['name']) : '' ?></p>
-                <p class="psp-liked__cat" id="psp-build-formcat"><?= $chosen ? e($chosen['category']) : '' ?></p>
+                <p class="psp-liked__cat" id="psp-build-formcat"><?= $chosen ? e($chosen['category']) . ($shownAs && $shownAs['code'] !== substr($chosen['code'], 0, 2) ? '<br>Shown as: ' . e($shownAs['name']) : '') : '' ?></p>
             </div>
             <form class="kit-form" id="psp-build-form" method="post" action="/build-your-own#stage-3" novalidate>
                 <input type="hidden" name="example" id="psp-build-example" value="<?= e($chosen['code'] ?? '') ?>">
+                <input type="hidden" name="as" id="psp-build-as" value="<?= e($shownAs['code'] ?? '') ?>">
                 <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
                 <input type="hidden" name="t" value="<?= time() ?>">
                 <?php lead_source_fields(); ?>

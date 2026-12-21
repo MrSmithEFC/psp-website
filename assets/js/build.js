@@ -13,7 +13,9 @@
   var catName = {};
   DATA.cats.forEach(function (c) { catName[c.n] = c.name; });
 
-  var sel = d.getElementById('psp-build-cat');
+  var sel = d.getElementById('psp-build-from');      /* whose designs to show */
+  var mine = d.getElementById('psp-build-cat');      /* the visitor's own type of business */
+  var AS = 'pspShowAs', HOURS = 12;                  /* the same choice as "Show this design as" on the example websites */
   var grid = d.getElementById('psp-build-grid');
   var current = null;
 
@@ -130,7 +132,7 @@
           '<p class="psp-build-card__colours">' + esc(colourName(t.pr)) + ' with ' + esc(colourName(t.ac)) + '</p>' +
           '<div class="psp-build-card__btns">' +
             '<button type="button" class="kit-btn kit-btn--small psp-build-choose">' + (current === t.c ? 'Chosen' : 'Choose this one') + '</button>' +
-            (t.url ? '<a class="kit-text-link" href="' + esc(t.url) + '" target="_blank" rel="noopener">Look at it<svg class="psp-newtab" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="kit-sr-only"> (opens in a new tab)</span></a>' : '') +
+            (t.url ? '<a class="kit-text-link" href="' + esc(withAs(t.url)) + '" target="_blank" rel="noopener">Look at it<svg class="psp-newtab" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="kit-sr-only"> (opens in a new tab)</span></a>' : '') +
           '</div>' +
         '</div>';
       applyVars(card.querySelector('.psp-build-mini'), themeVars(t));
@@ -139,6 +141,21 @@
     });
   }
   sel.addEventListener('change', function () { renderGrid(sel.value); });
+
+  /* The visitor's own type of business. Any design can be shown as it: the example websites swap their words and photos. */
+  function readAs() {
+    try { var v = JSON.parse(localStorage.getItem(AS) || 'null'); if (v && catName[v.c] && Date.now() - v.t < HOURS * 36e5) return v.c; } catch (e) {}
+    return '';
+  }
+  function saveAs(c) { try { if (c) localStorage.setItem(AS, JSON.stringify({ c: c, t: Date.now() })); else localStorage.removeItem(AS); } catch (e) {} }
+  function other(code) { return mine.value && mine.value !== code.slice(0, 2) ? mine.value : ''; }   /* '' when it's the design's own category */
+  function withAs(url) { return url + (mine.value ? '?as=' + mine.value : ''); }
+  mine.addEventListener('change', function () {
+    saveAs(mine.value);
+    if (!current || !sel.value) sel.value = mine.value;      /* start with designs from their own category */
+    renderGrid(sel.value);
+    if (current) choose(current, false);
+  });
 
   /* ---------- step 2 + 3: show the choice ---------- */
   function choose(code, scroll) {
@@ -159,7 +176,7 @@
     var cat = DATA.cats[parseInt(code.slice(0, 2), 10) - 1];
     var url = t.url || (cat && cat.url);
     view.hidden = !url;
-    if (url) view.href = url;
+    if (url) view.href = t.url ? withAs(url) : url;
     d.getElementById('psp-build-empty').hidden = true;
     d.getElementById('psp-build-show').hidden = false;
     applyVars(d.getElementById('psp-tdash'), themeVars(t));
@@ -175,7 +192,8 @@
 
     d.getElementById('psp-build-example').value = code;
     d.getElementById('psp-build-formname').textContent = t.n;
-    var fc = d.getElementById('psp-build-formcat'); if (fc) fc.textContent = catName[code.slice(0, 2)] || '';
+    var fc = d.getElementById('psp-build-formcat'); if (fc) fc.innerHTML = esc(catName[code.slice(0, 2)] || '') + (other(code) ? '<br>Shown as: ' + esc(catName[other(code)]) : '');
+    d.getElementById('psp-build-as').value = other(code);
     d.getElementById('psp-build-formchoice').hidden = false;
 
     if (scroll) d.getElementById('stage-2').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -256,12 +274,18 @@
   var m = location.search.match(/[?&]example=(\d\d-\d\d)/);
   var start = m ? m[1] : null;
   if (!start) { try { start = localStorage.getItem(KEY); } catch (e) {} }
+  var q = location.search.match(/[?&]as=(\d\d)\b/);
+  var as = q && catName[q[1]] ? q[1] : readAs();
+  if (q && as) saveAs(as);
+  if (as) mine.value = as;
   if (start && byCode[start]) {
+    if (!mine.value) mine.value = start.slice(0, 2);
     sel.value = start.slice(0, 2);
     renderGrid(sel.value);
     choose(start, false);
     if (m && !location.hash) setTimeout(function () { d.getElementById('stage-2').scrollIntoView({ block: 'start' }); }, 50);
-  } else if (sel.value) {
+  } else if (sel.value || mine.value) {
+    if (!sel.value) sel.value = mine.value;
     renderGrid(sel.value);
   }
 })();

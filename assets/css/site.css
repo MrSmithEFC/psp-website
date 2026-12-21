@@ -778,6 +778,7 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 
 .psp-build-pick { max-width: 560px; margin: 0 auto 32px; }
 .psp-navy .psp-build-pick .kit-field__label { color: var(--kit-on-main); }
+.psp-build-pick__second { display: block; margin-top: 18px; }
 .psp-build-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
 .psp-build-card { border: 1px solid rgba(243, 238, 220, .35); border-radius: var(--kit-radius); background: rgba(243, 238, 220, .05); overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s, box-shadow .2s; }
 .psp-build-card:hover { border-color: rgba(243, 238, 220, .7); box-shadow: 0 0 22px rgba(243, 238, 220, .12); }

@@ -8,6 +8,8 @@ require_once __DIR__ . '/includes/job-types.php';   // "What do you do?" box (16
 
 // Which example website sent them here (from ?example=NN-TT, then kept in a hidden field)
 $liked = example_lookup((string)($_POST['example'] ?? $_GET['example'] ?? ''));
+$shownAs = $liked ? example_shown_as((string)($_POST['as'] ?? $_GET['as'] ?? '')) : null;   // the business they saw it as
+if ($shownAs && $shownAs['code'] === substr($liked['code'], 0, 2)) $shownAs = null;
 
 // Arriving from the 404 page: /contact?from=404&missing=/the-address. Marked as a "404 enquiry".
 $from404 = (($_POST['from'] ?? $_GET['from'] ?? '') === '404');
@@ -76,7 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'Interested in' => $old['services'] ? implode(', ', $old['services']) : '-',
                 'Rough budget'  => $old['budget'] ?: '-',
             ];
-            if ($liked) $rows['Example liked'] = $liked['label'];
+            if ($liked) $rows['Example liked'] = example_label_as($liked, $shownAs);
             if ($from404) $rows['Page not found'] = $missing !== '' ? $missing : '-';
             $source = lead_source_from_post($config['heard_about']);   // where they first came from
             $rows += lead_source_rows($source);
@@ -101,7 +103,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'name' => $old['name'], 'email' => $old['email'], 'phone' => $old['phone'], 'business' => $old['business'], 'business_job' => $old['business_job'],
                 'services' => $old['services'], 'budget' => $old['budget'], 'message' => $old['message'],
                 'page' => $from404 ? '/contact (from a missing page: ' . $missing . ')' : '/contact',
-                'example' => $liked['code'] ?? '', 'example_label' => $liked['label'] ?? '', 'example_url' => $liked['url'] ?? '',
+                'example' => $liked['code'] ?? '', 'example_label' => $liked ? example_label_as($liked, $shownAs) : '', 'example_url' => $liked && $liked['url'] ? $liked['url'] . ($shownAs ? '?as=' . $shownAs['code'] : '') : '',
             ] + $source);
 
             if ($sent) {
@@ -152,8 +154,8 @@ page_hero('Get in touch', 'Tell us what you need', 'Book a free consultation by 
             <div class="psp-liked" role="note">
                 <p class="psp-liked__label">You liked</p>
                 <p class="psp-liked__name"><?= e($liked['name']) ?></p>
-                <p class="psp-liked__cat"><?= e($liked['category']) ?></p>
-                <p class="psp-liked__text">Great choice. Tell us a little about your business and we'll show you how it can be yours.<?php if ($liked['url']): ?> <a class="kit-text-link" href="<?= e($liked['url']) ?>" target="_blank" rel="noopener">Have another look<?= new_tab_mark() ?></a><?php endif; ?></p>
+                <p class="psp-liked__cat"><?= e($liked['category']) ?><?= $shownAs ? '<br>Shown as: ' . e($shownAs['name']) : '' ?></p>
+                <p class="psp-liked__text">Great choice. Tell us a little about your business and we'll show you how it can be yours.<?php if ($liked['url']): ?> <a class="kit-text-link" href="<?= e($liked['url'] . ($shownAs ? '?as=' . $shownAs['code'] : '')) ?>" target="_blank" rel="noopener">Have another look<?= new_tab_mark() ?></a><?php endif; ?></p>
             </div>
             <?php endif; ?>
             <?php if ($from404 && !isset($_GET['sent'])): ?>
@@ -168,6 +170,7 @@ page_hero('Get in touch', 'Tell us what you need', 'Book a free consultation by 
                 <?php lead_source_fields(); ?>
                 <?php if ($from404): ?><input type="hidden" name="from" value="404"><input type="hidden" name="missing" value="<?= e($missing) ?>"><?php endif; ?>
                 <?php if ($liked): ?><input type="hidden" name="example" value="<?= e($liked['code']) ?>"><?php endif; ?>
+                <?php if ($shownAs): ?><input type="hidden" name="as" value="<?= e($shownAs['code']) ?>"><?php endif; ?>
                 <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
                 <input type="hidden" name="t" value="<?= time() ?>">
                 <div class="psp-hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>

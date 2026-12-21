@@ -33,3 +33,21 @@ function example_lookup(string $code): ?array
     return ['code' => $code, 'category' => $catName, 'name' => $name, 'url' => $url,
             'label' => $catName . ' - ' . $name . ' (example ' . $code . ')'];
 }
+
+/**
+ * "Show this design as..." (Mr Smith 2026-12-21): any example can be shown with another trade's words and photos,
+ * so a salon owner can like a plumber's design. Links from the examples then carry &as=NN (category 01-25).
+ * Returns ['code' => '04', 'name' => 'Hair and beauty...'] or null for anything that isn't a category.
+ */
+function example_shown_as(string $code): ?array
+{
+    if (!preg_match('/^(0[1-9]|1\d|2[0-5])$/', $code)) return null;
+    $name = (require __DIR__ . '/examples.php')[(int)$code - 1][0] ?? null;
+    return $name ? ['code' => $code, 'name' => $name] : null;
+}
+
+/** The example's label, saying which business it was shown as when that isn't its own category. */
+function example_label_as(array $example, ?array $as): string
+{
+    return $example['label'] . ($as && $as['code'] !== substr($example['code'], 0, 2) ? ', shown as ' . $as['name'] : '');
+}
