@@ -1,0 +1,18 @@
+/* The colour fan. Best for: decorators, paint shops, kitchens, hair colour, fabrics, car colours.
+   On each <article>: data-colour="#5d7a68". The title is the shade's name. The first photo found is hung on the wall. */
+Wow.add('fan', { mount: function (api) {
+  var el = api.el, text = api.text, items = api.items.filter(function (i) { return i.data.colour; }), stage = api.stage, deck = el('div', 'fa-deck'), note = el('div', 'fa-note'), now = -1, art = api.items.filter(function (i) { return i.img; })[0];
+  stage.append(el('div', 'fa-wall'), el('div', 'fa-sun'), el('div', 'fa-floor')); if (art) { var h = el('div', 'fa-hang'); h.append(api.photo(art)); stage.append(h); }
+  stage.append(el('div', 'fa-room', '<svg viewBox="0 0 780 330" aria-hidden="true"><ellipse cx="370" cy="312" rx="340" ry="15" fill="#000" opacity=".26"/><path d="M668 60h70l20 72h-110z" fill="#f7efdc"/><path d="M668 60h26l-8 72h-38z" fill="#fff" opacity=".7"/><path d="M700 132h7v166h-7z" fill="#33302c"/><path d="M668 296h70v10h-70z" fill="#33302c"/><path d="M96 292h14v20H96zM536 292h14v20h-14z" fill="#4a3018"/><path d="M96 128c0-20 14-32 34-32h386c20 0 34 12 34 32v110H96z" fill="#e8e3d8"/><path d="M324 98v110" stroke="#c9c2b3" stroke-width="3"/><path d="M110 200h426v52H110z" fill="#f4f0e7"/><path d="M322 200v50" stroke="#cfc8ba" stroke-width="3"/><path d="M62 172c0-18 10-28 26-28s26 10 26 28v122H76c-9 0-14-5-14-14zM532 172c0-18 10-28 26-28s26 10 26 28v108c0 9-5 14-14 14h-38z" fill="#dcd6c9"/><path d="M110 250h424v44H110z" fill="#d6d0c2"/><path d="m140 134 76-9 9 76-76 9z" fill="var(--fc)"/><path d="m140 134 76-9 9 76-76 9z" fill="#000" opacity=".16"/><path d="m452 128 70 13-12 68-70-13z" fill="#d39a3a"/></svg>'), deck, note);
+  var n = items.length, chips = items.map(function (it, i) {
+    var b = el('button', 'fa-chip'), s = text('span', '', it.title), rgb = [1, 3, 5].map(function (k) { return parseInt(it.data.colour.substr(k, 2), 16); }); b.type = 'button'; b.style.setProperty('--c', it.data.colour); b.style.setProperty('--ct', api.css(api.inkOn(rgb))); b.append(s); b.setAttribute('aria-label', 'Paint the room ' + it.title); b.onclick = function () { pick(i); }; deck.append(b); return b;
+  }); deck.append(el('div', 'fa-pin'));
+  function pick(i) { now = i; stage.style.setProperty('--fc', items[i].data.colour); note.replaceChildren(text('b', '', items[i].title), document.createTextNode(items[i].text)); spread(1); chips.forEach(function (c, k) { c.setAttribute('aria-pressed', k === i); }); api.say('The room is now ' + items[i].title); }
+  function spread(k) { var arc = api.root.clientWidth < 760 ? 118 : 118; chips.forEach(function (c, i) { c.style.setProperty('--r', ((i - (n - 1) / 2) * arc / n * k).toFixed(1) + 'deg'); c.style.setProperty('--up', i === now && k ? '-13%' : '0'); }); }
+  api.drag(deck, {});
+  api.on(stage, 'pointerdown', function (e) { if (e.target.closest('.fa-deck')) sweep = true; }); var sweep = false;
+  api.on(window, 'pointerup', function () { sweep = false; });
+  api.on(stage, 'pointermove', function (e) { if (!sweep) return; var t = document.elementFromPoint(e.clientX, e.clientY), i = chips.indexOf(t && t.closest('.fa-chip')); if (i >= 0 && i !== now) pick(i); });   // run a finger across the fan
+  api.button('Shade before', function () { pick((now - 1 + n) % n); }, { icon: 'prev' }); api.button('Surprise me', function () { var i; do i = Math.floor(Math.random() * n); while (i === now && n > 1); pick(i); }, { main: true }); api.button('Next shade', function () { pick((now + 1) % n); }, { icon: 'next' });
+  pick(Math.floor(n / 2)); if (!api.calm) { spread(0); api.seen(function () { api.later(function () { spread(1); }, 350); }); }
+} });

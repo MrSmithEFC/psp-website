@@ -1,0 +1,24 @@
+/* A street of front doors that open onto your rooms, homes or team */
+.wow-doors { overflow: hidden; background: var(--w-panel); }
+.do-row { display: grid; grid-template-columns: repeat(var(--do-n, 6), 1fr); position: relative; padding: clamp(24px, 4vw, 50px) clamp(8px, 2vw, 28px) 0; gap: 0 clamp(8px, 1.6vw, 24px); background: linear-gradient(transparent calc(100% - 26px), #8d8a84 calc(100% - 26px), #a9a69f); }
+.do-house { position: relative; padding: 0 0 26px; }
+.do-frame { position: relative; display: block; width: 100%; border: 0; padding: 0; cursor: pointer; background: none; font: inherit; color: inherit; }
+.do-surround { position: relative; display: block; padding: 7% 7% 0; background: linear-gradient(90deg, #fff, #f1efea 50%, #dcd8cf); box-shadow: 0 0 0 1px rgba(0,0,0,.14), 0 14px 22px -12px rgba(0,0,0,.5); }
+.do-fan { display: block; aspect-ratio: 2.5; border-radius: 999px 999px 0 0; overflow: hidden; margin-bottom: 5%; background: linear-gradient(200deg, #cfe3ef, #7da0b5 60%, #51707f); position: relative; box-shadow: inset 0 3px 8px rgba(0,0,0,.4); }
+.do-fan::before { content: ''; position: absolute; inset: 0; background: repeating-conic-gradient(from -90deg at 50% 100%, #f4f2ec 0 3deg, transparent 3deg 36deg); }
+.do-fan em { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); background: #f4f2ec; color: #222; font: 600 clamp(1rem, 1.7vw, 1.5rem)/1 var(--w-head); padding: .3em .55em .15em; border-radius: 999px 999px 0 0; }
+.do-hole { position: relative; display: block; aspect-ratio: .47; perspective: 900px; background: #14100c; }
+.do-hole > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.do-hole::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 26px rgba(0,0,0,.75); pointer-events: none; }
+.do-door { position: absolute; inset: 0; z-index: 2; transform-origin: 0 50%; transition: transform 1s cubic-bezier(.45,.05,.25,1); background: var(--dc); color: var(--dt); -webkit-backface-visibility: visible; box-shadow: inset 0 0 0 1px rgba(0,0,0,.3), inset 5px 0 10px rgba(255,255,255,.12), inset -5px 0 10px rgba(0,0,0,.18); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.5fr .24fr 1fr; gap: 5% 9%; padding: 9% 12%; }
+.do-door i { box-shadow: inset 2px 2px 4px rgba(0,0,0,.45), inset -2px -2px 3px rgba(255,255,255,.3), 0 0 0 1px rgba(0,0,0,.08); }
+.do-door u { grid-column: 1 / 3; justify-self: center; align-self: center; width: 56%; height: 74%; min-height: 9px; border-radius: 3px; background: linear-gradient(#f7e4a9, #b98d36 55%, #e4c877); box-shadow: 0 1px 2px rgba(0,0,0,.6); }
+.do-door s { position: absolute; right: 6%; top: 50%; width: 13%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff2c4, #c89b3f 55%, #7c5a1c); box-shadow: 1px 3px 4px rgba(0,0,0,.55); }
+.do-frame:hover .do-door, .do-frame:focus-visible .do-door { transform: rotateY(-16deg); }
+.do-frame.is-open .do-door { transform: rotateY(-104deg); }
+.do-step { display: block; height: 15px; margin: 0 -7%; background: linear-gradient(#e2dfd8, #b3afa6); box-shadow: 0 5px 8px -3px rgba(0,0,0,.5); position: relative; z-index: 2; }
+.do-name { display: block; text-align: center; padding: 12px 2px 14px; font: 600 clamp(1rem, 1.45vw, 1.25rem)/1.15 var(--w-head); color: var(--w-ink); min-height: 3.6em; }
+.do-room { position: absolute; inset: 0; z-index: 10; overflow: hidden; background: #111; }
+.do-room > img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.do-note { position: absolute; left: clamp(0px, 4vw, 50px); bottom: clamp(0px, 4vw, 46px); width: min(450px, 100%); background: var(--w-bg); color: var(--w-ink); padding: clamp(18px, 2.6vw, 30px); }
+.do-note h3 { font: 600 clamp(1.5rem, 3vw, 2.2rem)/1.1 var(--w-head); margin: 0 0 .3em; color: var(--w-title); } .do-note p { margin: 0 0 1em; } .do-note div { display: flex; flex-wrap: wrap; gap: 8px; } 
