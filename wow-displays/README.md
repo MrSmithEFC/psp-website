@@ -33,5 +33,9 @@ Only the display that a page uses is downloaded. Without JavaScript, or if a dis
 2. Add an entry at the end of `WOW` in `catalogue.js` (sample words, photos, suggested tokens) and, if wanted, to a set in `WOW_SETS`.
 3. Add `covers/<id>.jpg`, 800 x 600.
 
+A display can also be shown in several kinds of business: give its entry a `uses` list (see `billboard`), and each one gets its own link, such as `#billboard/2`.
+
+The Pop-Up Book, The Washing Line and The Snow Globe draw in 3D (WebGL 2). Where that is missing, visitors get the plain list. Sound (board, camera, records, sweets) is always off until the visitor turns it on.
+
 Prices and sets in `catalogue.js` are suggestions until Mr Smith decides.
 Photos: Pixabay, listed in `photos/PHOTO CREDITS.md`. Never use a client's photos here.

@@ -6,8 +6,10 @@
   const byId = id => WOW.find(w => w.id === id);
 
   /* ---- the collection ---- */
-  for (const [kind, title] of Object.entries(WOW_KINDS)) {
-    const mine = WOW.filter(w => w.kind === kind); if (!mine.length) continue;
+  const groups = Object.entries(WOW_KINDS).map(([kind, title]) => [title, WOW.filter(w => w.kind === kind)]);
+  if (window.WOW_NEW) groups.unshift([WOW_NEW.title, WOW_NEW.ids.map(byId).filter(Boolean)]);
+  for (const [title, mine] of groups) {
+    if (!mine.length) continue;
     $('kinds').append(make('h2', { textContent: title }), make('ul', { className: 'tiles' }, ...mine.map(w =>
       make('li', {}, make('a', { href: '#' + w.id },
         make('div', { className: 'pic' }, make('img', { src: 'covers/' + w.id + '.jpg', alt: '', loading: 'lazy' })),
@@ -55,23 +57,25 @@
     Object.assign(s.dataset, w.opt || {}, { wow: w.id }); return s;
   }
   let shown = null, looks = {};
+  /* some displays can be tried in several kinds of business: #billboard/2 */
   function show() {
-    const w = byId(location.hash.slice(1));
-    if (shown) { Wow.stop(shown.section); shown.section.remove(); shown = null; }
+    const [id, use] = location.hash.slice(1).split('/'), base = byId(id), one = base && base.uses && base.uses[+use || 0], w = base && one ? Object.assign({}, base, one, { name: base.name }) : base;
+    if (shown) { Wow.stop(shown.section); $('slot').replaceChildren(); shown = null; }
     $('all').hidden = !!w; $('one').hidden = !w;
     document.title = w ? w.name + ' | PSP wow displays' : 'PSP wow displays';
     if (!w) return;
     const section = build(w); shown = { w, section };
-    const code = looks[w.id] || w.look; $('look').value = code; wear(section, code);
-    $('oneName').textContent = w.name; $('slot').append(section); Wow.start($('slot'));
+    const code = looks[location.hash] || w.look; $('look').value = code; wear(section, code);
+    $('oneName').textContent = w.name; if (base.uses) $('slot').append(make('nav', { className: 'uses' }, make('span', { textContent: 'See it used for' }), ...base.uses.map((u, i) => { const a = make('a', { href: '#' + id + (i ? '/' + i : ''), textContent: u.name }); if (u === one) a.setAttribute('aria-current', 'true'); return a; })));
+    $('slot').append(section); Wow.start($('slot'));
     $('about').replaceChildren(
       make('div', {}, make('h2', { textContent: w.name }), make('p', { textContent: w.line }), make('p', { textContent: w.how })),
       make('dl', {}, make('dt', { textContent: 'Good for' }), make('dd', { textContent: w.good }), make('dt', { textContent: 'Suggested price' }), make('dd', { textContent: tokens(w.tokens) }), make('dt', { textContent: 'Sample content' }), make('dd', { textContent: 'The business, names and prices shown are made up.' })));
-    const i = WOW.indexOf(w), n = WOW.length, p = WOW[(i + n - 1) % n], x = WOW[(i + 1) % n];
+    const i = WOW.indexOf(base), n = WOW.length, p = WOW[(i + n - 1) % n], x = WOW[(i + 1) % n];
     $('pager').replaceChildren(make('a', { href: '#' + p.id, textContent: 'Back: ' + p.name }), make('a', { href: '#' + x.id, textContent: 'Next: ' + x.name }));
     scrollTo(0, 0);
   }
-  function change(code) { looks[shown.w.id] = code; $('look').value = code; wear(shown.section, code); document.fonts.ready.then(() => shown && Wow.restart(shown.section)); }
+  function change(code) { looks[location.hash] = code; $('look').value = code; wear(shown.section, code); document.fonts.ready.then(() => shown && Wow.restart(shown.section)); }
   $('look').addEventListener('change', e => change(e.target.value));
   $('shuffle').addEventListener('click', () => change(LOOKS[Math.floor(Math.random() * LOOKS.length)][0]));
   addEventListener('hashchange', show); show();

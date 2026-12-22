@@ -155,6 +155,43 @@
         api.on(window, 'pointerup', end);
       },
       size: function (node, fn) { var ro = new ResizeObserver(function () { fn(node.clientWidth, node.clientHeight); }); ro.observe(node); off.push(function () { ro.disconnect(); }); },
+      /* A small 3D painter (WebGL 2). Throws where 3D isn't available, so the plain version comes back. */
+      gl: function (canvas, vs, fs) {
+        var gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true }); if (!gl) throw new Error('3D is not available');
+        var p = gl.createProgram(), at = {}, best = gl.getExtension('EXT_texture_filter_anisotropic');
+        [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(function (x) { var s = gl.createShader(x[0]); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + x[1]); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); });
+        gl.linkProgram(p); gl.useProgram(p); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+        off.push(function () { var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); });
+        return {
+          gl: gl, program: p, u: function (n) { return n in at ? at[n] : at[n] = gl.getUniformLocation(p, n); },
+          texture: function (source) {
+            var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source); gl.generateMipmap(gl.TEXTURE_2D);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+            if (best) gl.texParameterf(gl.TEXTURE_2D, best.TEXTURE_MAX_ANISOTROPY_EXT, 8); return t;
+          },
+          /* the camera: where it stands, what it looks at how wide it sees. x runs right, y towards you, z up. */
+          camera: function (eye, to, fov, aspect) {
+            function norm(v) { var l = Math.hypot(v[0], v[1], v[2]); return v.map(function (x) { return x / l; }); }
+            function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+            function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+            var f = norm([to[0] - eye[0], to[1] - eye[1], to[2] - eye[2]]), r = norm(cross([0, 0, 1], f)), u = cross(f, r), k = 1 / Math.tan(fov / 2), n = 60, z = 9000, A = (z + n) / (n - z), B = 2 * z * n / (n - z), re = -dot(r, eye), ue = -dot(u, eye), fe = dot(f, eye);
+            return new Float32Array([k / aspect * r[0], k * u[0], -f[0] * A, f[0], k / aspect * r[1], k * u[1], -f[1] * A, f[1], k / aspect * r[2], k * u[2], -f[2] * A, f[2], k / aspect * re, k * ue, fe * A + B, -fe]);
+          }
+        };
+      },
+      /* Clicks and rattles, made on the spot. Silent until the visitor turns sound on. */
+      sound: function () {
+        var ctx = null, on = false, noise;
+        var b = api.button('Turn sound on', function () {
+          on = !on; b.textContent = on ? 'Turn sound off' : 'Turn sound on';
+          if (on && !ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); noise = ctx.createBuffer(1, ctx.sampleRate * .5, ctx.sampleRate); var d = noise.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; off.push(function () { ctx.close(); }); }
+          if (ctx) ctx.resume();
+        });
+        return {
+          click: function (loud, pitch, long) { if (!on) return; var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), t = ctx.currentTime; s.buffer = noise; f.type = 'bandpass'; f.frequency.value = pitch || 1800; f.Q.value = 1.2; g.gain.setValueAtTime(loud || .2, t); g.gain.exponentialRampToValueAtTime(.0001, t + (long || .04)); s.connect(f).connect(g).connect(ctx.destination); s.start(t, Math.random() * .2, long || .05); },
+          note: function (hz, loud, long) { if (!on) return; var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime; o.type = 'sine'; o.frequency.value = hz; g.gain.setValueAtTime(loud || .15, t); g.gain.exponentialRampToValueAtTime(.0001, t + (long || .6)); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + (long || .6)); }
+        };
+      },
       ready: function (src) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = src; }); }
     };
 
