@@ -3,6 +3,22 @@
 A short record written each time Mr Smith says "wrap up". Newest first.
 The live preview site is built from branch claude/project-thread-fymgae (PR 3), packaged with scripts/make-uploads.sh.
 
+## Monday 21 to Tuesday 22 December 2026
+
+**On claude/project-thread-fymgae (PR 3, still waits for his go)**
+- d203196 "Show this design as..." carried into Build your own and Contact. 5ed5e22 the same by exact job (?as=02-roofer), with a job search in Build your own step 1. Confirmed uploaded 22 Dec 14:39. Next CHANGES zip base = 5ed5e22.
+
+**Example websites (built outside this repo)**
+- Any of the 250 examples can show any of 25 types or 490 jobs; 423 jobs have their own words and photos, the other 67 use their type's.
+- Trades set uploaded 14:37, all-jobs zip (153,778,803 bytes) uploaded 17:18. On the preview site 400 pages were compared and were correct; 626 are not checked yet because the host's security check stopped the run. Check a few pages at a time, slowly.
+- A small finishing-touches zip (6,741,913 bytes) is on his PC, not uploaded, no rush.
+
+**Open pull request**
+- PR 16 wow displays (branch claude/project-thread-8x1etu, b437345): 23 displays with a private browsing page. Prices not decided; second round not yet tried on a real iPhone or iPad.
+
+**Still open**
+- One-press Deploy for PSP-hosted client sites. Main address target Sun 28 Feb 2027.
+
 ## Monday 14 to Sunday 20 December 2026
 
 All on branch claude/project-thread-fymgae (PR 3, still waits for his go to merge into main). Uploaded to preview.paulsmithpublications.com as each change was made.
