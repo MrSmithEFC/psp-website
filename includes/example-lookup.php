@@ -36,14 +36,28 @@ function example_lookup(string $code): ?array
 
 /**
  * "Show this design as..." (Mr Smith 2026-12-21): any example can be shown with another trade's words and photos,
- * so a salon owner can like a plumber's design. Links from the examples then carry &as=NN (category 01-25).
- * Returns ['code' => '04', 'name' => 'Hair and beauty...'] or null for anything that isn't a category.
+ * so a salon owner can like a plumber's design. Links from the examples then carry &as=NN (category 01-25) or, since
+ * 22 Dec, &as=NN-job for one job on the "What do you do?" list (02-roofer).
+ * Returns ['code' => '02-roofer', 'cat' => '02', 'job' => 'Roofer' or '', 'name' => 'Roofer'] or null.
  */
 function example_shown_as(string $code): ?array
 {
-    if (!preg_match('/^(0[1-9]|1\d|2[0-5])$/', $code)) return null;
-    $name = (require __DIR__ . '/examples.php')[(int)$code - 1][0] ?? null;
-    return $name ? ['code' => $code, 'name' => $name] : null;
+    if (!preg_match('/^(0[1-9]|1\d|2[0-5])(?:-([a-z0-9-]{2,60}))?$/', $code, $m)) return null;
+    $category = (require __DIR__ . '/examples.php')[(int)$m[1] - 1][0] ?? null;
+    if (!$category) return null;
+    if (($m[2] ?? '') !== '') {
+        require_once __DIR__ . '/job-types.php';
+        foreach (psp_job_types()['list'] as $j) {
+            if ($j['c'] === $m[1] && example_job_slug($j['n']) === $m[2]) return ['code' => $code, 'cat' => $m[1], 'job' => $j['n'], 'name' => $j['n']];
+        }
+    }
+    return ['code' => $m[1], 'cat' => $m[1], 'job' => '', 'name' => $category];
+}
+
+/** "Electrical testing (EICR)" becomes electrical-testing-eicr. The same rule is in the examples' make_jobs.py. */
+function example_job_slug(string $name): string
+{
+    return trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($name)), '-');
 }
 
 /** The example's label, saying which business it was shown as when that isn't its own category. */

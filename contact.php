@@ -27,6 +27,7 @@ $old = ['name' => '', 'business' => '', 'business_job' => '', 'email' => '', 'ph
 // Arriving from an example website's "Like this website?" button: /contact?example=01-01
 if ($liked) {
     $named = $liked['name'] !== 'Example ' . $liked['code'] ? " ({$liked['name']})" : '';
+    if ($shownAs) $old['business_job'] = $shownAs['job'];
     $old['message'] = "I like example website {$liked['code']}$named and would like something like it for my business.\n\n";
 }
 if ($from404) {

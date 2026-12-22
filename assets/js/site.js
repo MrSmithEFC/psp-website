@@ -471,7 +471,7 @@
     box.insertAdjacentElement('afterend', note);
     var hits = [], at = -1;
     function close() { box.hidden = true; input.setAttribute('aria-expanded', 'false'); at = -1; }
-    function pick(j) { input.value = j.n; close(); note.textContent = 'Thanks, that helps us suggest the right tools for you.'; }
+    function pick(j) { input.value = j.n; close(); note.textContent = 'Thanks, that helps us suggest the right tools for you.'; input.dispatchEvent(new CustomEvent('psp:job', { bubbles: true, detail: { name: j.n, cat: j.c } })); }
     function mark() {
       var items = box.querySelectorAll('.psp-jobpick__item');
       items.forEach(function (b, i) { b.classList.toggle('is-on', i === at); b.setAttribute('aria-selected', i === at ? 'true' : 'false'); });

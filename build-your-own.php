@@ -133,6 +133,7 @@ require_once __DIR__ . '/includes/job-types.php';   // "What do you do?" box (16
 if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(16));
 $errors = [];
 $old = ['name' => '', 'business' => '', 'business_job' => '', 'email' => '', 'phone' => '', 'site' => '', 'notes' => '', 'heard_about' => '', 'consent' => false];
+if ($shownAs) $old['business_job'] = $shownAs['job'];   // they already told us on the example website
 
 // The page's script sends the form in the background and shows the preview on the page.
 $wantsJson = str_contains((string)($_SERVER['HTTP_ACCEPT'] ?? ''), 'application/json');
@@ -293,10 +294,12 @@ page_hero('Build your own', 'See your project come together', 'Three simple step
 
 <section class="kit-section psp-navy" id="stage-1">
 <div class="kit-container">
-    <?php section_head('Step 1', 'Pick your website', 'Choose your type of business, then pick the example you like best. Prefer a design from another type of business? Choose it in the second box and we\'ll show it with yours. You can also press "Add to build my project" on any example website.'); ?>
+    <?php section_head('Step 1', 'Pick your website', 'Tell us what you do, then pick the example you like best. Prefer a design from another type of business? Choose it in the last box and we\'ll show it with yours. You can also press "Add to build my project" on any example website.'); ?>
     <div class="psp-build-pick">
-        <?php $mine = $shownAs['code'] ?? ($chosen ? substr($chosen['code'], 0, 2) : ''); ?>
-        <label class="kit-field__label" for="psp-build-cat">Your type of business</label>
+        <?php $mine = $shownAs['cat'] ?? ($chosen ? substr($chosen['code'], 0, 2) : ''); ?>
+        <label class="kit-field__label" for="psp-build-job">What do you do?</label>
+        <input class="kit-input" id="psp-build-job" maxlength="120" autocomplete="off" data-jobpick="/job-list" placeholder="Start typing, e.g. roofer, dog groomer" value="<?= e($shownAs['job'] ?? '') ?>">
+        <label class="kit-field__label psp-build-pick__second" for="psp-build-cat">Your type of business</label>
         <select class="kit-select" id="psp-build-cat">
             <option value="">Choose one</option>
             <?php foreach ($categories as $i => $c): ?>

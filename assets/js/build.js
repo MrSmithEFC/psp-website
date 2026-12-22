@@ -143,19 +143,36 @@
   sel.addEventListener('change', function () { renderGrid(sel.value); });
 
   /* The visitor's own type of business. Any design can be shown as it: the example websites swap their words and photos. */
-  function readAs() {
-    try { var v = JSON.parse(localStorage.getItem(AS) || 'null'); if (v && catName[v.c] && Date.now() - v.t < HOURS * 36e5) return v.c; } catch (e) {}
-    return '';
+  var jobBox = d.getElementById('psp-build-job'), formJob = d.getElementById('business_job');
+  var job = '', jobName = '';                        /* one job, e.g. 02-roofer: closer than its type of business */
+  function setJob(code, name) {
+    var before = jobName;
+    job = code && code.length > 2 ? code : '';
+    jobName = job ? name || job.charAt(3).toUpperCase() + job.slice(4).replace(/-/g, ' ') : '';
+    jobBox.value = jobName;
+    if (formJob && (!formJob.value || formJob.value === before)) formJob.value = jobName;
   }
-  function saveAs(c) { try { if (c) localStorage.setItem(AS, JSON.stringify({ c: c, t: Date.now() })); else localStorage.removeItem(AS); } catch (e) {} }
-  function other(code) { return mine.value && mine.value !== code.slice(0, 2) ? mine.value : ''; }   /* '' when it's the design's own category */
-  function withAs(url) { return url + (mine.value ? '?as=' + mine.value : ''); }
-  mine.addEventListener('change', function () {
-    saveAs(mine.value);
+  function readAs() {
+    try { var v = JSON.parse(localStorage.getItem(AS) || 'null'); if (v && /^\d\d(-[a-z0-9-]+)?$/.test(v.c) && catName[v.c.slice(0, 2)] && Date.now() - v.t < HOURS * 36e5) return v; } catch (e) {}
+    return null;
+  }
+  function saveAs(c) { try { if (c) localStorage.setItem(AS, JSON.stringify({ c: c, n: jobName, t: Date.now() })); else localStorage.removeItem(AS); } catch (e) {} }
+  function mineNow() { return job || mine.value; }
+  function other(code) { return job || (mine.value !== code.slice(0, 2) ? mine.value : ''); }   /* '' when it's the design's own category */
+  function withAs(url) { return url + (mineNow() ? '?as=' + mineNow() : ''); }
+  mine.addEventListener('change', function () { setJob(''); mineChanged(); });
+  jobBox.addEventListener('psp:job', function (ev) {
+    mine.value = ev.detail.cat;
+    setJob(ev.detail.cat + '-' + ev.detail.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), ev.detail.name);
+    mineChanged();
+  });
+  jobBox.addEventListener('input', function () { if (job && !jobBox.value) { setJob(''); mineChanged(); } });
+  function mineChanged() {
+    saveAs(mineNow());
     if (!current || !sel.value) sel.value = mine.value;      /* start with designs from their own category */
     renderGrid(sel.value);
     if (current) choose(current, false);
-  });
+  }
 
   /* ---------- step 2 + 3: show the choice ---------- */
   function choose(code, scroll) {
@@ -192,7 +209,7 @@
 
     d.getElementById('psp-build-example').value = code;
     d.getElementById('psp-build-formname').textContent = t.n;
-    var fc = d.getElementById('psp-build-formcat'); if (fc) fc.innerHTML = esc(catName[code.slice(0, 2)] || '') + (other(code) ? '<br>Shown as: ' + esc(catName[other(code)]) : '');
+    var fc = d.getElementById('psp-build-formcat'); if (fc) fc.innerHTML = esc(catName[code.slice(0, 2)] || '') + (other(code) ? '<br>Shown as: ' + esc(job ? jobName : catName[other(code)]) : '');
     d.getElementById('psp-build-as').value = other(code);
     d.getElementById('psp-build-formchoice').hidden = false;
 
@@ -274,10 +291,9 @@
   var m = location.search.match(/[?&]example=(\d\d-\d\d)/);
   var start = m ? m[1] : null;
   if (!start) { try { start = localStorage.getItem(KEY); } catch (e) {} }
-  var q = location.search.match(/[?&]as=(\d\d)\b/);
-  var as = q && catName[q[1]] ? q[1] : readAs();
-  if (q && as) saveAs(as);
-  if (as) mine.value = as;
+  var q = location.search.match(/[?&]as=(\d\d(?:-[a-z0-9-]+)?)(?=&|$)/);
+  var was = readAs(), as = q && catName[q[1].slice(0, 2)] ? { c: q[1], n: jobBox.value } : was;
+  if (as) { mine.value = as.c.slice(0, 2); setJob(as.c, as.n); saveAs(as.c); }
   if (start && byCode[start]) {
     if (!mine.value) mine.value = start.slice(0, 2);
     sel.value = start.slice(0, 2);
