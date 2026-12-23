@@ -3,6 +3,14 @@
 A short record written each time Mr Smith says "wrap up". Newest first.
 The live preview site is built from branch claude/project-thread-fymgae (PR 3), packaged with scripts/make-uploads.sh.
 
+## Wednesday 23 December 2026
+
+- No code changes today. Live version on the preview site is still 5ed5e22 (next CHANGES zip base).
+- Found while drafting the legal paperwork, not fixed yet: the website says enquiries are deleted after 12 months but the dashboard's setting is 2 years; the first-visit note (psp_first_touch) needs asking first; Google Fonts load from Google; FAQ and How it works say the summary email comes "every evening" (it only comes on days tokens are used); "You own what we build" and "built by our team" need matching to the final terms.
+- His decision: clients keep using their dashboard and add-ons for good, but can't sell them; design and code stay PSP's. The website wording must match once the solicitor has checked the terms.
+- The new business address stays off the website until the solicitor confirms it.
+- Still open: PR 3 and PR 16 wait for his go; the small examples finishing-touches zip is on his PC, no rush; his read-through of every page comes after the paperwork.
+
 ## Monday 21 to Tuesday 22 December 2026
 
 **On claude/project-thread-fymgae (PR 3, still waits for his go)**
