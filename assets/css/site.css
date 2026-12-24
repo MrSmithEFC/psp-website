@@ -2019,4 +2019,4 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 
 /* Dashboards tagline: lines break between its three short sentences, never inside one. */
 .psp-tagline span { display: inline-block; }
-@media (max-width: 600px) { .psp-tagline { font-size: clamp(20px, 6.2vw, 26px); } }
+@media (max-width: 600px) { .kit-h2.psp-tagline { font-size: clamp(19px, 6.2vw, 25px); } }
