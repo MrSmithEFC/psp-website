@@ -2,6 +2,8 @@
 
 The public website for paulsmithpublications.com: Websites, Software, Dashboards, the Package, How it works, About and Contact.
 
+The Dashboards page opens with the dashboards' own tagline, **You see it your way. We organise it. Your way.** (Mr Smith's words, 24 Dec 2026). It sits beside the main PSP headline and doesn't replace it.
+
 Plain PHP pages, one stylesheet, no database and no build step.
 
 ## What's where

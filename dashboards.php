@@ -3,6 +3,14 @@ $page = ['title' => 'Dashboards', 'description' => 'One login for everything you
 require __DIR__ . '/includes/header.php';
 page_hero('Dashboards', 'Everything you run, in one place', 'One login for everything you run. Replace separate subscriptions with one place that\'s yours.', 'real/dashboards.jpg');
 ?>
+<section class="kit-intro">
+    <div class="kit-container kit-intro__inner">
+        <h2 class="kit-h2 psp-tagline"><span>You see it your way.</span> <span>We organise it.</span> <span>Your way.</span></h2>
+        <?= wave() ?>
+        <p class="kit-intro__text">Everyone sees things differently. PSP builds dashboards that allow you to organise everything how you see it. Then we just organise it for you.</p>
+    </div>
+</section>
+
 <section class="kit-section">
 <div class="kit-container">
     <div class="kit-split">
