@@ -101,6 +101,32 @@ function psp_price_items(): array {
     return $items = $copy;
 }
 
+/**
+ * The token packs in pounds, as set in the "Token packs" box on Mr Smith's own dashboard (his yes, 25 Dec 2026).
+ * They travel in the same feed as the prices. $own = the packs in config.php, used until the feed carries some.
+ * This only reads the kept copy, so no page waits for it; /prices and /estimate refresh that copy first.
+ */
+function psp_token_packs(array $own): array {
+    $dir = build_data_dir();
+    $d = $dir && is_file($dir . '/price-list.json') ? json_decode((string)@file_get_contents($dir . '/price-list.json'), true) : null;
+    $rows = [];
+    foreach (is_array($d['packs'] ?? null) ? $d['packs'] : [] as $p) {
+        $n = $p['tokens'] ?? null; $price = $p['price'] ?? null;
+        if (is_int($n) && $n > 0 && $n <= 10000 && is_numeric($price) && $price > 0 && $price <= 100000) $rows[$n] = (float)$price;
+    }
+    if (!$rows) return $own;
+    ksort($rows);
+    $gbp = fn(float $v): string => '£' . number_format($v, floor($v) == $v ? 0 : 2);
+    $best = min(array_map(fn($n) => $rows[$n] / $n, array_keys($rows)));
+    $out = [];
+    foreach ($rows as $n => $price) {
+        $each = $price / $n;
+        $out[] = ['tokens' => $n, 'price' => $gbp($price),
+            'each' => $n === 1 ? null : $gbp(round($each, 2)) . ' each' . (count($rows) > 1 && $each <= $best ? ', best value' : '')];
+    }
+    return $out;
+}
+
 /** One item by its key, or null. */
 function psp_price(string $key): ?array {
     foreach (psp_price_items() as $it) {

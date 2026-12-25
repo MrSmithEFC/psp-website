@@ -8,11 +8,13 @@ $page = [
 require __DIR__ . '/includes/header.php';
 page_hero('Token estimator', 'What might my project cost?', 'A few quick questions give you a rough guide. Your free consultation and written plan give you the real figure.', 'package.jpg');
 require_once __DIR__ . '/includes/price-list.php';
+psp_price_items();   // refreshes the kept copy when it is an hour old
+$config['token_packs'] = psp_token_packs($config['token_packs']);
 $est = psp_price_estimator($config['estimator']);   // numbers from the master price list on Mr Smith's dashboard
 $addons = psp_price_groups()['Dashboard add-ons'] ?? [];
 usort($addons, fn($a, $b) => strcasecmp($a['name'], $b['name']));
 $picks = ($config['addon_picks'] ?? []) + ['percent' => 10, 'min' => 3];
-$packs = array_map(fn($p) => ['tokens' => (int)$p['tokens'], 'price' => (int)preg_replace('/\D/', '', $p['price'])], $config['token_packs']);
+$packs = array_map(fn($p) => ['tokens' => (int)$p['tokens'], 'price' => (float)preg_replace('/[^\d.]/', '', $p['price'])], $config['token_packs']);
 
 /** One question: radio buttons (pick one) or checkboxes (pick any). */
 $question = function (string $key, string $type, bool $first = true) use ($est) { ?>

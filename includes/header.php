@@ -1,6 +1,8 @@
 <?php
 /** @var array $page  ['title' => ..., 'description' => ..., 'nav' => ...] */
 $config = require __DIR__ . '/config.php';
+require_once __DIR__ . '/price-list.php';
+$config['token_packs'] = psp_token_packs($config['token_packs']);   // set in the dashboard's "Token packs" box
 require_once __DIR__ . '/parts.php';
 require_once __DIR__ . '/menu.php';
 require_once __DIR__ . '/seo.php';

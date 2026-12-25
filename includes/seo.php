@@ -43,7 +43,7 @@ function psp_org_schema(array $config): array {
     $offers = array_map(fn($p) => [
         '@type' => 'Offer',
         'name' => $p['tokens'] . ' token' . ($p['tokens'] > 1 ? 's' : '') . ' (' . ($p['tokens'] * 30 >= 60 ? ($p['tokens'] / 2) . ' hours' : '30 minutes') . ' of work)',
-        'price' => (string)(int)preg_replace('/\D/', '', $p['price']),
+        'price' => (string)(float)preg_replace('/[^\d.]/', '', $p['price']),
         'priceCurrency' => 'GBP',
     ], $config['token_packs']);
     $org = [
