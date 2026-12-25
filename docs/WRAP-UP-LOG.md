@@ -3,6 +3,13 @@
 A short record written each time Mr Smith says "wrap up". Newest first.
 The live preview site is built from branch claude/project-thread-fymgae (PR 3), packaged with scripts/make-uploads.sh.
 
+## Thursday 24 December 2026
+
+- Built, not uploaded: PR 17 (branch claude/project-thread-ekehhe, 2f53b01, into claude/project-thread-fymgae): the dashboard tagline "You see it your way. We organise it. Your way." and his longer message on the Dashboards page. It goes in the next website zip. Preview site is still 5ed5e22 (next CHANGES zip base).
+- His decision: PSP hosts every client dashboard and the code is never handed over. Ownership wording to change before launch: footer "You own what we build", dashboards, index, prices, software, savings and about pages, tools.js, seo.php, llms.php, and faq-data.php ("Who owns", "What if I want to move on?", "Where will my website live?").
+- Suggested replacement, waiting for his OK: "Yours to use forever. No monthly software subscriptions." with the hosting cost said close by.
+- Still open: PR 3, PR 16 and PR 17; the small examples finishing-touches zip; his read-through of every page.
+
 ## Wednesday 23 December 2026
 
 - No code changes today. Live version on the preview site is still 5ed5e22 (next CHANGES zip base).
