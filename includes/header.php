@@ -35,7 +35,9 @@ $v = fn(string $file) => (string)@filemtime(dirname(__DIR__) . $file);
     <script src="/assets/js/site.js?v=<?= $v('/assets/js/site.js') ?>" defer></script>
 <?php foreach ($page['scripts'] ?? [] as $js): ?>
     <script src="<?= e($js) ?>?v=<?= $v($js) ?>" defer></script>
-<?php endforeach; ?>
+<?php endforeach; if (!empty($config['visitor_counter'])): ?>
+    <script src="<?= e($config['visitor_counter']) ?>" data-psp-site="" defer></script>
+<?php endif; ?>
 </head>
 <body class="kit-page" data-email="<?= e($config['email']) ?>">
 <div id="top"></div>

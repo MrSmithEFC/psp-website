@@ -27,6 +27,9 @@ return [
     'budgets'        => ['Under £500', '£500 to £2,000', '£2,000 to £5,000', 'Over £5,000', 'Not sure yet'],
     'services'       => ['Websites', 'Software', 'Dashboards', 'Not sure yet'],
     'heard_about'    => ['LinkedIn', 'Instagram', 'Facebook', 'Google', 'Recommendation', 'Other'],
+    // ---- Visitor Counter (Mr Smith 25 Dec 2026): counts visits, time on each page and the Build your own steps, on his own
+    // dashboard. No cookies, daily totals only. Counts nothing until this website is added there. '' switches it off.
+    'visitor_counter' => 'https://studio.paulsmithpublications.com/psp-visits.js',
     // ---- PSP's ONE master price list (2026-12-14): lives in the Price list on Mr Smith's own dashboard.
     // The estimator and the /prices page read it from this address (checked about once an hour) and keep
     // their last copy if it can't be reached. includes/price-list-snapshot.json is the copy of last resort.
