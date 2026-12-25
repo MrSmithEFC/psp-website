@@ -53,6 +53,6 @@ Daily counts are kept in `psp-website-data/` beside it (created automatically, n
 
 Visits, time on each page and the Build your own steps are counted on Mr Smith's own dashboard (Visitor Counter add-on):
 no cookies, daily totals only. The line of code is in `includes/header.php`, the address in `config.php` (`visitor_counter`,
-empty = off). Nothing is counted until `paulsmithpublications.com` is added there under Websites counted; that covers the
-preview address too. Steps are sent by `step()` in `assets/js/build.js`. The words and the "Don't count my visits" button
+empty = off). Nothing is counted until `preview.paulsmithpublications.com` is added there under Websites counted. At launch,
+change that address there to `paulsmithpublications.com`: the figures carry on. Steps are sent by `step()` in `assets/js/build.js`. The words and the "Don't count my visits" button
 are on `/privacy`. The 250 example websites have their own files and aren't counted.
