@@ -19,6 +19,9 @@
   var grid = d.getElementById('psp-build-grid');
   var current = null;
 
+  /* For the Visitor Counter: how many people take each step (totals only, never what they typed) */
+  function step(order, name) { (window.pspSteps = window.pspSteps || []).push([order, name]); }
+
   /* ---------- colour helpers ---------- */
   function rgb(hex) { var n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
   function lum(hex) {
@@ -136,7 +139,7 @@
           '</div>' +
         '</div>';
       applyVars(card.querySelector('.psp-build-mini'), themeVars(t));
-      card.querySelector('.psp-build-choose').addEventListener('click', function () { choose(t.c, true); });
+      card.querySelector('.psp-build-choose').addEventListener('click', function () { choose(t.c, true); step(1, 'Picked a design'); });
       grid.appendChild(card);
     });
   }
@@ -240,6 +243,7 @@
     d.getElementById('psp-tdash-logo').textContent = p.business_name || 'Your Business';
     show('psp-build-preview', true);
   }
+  if (form) form.addEventListener('input', function () { step(2, 'Started the form'); }, { once: true });
   if (form && window.fetch && window.FormData) {
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
@@ -259,6 +263,7 @@
             form.scrollIntoView({ behavior: 'smooth', block: 'start' });
             return;
           }
+          step(3, 'Sent their details');
           // Request is safely with us. Now ask for the instant taster (a second, separate request).
           message('<p class="kit-info__title">Thank you</p><p>Your project is now under review. We\'ve emailed you a copy.</p>');
           if (!res.preview_token) { show('psp-build-full', true); return; }
@@ -270,6 +275,7 @@
             .then(function (p) {
               if (p && p.preview) {
                 renderPreview(p.preview);
+                step(4, 'Saw their preview');
                 message('<p class="kit-info__title">Thank you</p><p>Here is a quick taster of your home page. Your project is now under review.</p>');
               }
             })
@@ -299,6 +305,7 @@
     sel.value = start.slice(0, 2);
     renderGrid(sel.value);
     choose(start, false);
+    if (m) step(1, 'Picked a design');   /* pressed "Add to build my project" on an example website */
     if (m && !location.hash) setTimeout(function () { d.getElementById('stage-2').scrollIntoView({ block: 'start' }); }, 50);
   } else if (sel.value || mine.value) {
     if (!sel.value) sel.value = mine.value;
