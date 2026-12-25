@@ -3,6 +3,14 @@
 A short record written each time Mr Smith says "wrap up". Newest first.
 The live preview site is built from branch claude/project-thread-fymgae (PR 3), packaged with scripts/make-uploads.sh.
 
+## Friday 25 December 2026
+
+- Uploaded 10:01 (9fcad33): the Visitor Counter line, Build your own steps, "Counting visits" on the privacy page (PR 18), and the dashboard tagline on the Dashboards page (PR 17). Both merged into claude/project-thread-fymgae. Next CHANGES zip base = 9fcad33. Counting confirmed 10:06.
+- Built, not uploaded: PR 19 (0a83d73, into claude/project-thread-fymgae): token pack prices are read from his dashboard's price list, keeping the last ones read. Goes in the next website zip.
+- Settled: enquiries are kept 12 months. His dashboard is now set to 1 year, matching the privacy page.
+- At launch, change the preview address in the Visitor Counter (change it, don't add a second), dashboard Settings > Leads, Reviews and Stripe.
+- Still open: PR 3, PR 16 and PR 19; the ownership wording listed under 24 December; the small examples finishing-touches zip; his read-through of every page.
+
 ## Thursday 24 December 2026
 
 - Built, not uploaded: PR 17 (branch claude/project-thread-ekehhe, 2f53b01, into claude/project-thread-fymgae): the dashboard tagline "You see it your way. We organise it. Your way." and his longer message on the Dashboards page. It goes in the next website zip. Preview site is still 5ed5e22 (next CHANGES zip base).
