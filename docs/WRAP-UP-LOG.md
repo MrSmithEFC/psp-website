@@ -3,6 +3,11 @@
 A short record written each time Mr Smith says "wrap up". Newest first.
 The live preview site is built from branch claude/project-thread-fymgae (PR 3), packaged with scripts/make-uploads.sh.
 
+## Saturday 26 December 2026
+
+- Uploaded 14:35 (57fa6ea), confirmed by Mr Smith: phones no longer bounce while scrolling and the Contact page fits the screen (PR 20), and token pack prices are read from his dashboard's price list (PR 19). Both merged into claude/project-thread-fymgae. Next CHANGES zip base = 57fa6ea.
+- Still open: PR 3 and PR 16; the ownership wording listed under 24 December; the small examples finishing-touches zip; his read-through of every page.
+
 ## Friday 25 December 2026
 
 - Uploaded 10:01 (9fcad33): the Visitor Counter line, Build your own steps, "Counting visits" on the privacy page (PR 18), and the dashboard tagline on the Dashboards page (PR 17). Both merged into claude/project-thread-fymgae. Next CHANGES zip base = 9fcad33. Counting confirmed 10:06.
