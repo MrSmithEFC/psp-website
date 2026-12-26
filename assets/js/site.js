@@ -142,6 +142,12 @@
       var p = Math.min(1, (t - start) / dur), eased = 1 - Math.pow(1 - p, 3);
       el.textContent = fmt(target * eased, prefix);
       if (p < 1) requestAnimationFrame(step);
+      else { el.style.minWidth = ''; el.style.textAlign = ''; }
+    }
+    // Keep the finished number's space while counting, so the lines around it never re-wrap and jolt the page
+    if (el.classList.contains('kit-price__amount')) {
+      el.style.minWidth = Math.ceil(el.getBoundingClientRect().width) + 'px';
+      el.style.textAlign = 'right';
     }
     el.textContent = fmt(0, prefix);
     requestAnimationFrame(step);
