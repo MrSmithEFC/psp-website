@@ -1,0 +1,12 @@
+/* The turning billboard: tall slats that rotate together to change the whole picture */
+.wow-billboard { height: min(80vh, 720px); min-height: 420px; overflow: hidden; background: #0d0f13; }
+.bb-slats { position: absolute; inset: 0; display: flex; perspective: 1700px; }
+.bb-slat { position: relative; flex: none; height: 100%; transform-style: preserve-3d; transition: transform .95s cubic-bezier(.6,.02,.3,1); }
+.bb-slat i { position: absolute; inset: 0; background-repeat: no-repeat; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.bb-slat i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,.12), transparent 6%, transparent 92%, rgba(0,0,0,.34)); }
+.bb-panel { position: absolute; z-index: 2; left: 0; bottom: 0; width: min(560px, 100%); background: var(--w-brand); color: var(--w-on-brand); padding: clamp(20px, 3.4vw, 40px); }
+.bb-panel h2 { font: 600 clamp(2rem, 4.8vw, 3.4rem)/1.03 var(--w-head); margin: 0 0 .3em; text-wrap: balance; }
+.bb-panel p { margin: 0; min-height: 3.2em; }
+.bb-panel p b { display: block; }
+.wow[data-wow="billboard"] > .wow-head { display: none; }
+.is-calm .bb-slats { transition: opacity .3s; }

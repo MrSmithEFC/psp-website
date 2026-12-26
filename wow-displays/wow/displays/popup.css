@@ -1,0 +1,7 @@
+/* The pop-up book: turn a page and its scenery folds up out of the paper */
+.wow-popup { height: clamp(420px, 56vw, 720px); overflow: hidden; background: radial-gradient(60% 50% at 50% 62%, color-mix(in srgb, var(--w-panel) 60%, #fff), var(--w-panel) 60%, color-mix(in srgb, var(--w-panel) 88%, #000)); cursor: grab; }
+.is-dark .wow-popup { background: radial-gradient(60% 50% at 50% 62%, color-mix(in srgb, var(--w-panel) 80%, #fff), var(--w-bg)); }
+.wow-popup:active { cursor: grabbing; }
+.wow-popup canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pu-say { max-width: 640px; margin: 0 auto; padding: 22px 20px 0; text-align: center; min-height: 8.4em; }
+.pu-say b { display: block; font: 600 clamp(1.4rem, 2.8vw, 2rem)/1.15 var(--w-head); color: var(--w-title); margin-bottom: .25em; }

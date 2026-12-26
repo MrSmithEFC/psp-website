@@ -1,0 +1,8 @@
+/* Letters you can throw */
+.wow-bounce { height: min(72vh, 640px); min-height: 400px; overflow: hidden; background: var(--w-panel); cursor: grab; }
+.wow-bounce:active { cursor: grabbing; }
+.bo-ball { position: absolute; left: 0; top: 0; border-radius: 50%; display: grid; place-items: center; font-family: var(--w-head); font-weight: 700; line-height: 1; will-change: transform; }
+.bo-text { position: absolute; left: 0; right: 0; top: 0; text-align: center; padding: clamp(18px, 4vw, 44px) 20px 0; pointer-events: none; z-index: 2; }
+.bo-text h2 { font: 600 clamp(1.8rem, 4.4vw, 3rem)/1.08 var(--w-head); margin: 0 0 .3em; color: var(--w-ink); }
+.bo-text p { margin: 0 auto; max-width: 46ch; }
+.wow[data-wow="bounce"] > .wow-head { display: none; }

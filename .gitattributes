@@ -3,3 +3,6 @@ README.md export-ignore
 router.php export-ignore
 scripts export-ignore
 .gitattributes export-ignore
+
+# The wow displays collection is still being reviewed: keep it out of the upload zips until Mr Smith says it is ready.
+wow-displays export-ignore
