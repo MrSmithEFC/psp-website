@@ -1,5 +1,7 @@
 <?php
 $config = require __DIR__ . '/includes/config.php';
+require_once __DIR__ . '/includes/price-list.php';
+$config['token_packs'] = psp_token_packs($config['token_packs']);
 $faq = require __DIR__ . '/includes/faq-data.php';
 $qa = [];
 foreach ($faq as $items) foreach ($items as [$q, $a]) {

@@ -1,6 +1,6 @@
 <?php
 // PRICES IN TOKENS (2026-12-14). Every number on this page comes from the master price list on Mr Smith's
-// own dashboard (includes/price-list.php), so change prices THERE. Token packs come from config.php.
+// own dashboard (includes/price-list.php), so change prices THERE. Token packs too (config.php only until then).
 $page = [
     'title' => 'Prices',
     'description' => 'What websites, software, dashboards, add-ons and hosting cost in PSP tokens, and what tokens cost.',
@@ -8,6 +8,8 @@ $page = [
 ];
 require __DIR__ . '/includes/header.php';
 require_once __DIR__ . '/includes/price-list.php';
+psp_price_items();   // refreshes the kept copy when it is an hour old
+$config['token_packs'] = psp_token_packs($config['token_packs']);
 page_hero('Prices', 'Every price, in tokens', 'One token is 30 minutes of work. You buy tokens in packs, and the bigger the pack, the less each token costs.', 'package.jpg');
 $groups = psp_price_groups();
 $addOns = $groups['Dashboard add-ons'] ?? [];

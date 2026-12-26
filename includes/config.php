@@ -38,6 +38,8 @@ return [
     // "What do you do?" job list on the forms (Mr Smith 16 Dec 2026): read from his dashboard the same way as the
     // prices (copy kept for an hour; includes/job-types-snapshot.json if it can't be reached). '' = snapshot only.
     'job_types_feed_url' => 'https://studio.paulsmithpublications.com/job-types/feed.json',
+    // Token packs: set in the "Token packs" box on his dashboard (Services & prices) and read with the price list.
+    // These are only used until the dashboard has sent some.
     'token_packs'    => [
         ['tokens' => 1,  'price' => '£50',    'each' => null],
         ['tokens' => 10, 'price' => '£400',   'each' => '£40 each'],

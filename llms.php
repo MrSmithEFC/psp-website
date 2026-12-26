@@ -2,6 +2,8 @@
 // Served as /llms.txt: a plain summary of the business for AI tools (GEO).
 // Built from config.php and the FAQ, so it stays in step with the site.
 $config = require __DIR__ . '/includes/config.php';
+require_once __DIR__ . '/includes/price-list.php';
+$config['token_packs'] = psp_token_packs($config['token_packs']);
 require_once __DIR__ . '/includes/parts.php';
 require_once __DIR__ . '/includes/seo.php';
 header('Content-Type: text/plain; charset=utf-8');
