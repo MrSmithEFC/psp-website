@@ -3,6 +3,12 @@
 A short record written each time Mr Smith says "wrap up". Newest first.
 The live preview site is built from branch claude/project-thread-fymgae (PR 3), packaged with scripts/make-uploads.sh.
 
+## Sunday 27 December 2026
+
+- No code changes today. The preview site is still 57fa6ea, which is the next CHANGES zip base.
+- The website's enquiries now sit in a Leads page of their own on his dashboard, just above Contacts. The dashboard also has a Website link that opens the address in its Settings > Leads: change that at launch, along with the places listed under 25 December.
+- Still open: PR 3 and PR 16; the ownership wording listed under 24 December; the small examples finishing-touches zip; his read-through of every page.
+
 ## Saturday 26 December 2026
 
 - Uploaded 14:35 (57fa6ea), confirmed by Mr Smith: phones no longer bounce while scrolling and the Contact page fits the screen (PR 20), and token pack prices are read from his dashboard's price list (PR 19). Both merged into claude/project-thread-fymgae. Next CHANGES zip base = 57fa6ea.
