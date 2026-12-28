@@ -34,6 +34,13 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-checks { border: 0; margin: 0; padding: 0; min-width: 0; }
 .psp-checks legend { padding: 0; margin-bottom: 8px; }
 .psp-checks__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; }
+/* "How did you hear about us?": one tap. The chosen one is filled in, with a dot in its circle and bold words, so it never depends on colour */
+.psp-heard__opt { font-weight: 400; }
+.psp-heard__row { display: flex; flex-wrap: wrap; gap: 10px; }
+.psp-heard__pick { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 8px 16px; border: 1px solid currentColor; border-radius: 999px; font-size: 17px; cursor: pointer; }
+.psp-heard__pick input { width: 18px; height: 18px; margin: 0; accent-color: var(--kit-main); }
+.psp-heard__pick:focus-within { outline: 3px solid rgba(243, 238, 220, .75); outline-offset: 2px; }
+.psp-heard__pick:has(input:checked) { background: var(--kit-page-bg); color: var(--kit-text); font-weight: 700; }
 .kit-info--error { border-left-color: var(--kit-error); }
 .kit-info--error .kit-info__title { color: var(--kit-error); }
 .kit-info ul { margin: 0; padding-left: 1.2em; }

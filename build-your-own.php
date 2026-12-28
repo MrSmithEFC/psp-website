@@ -147,7 +147,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'phone'    => trim((string)($_POST['phone'] ?? '')),
         'site'     => trim((string)($_POST['site'] ?? '')),
         'notes'    => trim((string)($_POST['notes'] ?? '')),
-        'heard_about' => (string)($_POST['heard_about'] ?? ''),
+        'heard_about' => heard_about_from_post($config['heard_about']),
         'consent'  => ($_POST['consent'] ?? '') === 'yes',
     ];
     // Be forgiving with the address: "www.mybusiness,co.uk " (comma for a dot, spaces) and no https:// are all fine
@@ -209,8 +209,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'Notes'           => $old['notes'] ?: '-',
                 'Instant taster' => $previewToken ? 'Being made now. If it works, a second email "Build your own taster" follows within a minute with the details.' : 'Not made (no API key yet, daily limit reached, or JavaScript off)',
             ];
-            $source = lead_source_from_post($config['heard_about']);   // where they first came from
-            $rows += lead_source_rows($source);
+            $rows += heard_about_rows($config['heard_about'], $old['heard_about']);
             $text = "New \"Build your own\" request from the website\n\n";
             foreach ($rows as $k => $v) $text .= "$k: $v\n";
             $html = email_html(
@@ -232,7 +231,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'example' => $chosen['code'], 'example_label' => example_label_as($chosen, $shownAs),
                 'example_url' => ($chosen['url'] ?? '') !== '' ? $chosen['url'] . ($shownAs ? '?as=' . $shownAs['code'] : '') : '',
                 'consents' => dashboard_lead_consents($consentText, $old['consent'], gmdate('c'), (string)($_SERVER['REMOTE_ADDR'] ?? ''), $consentVersion),
-            ] + $source);
+                'heard_about' => $old['heard_about'],
+            ]);
             if ($previewToken) $_SESSION['build_preview_job']['lead_id'] = $leadId;
 
             if ($sent) {
@@ -423,7 +423,6 @@ page_hero('Build your own', 'See your project come together', 'Three simple step
                 <input type="hidden" name="as" id="psp-build-as" value="<?= e($shownAs['code'] ?? '') ?>">
                 <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
                 <input type="hidden" name="t" value="<?= time() ?>">
-                <?php lead_source_fields(); ?>
                 <div class="psp-hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
                 <div class="kit-field">
                     <label class="kit-field__label" for="site">Your current website <span class="kit-req" aria-hidden="true">*</span></label>
@@ -451,15 +450,7 @@ page_hero('Build your own', 'See your project come together', 'Three simple step
                         <input class="kit-input" id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" value="<?= e($old['phone']) ?>">
                     </div>
                 </div>
-                <div class="kit-field">
-                    <label class="kit-field__label" for="heard_about">How did you hear about us?</label>
-                    <select class="kit-select" id="heard_about" name="heard_about">
-                        <option value="">Choose one (optional)</option>
-                        <?php foreach ($config['heard_about'] as $hv): ?>
-                        <option<?= $old['heard_about'] === $hv ? ' selected' : '' ?>><?= e($hv) ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
+                <?php heard_about_field($config['heard_about'], $old['heard_about']); ?>
                 <div class="kit-field">
                     <label class="kit-field__label" for="notes">Anything else we should know?</label>
                     <textarea class="kit-textarea" id="notes" name="notes" maxlength="3000"><?= e($old['notes']) ?></textarea>

@@ -1,91 +1,27 @@
 <?php
 /**
- * Where an enquiry first came from ("first touch").
- * site.js notes the visitor's first landing page for this visit (ad tags such as
- * ?utm_source=linkedin, the site they came from, and whether an ad click ID was present)
- * in sessionStorage, and copies it into the hidden ft_* fields of any form that calls
- * lead_source_fields(). Nothing is kept once the tab is closed.
- *
- * Field names match the dashboard leads API (source, medium, campaign, term, content,
- * referrer, landing_page, first_seen_at, ad_click, heard_about, channel).
+ * How somebody heard about us: only their own answer on the form (Mr Smith, 28 Dec 2026).
+ * Where visitors come from (Instagram, X, Google...) is counted as daily totals by the Visitor Counter on his dashboard.
+ * Nothing about it is kept in the visitor's browser or sent with their enquiry: that would need their permission first.
+ * heard_about is a field of the dashboard's leads API.
  */
 
-const LEAD_SOURCE_FIELDS = ['source', 'medium', 'campaign', 'term', 'content', 'referrer', 'landing_page', 'first_seen_at', 'ad_click'];
-
-/** Hidden fields for a form; site.js fills them in. */
-function lead_source_fields(): void {
-    echo '<div class="psp-ft" data-psp-ft hidden>';
-    foreach (LEAD_SOURCE_FIELDS as $f) echo '<input type="hidden" name="ft_' . $f . '" value="">';
-    echo '</div>';
+/** The question: one tap, always optional. */
+function heard_about_field(array $options, string $chosen): void {
+    echo '<fieldset class="kit-field psp-checks psp-heard"><legend class="kit-field__label">How did you hear about us? <span class="psp-heard__opt">(optional)</span></legend><div class="psp-heard__row">';
+    foreach ($options as $value => $label) {
+        echo '<label class="psp-heard__pick"><input type="radio" name="heard_about" value="' . e($value) . '"' . ($chosen === $value ? ' checked' : '') . '> <span>' . e($label) . '</span></label>';
+    }
+    echo '</div></fieldset>';
 }
 
-/** Read and tidy the posted fields (plus the "How did you hear about us?" answer). */
-function lead_source_from_post(array $heardOptions): array {
-    $clean = function ($v, int $max): string {
-        $v = trim(str_replace(["\r", "\n", "\t"], ' ', (string)$v));
-        return mb_substr($v, 0, $max);
-    };
-    $out = [];
-    foreach (LEAD_SOURCE_FIELDS as $f) {
-        $out[$f] = $clean($_POST['ft_' . $f] ?? '', $f === 'referrer' || $f === 'landing_page' ? 300 : 120);
-    }
-    $out['source'] = strtolower($out['source']);
-    $out['medium'] = strtolower($out['medium']);
-    if (!preg_match('/^(google|microsoft|meta|linkedin|tiktok)?$/', $out['ad_click'])) $out['ad_click'] = '';
-    if ($out['referrer'] !== '' && !preg_match('#^https?://#i', $out['referrer'])) $out['referrer'] = '';
-    $heard = (string)($_POST['heard_about'] ?? '');
-    $out['heard_about'] = in_array($heard, $heardOptions, true) ? $heard : '';
-    $out['channel'] = lead_channel($out);
-    return $out;
+/** Their answer, or '' when it's blank or not one of ours. */
+function heard_about_from_post(array $options): string {
+    $heard = $_POST['heard_about'] ?? '';
+    return is_string($heard) && isset($options[$heard]) ? $heard : '';
 }
 
-/** One plain label for reports, e.g. "LinkedIn (ad)", "Google (search)", "Direct". */
-function lead_channel(array $s): string {
-    $names = ['linkedin' => 'LinkedIn', 'instagram' => 'Instagram', 'facebook' => 'Facebook', 'fb' => 'Facebook',
-        'meta' => 'Facebook', 'google' => 'Google', 'bing' => 'Bing', 'microsoft' => 'Bing', 'tiktok' => 'TikTok',
-        'x' => 'X (Twitter)', 'twitter' => 'X (Twitter)', 'youtube' => 'YouTube', 'pinterest' => 'Pinterest',
-        'newsletter' => 'Email', 'email' => 'Email', 'yell' => 'Yell', 'nextdoor' => 'Nextdoor'];
-    $paid = preg_match('/^(cpc|ppc|paid|paid[_ -]?social|ad|ads|display|sponsored)$/', $s['medium']) || $s['ad_click'] !== '';
-
-    if ($s['source'] !== '') {
-        $name = $names[$s['source']] ?? ucfirst($s['source']);
-        if ($s['medium'] === 'email') return $name === 'Email' ? 'Email' : "$name (email)";
-        return $name . ($paid ? ' (ad)' : '');
-    }
-    if ($s['ad_click'] !== '') {
-        return ['google' => 'Google', 'microsoft' => 'Bing', 'meta' => 'Facebook', 'linkedin' => 'LinkedIn', 'tiktok' => 'TikTok'][$s['ad_click']] . ' (ad)';
-    }
-    if ($s['referrer'] !== '') {
-        $host = strtolower((string)parse_url($s['referrer'], PHP_URL_HOST));
-        $host = preg_replace('/^(www|m|l|lm|mobile)\./', '', $host);
-        $map = ['google.' => 'Google (search)', 'bing.com' => 'Bing (search)', 'duckduckgo.com' => 'DuckDuckGo (search)',
-            'yahoo.' => 'Yahoo (search)', 'ecosia.org' => 'Ecosia (search)', 'linkedin.com' => 'LinkedIn', 'lnkd.in' => 'LinkedIn',
-            'instagram.com' => 'Instagram', 'facebook.com' => 'Facebook', 'fb.com' => 'Facebook', 't.co' => 'X (Twitter)',
-            'x.com' => 'X (Twitter)', 'twitter.com' => 'X (Twitter)', 'youtube.com' => 'YouTube', 'tiktok.com' => 'TikTok',
-            'pinterest.' => 'Pinterest', 'chatgpt.com' => 'ChatGPT', 'claude.ai' => 'Claude', 'perplexity.ai' => 'Perplexity'];
-        foreach ($map as $needle => $label) {
-            if (str_starts_with($host, $needle) || str_contains($host, '.' . $needle) || $host === rtrim($needle, '.')) return $label;
-        }
-        return 'Website: ' . $host;
-    }
-    if ($s['first_seen_at'] !== '') return 'Direct (typed in or bookmark)';
-    return 'Not known';
-}
-
-/** Rows for the enquiry email. */
-function lead_source_rows(array $s): array {
-    $rows = ['Came from' => $s['channel']];
-    if ($s['heard_about'] !== '') $rows['They said they heard via'] = $s['heard_about'];
-    if ($s['campaign'] !== '') $rows['Campaign'] = $s['campaign'];
-    $tags = array_filter(['source' => $s['source'], 'medium' => $s['medium'], 'term' => $s['term'], 'content' => $s['content']]);
-    if ($tags) $rows['Ad tags'] = implode(', ', array_map(fn($k, $v) => "$k=$v", array_keys($tags), $tags));
-    if ($s['referrer'] !== '') $rows['Referring page'] = $s['referrer'];
-    if ($s['landing_page'] !== '') $rows['First page seen'] = $s['landing_page'];
-    if ($s['first_seen_at'] !== '') {
-        try {
-            $d = (new DateTime($s['first_seen_at']))->setTimezone(new DateTimeZone('Europe/London'));
-            $rows['First visit'] = $d->format('j M Y, H:i');
-        } catch (Exception $e) { /* leave it out */ }
-    }
-    return $rows;
+/** Row for the enquiry email. */
+function heard_about_rows(array $options, string $heard): array {
+    return ['Heard about us from' => $options[$heard] ?? 'They didn\'t say'];
 }

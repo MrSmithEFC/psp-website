@@ -57,4 +57,8 @@ Visits, time on each page and the Build your own steps are counted on Mr Smith's
 no cookies, daily totals only. The line of code is in `includes/header.php`, the address in `config.php` (`visitor_counter`,
 empty = off). Nothing is counted until `preview.paulsmithpublications.com` is added there under Websites counted. At launch,
 change that address there to `paulsmithpublications.com`: the figures carry on. Steps are sent by `step()` in `assets/js/build.js`. The words and the "Don't count my visits" button
-are on `/privacy`. The 250 example websites have their own files and aren't counted.
+are on `/privacy`. Since 28 Dec 2026 the
+counter also adds up how many visitors from each place send an enquiry (steps named "Sent ...": the contact page's thank-you, and Build
+your own). The website itself keeps and sends nothing about where somebody came from, only their own answer to "How did you hear about
+us?" (`includes/lead-source.php`). Don't add referrer, UTM or advert details to an enquiry: that needs the visitor's permission first.
+The 250 example websites have their own files and aren't counted.

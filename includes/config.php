@@ -26,7 +26,9 @@ return [
     'buy_tokens_url' => '/contact',
     'budgets'        => ['Under £500', '£500 to £2,000', '£2,000 to £5,000', 'Over £5,000', 'Not sure yet'],
     'services'       => ['Websites', 'Software', 'Dashboards', 'Not sure yet'],
-    'heard_about'    => ['LinkedIn', 'Instagram', 'Facebook', 'Google', 'Recommendation', 'Other'],
+    // "How did you hear about us?": answer sent to the dashboard (it knows these words: ContactOrigins::HEARD) => words on the button
+    'heard_about'    => ['Instagram' => 'Instagram', 'X (Twitter)' => 'X (Twitter)', 'Google' => 'Google', 'Facebook' => 'Facebook',
+        'LinkedIn' => 'LinkedIn', 'Recommendation' => 'A friend or someone I know', 'Other' => 'Somewhere else'],
     // ---- Visitor Counter (Mr Smith 25 Dec 2026): counts visits, time on each page and the Build your own steps, on his own
     // dashboard. No cookies, daily totals only. Counts nothing until this website is added there. '' switches it off.
     'visitor_counter' => 'https://studio.paulsmithpublications.com/psp-visits.js',

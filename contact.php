@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'phone'    => trim((string)($_POST['phone'] ?? '')),
         'services' => array_values(array_intersect((array)($_POST['services'] ?? []), $config['services'])),
         'budget'   => (string)($_POST['budget'] ?? ''),
-        'heard_about' => (string)($_POST['heard_about'] ?? ''),
+        'heard_about' => heard_about_from_post($config['heard_about']),
         'message'  => trim((string)($_POST['message'] ?? '')),
     ];
 
@@ -81,8 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ];
             if ($liked) $rows['Example liked'] = example_label_as($liked, $shownAs);
             if ($from404) $rows['Page not found'] = $missing !== '' ? $missing : '-';
-            $source = lead_source_from_post($config['heard_about']);   // where they first came from
-            $rows += lead_source_rows($source);
+            $rows += heard_about_rows($config['heard_about'], $old['heard_about']);
             $text = "New enquiry from the website\n\n";
             foreach ($rows as $k => $v) $text .= "$k: $v\n";
             $text .= "\nMessage:\n{$old['message']}\n";
@@ -105,7 +104,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'services' => $old['services'], 'budget' => $old['budget'], 'message' => $old['message'],
                 'page' => $from404 ? '/contact (from a missing page: ' . $missing . ')' : '/contact',
                 'example' => $liked['code'] ?? '', 'example_label' => $liked ? example_label_as($liked, $shownAs) : '', 'example_url' => $liked && $liked['url'] ? $liked['url'] . ($shownAs ? '?as=' . $shownAs['code'] : '') : '',
-            ] + $source);
+                'heard_about' => $old['heard_about'],
+            ]);
 
             if ($sent) {
                 $first = $clean(explode(' ', $old['name'])[0]);
@@ -147,6 +147,9 @@ page_hero('Get in touch', 'Tell us what you need', 'Book a free consultation by 
             <h2 class="kit-h3 kit-panel__title">Send us a message</h2>
             <?php if (isset($_GET['sent'])): ?>
             <div class="kit-info" role="status"><p class="kit-info__title">Thank you</p><p>Your message has been sent. We'll be in touch within 1 business day. A copy of the confirmation is on its way to your inbox.</p></div>
+            <?php if (($_SESSION['sent_at'] ?? 0) > time() - 60): /* for the Visitor Counter's totals: an enquiry was sent, never who by */ ?>
+            <script>(window.pspSteps = window.pspSteps || []).push([2, 'Sent an enquiry']);</script>
+            <?php endif; ?>
             <?php endif; ?>
             <?php if ($errors): ?>
             <div class="kit-info kit-info--error" role="alert"><p class="kit-info__title">Please check the form</p><ul><?php foreach ($errors as $err): ?><li><?= e($err) ?></li><?php endforeach; ?></ul></div>
@@ -168,7 +171,6 @@ page_hero('Get in touch', 'Tell us what you need', 'Book a free consultation by 
             </div>
             <?php endif; ?>
             <form class="kit-form" method="post" action="/contact" novalidate>
-                <?php lead_source_fields(); ?>
                 <?php if ($from404): ?><input type="hidden" name="from" value="404"><input type="hidden" name="missing" value="<?= e($missing) ?>"><?php endif; ?>
                 <?php if ($liked): ?><input type="hidden" name="example" value="<?= e($liked['code']) ?>"><?php endif; ?>
                 <?php if ($shownAs): ?><input type="hidden" name="as" value="<?= e($shownAs['code']) ?>"><?php endif; ?>
@@ -213,15 +215,7 @@ page_hero('Get in touch', 'Tell us what you need', 'Book a free consultation by 
                         <?php endforeach; ?>
                     </select>
                 </div>
-                <div class="kit-field">
-                    <label class="kit-field__label" for="heard_about">How did you hear about us?</label>
-                    <select class="kit-select" id="heard_about" name="heard_about">
-                        <option value="">Choose one (optional)</option>
-                        <?php foreach ($config['heard_about'] as $hv): ?>
-                        <option<?= $old['heard_about'] === $hv ? ' selected' : '' ?>><?= e($hv) ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
+                <?php heard_about_field($config['heard_about'], $old['heard_about']); ?>
                 <div class="kit-field">
                     <label class="kit-field__label" for="message">Tell us a little about what you need <span class="kit-req" aria-hidden="true">*</span></label>
                     <textarea class="kit-textarea" id="message" name="message" required maxlength="5000"><?= e($old['message']) ?></textarea>
