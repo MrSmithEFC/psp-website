@@ -40,14 +40,34 @@ function biz_score(string $q, string $kw): float
 /**
  * Best categories for what someone typed: [['index' => 0-24, 'score' => n], ...] best first, at most $limit.
  * A score of 70 or more is a real match; lower scores are "nearest matches".
+ * The keywords decide. Only when they have no real match are the job names tried too ("funeral director", "tailor"),
+ * so nobody is told there's no match for a job that is on the "What do you do?" list.
  */
 function business_matches(string $typed, int $limit = 3): array
+{
+    $out = business_matches_in($typed, require __DIR__ . '/business-keywords.php', $limit);
+    if (($out[0]['score'] ?? 0) >= 70) return $out;
+    $jobs = array_filter(business_matches_in($typed, business_job_names(), $limit), fn($m) => $m['score'] >= 80);
+    return $jobs ? array_values($jobs) : $out;
+}
+
+/** The names on the job list, by category (index 0 = category 01). Read from the copy on this server, so the page never waits. */
+function business_job_names(): array
+{
+    $out = array_fill(0, 25, []);
+    $d = json_decode((string)@file_get_contents(__DIR__ . '/job-types-snapshot.json'), true);
+    foreach ($d['list'] ?? [] as $j) if (isset($out[(int)$j['c'] - 1])) $out[(int)$j['c'] - 1][] = $j['n'];
+    return $out;
+}
+
+/** Scores what was typed against one list of words per category. */
+function business_matches_in(string $typed, array $lists, int $limit): array
 {
     $q = biz_norm($typed);
     if (strlen($q) < 2) return [];
     $titles = require __DIR__ . '/examples.php';
     $out = [];
-    foreach (require __DIR__ . '/business-keywords.php' as $i => $words) {
+    foreach ($lists as $i => $words) {
         $words[] = $titles[$i][0];
         $best = 0;
         foreach ($words as $kw) { $best = max($best, biz_score($q, biz_norm($kw))); if ($best >= 100) break; }

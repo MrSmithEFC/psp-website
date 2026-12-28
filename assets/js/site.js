@@ -312,13 +312,19 @@
     for (j = 0; j < qw.length; j++) if (qw[j].length >= 3) for (i = 0; i < words.length; i++) best = Math.max(best, sim(qw[j], words[i]) - 0.05);
     return best >= 0.7 ? 30 + best * 30 : 0;
   }
-  data.forEach(function (c) { c.nk = c.k.map(norm); });
-  function matches(typed) {
+  data.forEach(function (c) { c.nk = c.k.map(norm); c.nj = (c.j || []).map(norm); });
+  var specials; try { specials = JSON.parse(form.getAttribute('data-specials')) || []; } catch (e) { specials = []; }
+  function matches(typed) {                       /* the keywords decide; job names ("funeral director") only when they have no real match */
+    var a = matchIn(typed, 'nk'); if (a.length && a[0].s >= 70) return a;
+    var b = matchIn(typed, 'nj').filter(function (h) { return h.s >= 80; });
+    return b.length ? b : a;
+  }
+  function matchIn(typed, key) {
     var q = norm(typed), list = [];
     if (q.length < 2) return [];
     data.forEach(function (c, i) {
       var best = 0;
-      for (var k = 0; k < c.nk.length && best < 100; k++) best = Math.max(best, score(q, c.nk[k]));
+      for (var k = 0; k < c[key].length && best < 100; k++) best = Math.max(best, score(q, c[key][k]));
       if (best > 0) list.push({ c: c, i: i, s: best });
     });
     list.sort(function (a, b) { return b.s - a.s || a.i - b.i; });
@@ -346,6 +352,12 @@
     if (list.length) {
       out.appendChild(el('p', 'psp-finder__title', good.length ? (good.length > 1 ? 'Best matches' : 'Best match') : 'No exact match. Nearest matches:'));
       var box = el('div', 'psp-finder__buttons');
+      specials.forEach(function (x) {              /* an example made for exactly this job (golf professionals) */
+        if (!new RegExp('\\b' + x.w, 'i').test(typed)) return;
+        var s = el('a', 'kit-btn psp-finder__special', x.t); s.href = x.u; s.target = '_blank'; s.rel = 'noopener';
+        s.appendChild(el('span', 'kit-sr-only', ' (opens in a new tab)'));
+        box.appendChild(s);
+      });
       list.forEach(function (h) {
         var a = el('a', 'kit-btn psp-finder__hit');
         a.href = '#cat-' + h.c.n;

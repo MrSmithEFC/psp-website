@@ -116,6 +116,7 @@ foreach ($categories as $i => $c) {
 }
 foreach ($templates as $t) {
     $t['url'] = $found[$t['c']] ?? null;
+    if ((int)substr($t['c'], 3) > 10 && !$t['url']) continue;   // an extra example (11-11): only once it's uploaded
     $data['tpl'][] = $t;
 }
 

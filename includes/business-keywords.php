@@ -27,7 +27,7 @@ return [
     // 10 Accountants and bookkeepers
     ['accountant', 'accountants', 'accounting', 'bookkeeper', 'bookkeeping', 'tax adviser', 'tax advisor', 'tax return', 'payroll', 'chartered accountant', 'auditor', 'financial adviser', 'financial advisor', 'ifa', 'wealth management', 'insurance broker', 'insurance', 'finance'],
     // 11 Gyms, personal trainers and fitness studios
-    ['gym', 'fitness', 'personal trainer', 'pt', 'fitness studio', 'yoga', 'yoga teacher', 'pilates', 'crossfit', 'boxing', 'boxing gym', 'martial arts', 'karate', 'dance school', 'dance studio', 'dance teacher', 'spin', 'bootcamp', 'swimming', 'swim school', 'climbing', 'sports club', 'football club', 'golf', 'tennis', 'nutritionist', 'strength coach', 'leisure centre'],
+    ['gym', 'fitness', 'personal trainer', 'pt', 'fitness studio', 'yoga', 'yoga teacher', 'pilates', 'crossfit', 'boxing', 'boxing gym', 'martial arts', 'karate', 'dance school', 'dance studio', 'dance teacher', 'spin', 'bootcamp', 'swimming', 'swim school', 'climbing', 'sports club', 'football club', 'golf', 'golf pro', 'golf professional', 'pga pro', 'golf coach', 'golf instructor', 'golf teacher', 'golf lesson', 'golf academy', 'golf club', 'golf course', 'driving range', 'tennis', 'nutritionist', 'strength coach', 'leisure centre'],
     // 12 Hotels, B&Bs and holiday lets
     ['hotel', 'b&b', 'bnb', 'bed and breakfast', 'guest house', 'guesthouse', 'holiday let', 'holiday cottage', 'cottage', 'airbnb', 'self catering', 'glamping', 'campsite', 'caravan park', 'hostel', 'inn', 'lodge', 'serviced apartment', 'boutique hotel', 'accommodation', 'retreat'],
     // 13 Health practitioners

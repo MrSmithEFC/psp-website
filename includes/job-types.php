@@ -30,6 +30,22 @@ function psp_job_types_ok($d): ?array {
     return count($list) >= 10 ? ['kind' => 'job-types', 'list' => $list, 'cats' => $cats] : null;
 }
 
+/** Jobs this website knows that his dashboard's list may not have yet. Each also takes its words off any other job. */
+const PSP_JOB_EXTRAS = [
+    ['n' => 'Golf professional', 'c' => '11', 'w' => ['golfprofessional', 'golfpro', 'pgapro', 'pgaprofessional', 'golfcoach', 'golfinstructor', 'golfteacher', 'golflessons', 'golflesson', 'golftuition', 'golfcoaching', 'golfacademy', 'clubfitting']],
+];
+function psp_job_extras(array $d): array {
+    if (!$d['list']) return $d;
+    foreach (PSP_JOB_EXTRAS as $x) {
+        if (in_array(mb_strtolower($x['n']), array_map(fn($j) => mb_strtolower($j['n']), $d['list']), true)) continue;
+        foreach ($d['list'] as &$j) $j['w'] = array_values(array_diff($j['w'], $x['w']));
+        unset($j);
+        $d['list'][] = $x;
+    }
+    usort($d['list'], fn($a, $b) => strcasecmp($a['n'], $b['n']));
+    return $d;
+}
+
 /** The job list (cached for the request). */
 function psp_job_types(): array {
     static $out = null;
@@ -56,7 +72,7 @@ function psp_job_types(): array {
     if (!$copy) {
         $copy = psp_job_types_ok(json_decode((string)@file_get_contents(__DIR__ . '/job-types-snapshot.json'), true)) ?? ['kind' => 'job-types', 'list' => [], 'cats' => []];
     }
-    return $out = $copy;
+    return $out = psp_job_extras($copy);
 }
 
 /** Their words from the form, tidied (empty when nothing was typed). */

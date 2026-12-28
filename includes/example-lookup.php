@@ -1,7 +1,8 @@
 <?php
 /**
  * Works out which example website a visitor came from.
- * Example sites link to /contact.php?example=NN-TT (category NN 01-25, template TT 01-10).
+ * Example sites link to /contact.php?example=NN-TT (category NN 01-25, template TT 01-10, or an extra
+ * one made for a single job, such as 11-11 for golf professionals, once its folder is on this server).
  * The template name is read from the example's folder on this server
  * (examples/<nn-category-slug>/<nn-tt-name-slug>/), so new examples need no changes here.
  * Returns null for anything that is not a known example code.
@@ -10,7 +11,7 @@ function example_lookup(string $code): ?array
 {
     if (!preg_match('/^(\d{2})-(\d{2})$/', $code, $m)) return null;
     $cat = (int)$m[1]; $tpl = (int)$m[2];
-    if ($cat < 1 || $cat > 25 || $tpl < 1 || $tpl > 10) return null;
+    if ($cat < 1 || $cat > 25 || $tpl < 1) return null;
 
     $categories = require __DIR__ . '/examples.php';
     $slugs = require __DIR__ . '/example-links.php';
@@ -30,6 +31,7 @@ function example_lookup(string $code): ?array
             break;
         }
     }
+    if ($tpl > 10 && $name === 'Example ' . $code) return null;   // an extra example that isn't here (yet)
     return ['code' => $code, 'category' => $catName, 'name' => $name, 'url' => $url,
             'label' => $catName . ' - ' . $name . ' (example ' . $code . ')'];
 }
@@ -52,6 +54,19 @@ function example_shown_as(string $code): ?array
         }
     }
     return ['code' => $m[1], 'cat' => $m[1], 'job' => '', 'name' => $category];
+}
+
+/**
+ * Extra examples made for one job, shown as a direct link in "Find your business" when its words are typed
+ * (28 Dec 2026: golf professionals). Only those already uploaded: [['w' => word, 't' => link text, 'u' => address], ...].
+ */
+function example_specials(): array
+{
+    $out = [];
+    foreach ([['11-11', 'golf', 'See the golf professional example website']] as [$code, $word, $text]) {
+        if ($x = example_lookup($code)) $out[] = ['w' => $word, 't' => $text, 'u' => $x['url']];
+    }
+    return $out;
 }
 
 /** "Electrical testing (EICR)" becomes electrical-testing-eicr. The same rule is in the examples' make_jobs.py. */
