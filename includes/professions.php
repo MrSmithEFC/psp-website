@@ -80,11 +80,20 @@ function psp_examples_here(): array
     return $out;
 }
 
+/** Examples that serve several jobs and can open on the right one: profession => [example, address ending]. */
+const PSP_PROFESSION_OPENS = [
+    'Mosque' => ['24-11', '?for=mosque'], 'Temple' => ['24-11', '?for=hindu'], 'Tennis club' => ['24-12', '?for=tennis'],
+    'Politician' => ['24-13', '?for=candidate'], 'Teacher' => ['19-18', '?who=teacher'],
+];
+
 /** The examples built just for this profession that are on this server, best first. */
 function psp_profession_made(array $p): array
 {
     $here = psp_examples_here();
-    return array_values(array_filter(array_map(fn($c) => $here[$c] ?? null, $p['made'])));
+    [$code, $end] = PSP_PROFESSION_OPENS[$p['n']] ?? ['', ''];
+    $out = array_values(array_filter(array_map(fn($c) => $here[$c] ?? null, $p['made'])));
+    foreach ($out as &$x) if ($x['code'] === $code) $x['url'] .= $end;
+    return $out;
 }
 
 /** The line under a profession in the search results. */
