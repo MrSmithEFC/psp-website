@@ -1,6 +1,10 @@
 <?php
 // Branded HTML emails with a plain-text copy for older mail apps.
 
+// The logo travels inside each email, so it shows even when the mail app blocks pictures from the internet.
+const EMAIL_LOGO_CID = 'psp-logo';
+const EMAIL_LOGO_FILE = __DIR__ . '/../assets/img/logo/email-logo.png';
+
 function email_html(string $heading, string $introHtml, array $rows = [], string $bodyHtml = '', array $config = []): string
 {
     $navy = '#24344F'; $cream = '#F3EEDC'; $ink = '#1B2140'; $soft = '#5A6078';
@@ -28,8 +32,7 @@ function email_html(string $heading, string $introHtml, array $rows = [], string
         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;border:1px solid #E4DDC6;">'
         // Header
         . '<tr><td style="background:' . $navy . ';padding:28px 32px;text-align:center;">'
-        . '<div style="font:bold 14px/1 Georgia,\'Times New Roman\',serif;letter-spacing:.4em;color:' . $cream . ';">PAUL SMITH PUBLICATIONS</div>'
-        . '<div style="margin:14px auto 0;width:56px;border-top:1px solid ' . $cream . ';font-size:0;line-height:0;">&nbsp;</div>'
+        . '<img src="cid:' . EMAIL_LOGO_CID . '" width="300" alt="PSP, Paul Smith Publications" style="display:block;margin:0 auto;width:300px;max-width:100%;height:auto;border:0;font:bold 18px/1.4 Georgia,\'Times New Roman\',serif;color:' . $cream . ';">'
         . '</td></tr>'
         // Body
         . '<tr><td style="padding:32px;">'
@@ -53,12 +56,24 @@ function send_email(array $config, string $to, string $subject, string $html, st
         'Reply-To' => $replyTo,
         'Content-Type' => 'multipart/alternative; boundary="' . $boundary . '"',
     ];
+    $htmlPart = "Content-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+        . chunk_split(base64_encode($html));
+    $logo = str_contains($html, 'cid:' . EMAIL_LOGO_CID) ? @file_get_contents(EMAIL_LOGO_FILE) : false;
+    if ($logo !== false) {
+        $inner = $boundary . '_html';
+        $htmlPart = "Content-Type: multipart/related; type=\"text/html\"; boundary=\"$inner\"\r\n\r\n"
+            . "--$inner\r\n" . $htmlPart
+            . "--$inner\r\n"
+            . "Content-Type: image/png; name=\"psp-logo.png\"\r\nContent-Transfer-Encoding: base64\r\n"
+            . 'Content-ID: <' . EMAIL_LOGO_CID . ">\r\nContent-Disposition: inline; filename=\"psp-logo.png\"\r\n\r\n"
+            . chunk_split(base64_encode($logo))
+            . "--$inner--\r\n";
+    }
     $body = "--$boundary\r\n"
         . "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
         . chunk_split(base64_encode($text))
         . "--$boundary\r\n"
-        . "Content-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
-        . chunk_split(base64_encode($html))
+        . $htmlPart
         . "--$boundary--\r\n";
     $subj = '=?UTF-8?B?' . base64_encode($subject) . '?=';
     return mail($to, $subj, $body, $headers, '-f' . $config['from_email']);

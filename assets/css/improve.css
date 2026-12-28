@@ -62,10 +62,8 @@
 .psp-first__quote p { margin: 0 0 6px; font-size: 18px; font-style: italic; }
 .psp-first__quote cite { font-style: normal; font-size: 14px; color: #4A5568; }
 
-/* ---------- Footer logo: PSP first, the full name small underneath (navy on cream) ---------- */
-.psp-foot-logo { display: inline-flex; flex-direction: column; align-items: center; }
-.psp-foot-logo .psp-foot-logo__psp { font-size: 34px; font-weight: 600; letter-spacing: .32em; margin-right: -.32em; line-height: 1; color: #24344F; }
-.psp-foot-logo .psp-foot-logo__full { font-size: 11px; letter-spacing: .2em; margin-top: 8px; margin-right: -.2em; color: #33405A; white-space: nowrap; }
+/* ---------- Footer logo (slate navy on cream) ---------- */
+.psp-foot-logo__img { display: block; width: 250px; max-width: 100%; height: auto; }
 
 /* ---------- Prices page: rough pounds beside tokens ---------- */
 .psp-gbp { display: block; font-size: 13px; font-weight: 400; color: #4A5568; margin-top: 2px; }

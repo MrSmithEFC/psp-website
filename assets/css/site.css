@@ -1834,23 +1834,25 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-hh .kit-btn { letter-spacing: .12em; padding-left: 22px; padding-right: 22px; }
 
 /* ==========================================================================
-   Lead with PSP (Mr Smith, 17 Dec 2026): "PSP" is the main mark in the navy
-   logo box (Cinzel, wide-spaced, cream), with the full name small underneath
-   so it stays for trust; the footer keeps the full legal name.
+   New PSP logo (Mr Smith, 28 Dec 2026): big PSP, an antique brass line, then
+   Websites / Software / Dashboards, with Paul Smith Publications along the
+   bottom. It is a picture (assets/img/logo); only its width is set here.
    ========================================================================== */
-.psp-logo-box .psp-logo__psp { font-size: 34px; font-weight: 600; letter-spacing: .32em; margin-right: -.32em; line-height: 1; }
-.psp-logo-box .psp-logo__full { font-size: 10px; letter-spacing: .2em; margin-top: 8px; margin-right: -.2em; white-space: nowrap; color: #F3EEDC; opacity: .9; }
+.kit-page .kit-header a.psp-logo-box:not(.psp-client-box) { min-height: 116px; padding: 0 32px; }
+.psp-logo-box picture { position: relative; z-index: 1; display: block; line-height: 0; }
+.psp-logo__img { display: block; width: 266px; height: auto; }
+@media (min-width: 1241px) and (max-width: 1360px) { .kit-page .kit-header a.psp-logo-box:not(.psp-client-box) { padding: 0 20px; } }
 @media (min-width: 961px) and (max-width: 1240px) {
-  .psp-logo-box .psp-logo__psp { font-size: 29px; letter-spacing: .28em; margin-right: -.28em; }
-  .psp-logo-box .psp-logo__full { font-size: 9px; letter-spacing: .14em; margin-right: -.14em; }
+  .kit-page .kit-header a.psp-logo-box:not(.psp-client-box) { min-height: 106px; padding: 0 14px; }
+  .psp-logo__img { width: 222px; }
 }
 @media (max-width: 960px) {
-  .psp-logo-box .psp-logo__psp { font-size: 26px; letter-spacing: .28em; margin-right: -.28em; }
-  .psp-logo-box .psp-logo__full { font-size: 9px; letter-spacing: .14em; margin-right: -.14em; margin-top: 6px; }
+  .kit-page .kit-header a.psp-logo-box:not(.psp-client-box) { min-height: 92px; padding: 0 14px; }
+  .psp-logo__img { width: 226px; }
 }
-@media (max-width: 380px) {
-  .psp-logo-box .psp-logo__psp { font-size: 23px; }
-  .psp-logo-box .psp-logo__full { font-size: 8px; letter-spacing: .1em; margin-right: -.1em; }
+@media (max-width: 359px) {
+  .kit-page .kit-header a.psp-logo-box:not(.psp-client-box) { min-height: 76px; }
+  .psp-logo__img { width: 194px; }
 }
 
 /* ==========================================================================

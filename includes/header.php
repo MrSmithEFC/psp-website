@@ -29,9 +29,9 @@ $v = fn(string $file) => (string)@filemtime(dirname(__DIR__) . $file);
     <link rel="stylesheet" href="/assets/css/kit.css?v=<?= $v('/assets/css/kit.css') ?>">
     <link rel="stylesheet" href="/assets/css/site.css?v=<?= $v('/assets/css/site.css') ?>">
     <link rel="stylesheet" href="/assets/css/improve.css?v=<?= $v('/assets/css/improve.css') ?>">
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" href="/favicon.ico?v=<?= $v('/favicon.ico') ?>" sizes="any">
+    <link rel="icon" href="/assets/img/favicon.svg?v=<?= $v('/assets/img/favicon.svg') ?>" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=<?= $v('/apple-touch-icon.png') ?>">
     <meta name="apple-mobile-web-app-title" content="PSP">
     <script src="/assets/js/kit.js?v=<?= $v('/assets/js/kit.js') ?>" defer></script>
     <script src="/assets/js/site.js?v=<?= $v('/assets/js/site.js') ?>" defer></script>
@@ -57,9 +57,11 @@ $v = fn(string $file) => (string)@filemtime(dirname(__DIR__) . $file);
             <svg class="kit-icon kit-menu-toggle__open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="kit-icon kit-menu-toggle__close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg><span class="kit-sr-only">Menu</span>
         </button>
         <a class="kit-logo psp-logo-box" href="/" aria-label="<?= e($config['site_name']) ?>: home">
-            <span class="kit-logo__name psp-logo__psp">PSP</span>
-            <span class="kit-logo__sub psp-logo__full">Paul Smith Publications</span>
-            <span class="psp-logo__line">Websites<i aria-hidden="true">·</i>Software<i aria-hidden="true">·</i>Dashboards</span>
+            <?php /* The width and height keep its space while it loads. Very narrow phones get the version without the name, which would be too small to read there. */ ?>
+            <picture>
+                <source media="(max-width: 359px)" srcset="/assets/img/logo/psp-logo-cream.svg?v=<?= $v('/assets/img/logo/psp-logo-cream.svg') ?>" width="5814" height="1060">
+                <img class="psp-logo__img" src="/assets/img/logo/psp-full-cream.svg?v=<?= $v('/assets/img/logo/psp-full-cream.svg') ?>" width="5814" height="1490" alt="PSP, Paul Smith Publications" fetchpriority="high">
+            </picture>
         </a>
         <nav id="kit-nav" class="kit-nav" aria-label="Main menu">
             <ul class="kit-nav__list">

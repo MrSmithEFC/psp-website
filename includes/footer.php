@@ -13,8 +13,7 @@
     <div class="kit-container kit-footer__grid">
         <div>
             <a class="kit-logo psp-foot-logo" href="/" aria-label="<?= e($config['site_name']) ?>: home">
-                <span class="kit-logo__name psp-foot-logo__psp">PSP</span>
-                <span class="kit-logo__sub psp-foot-logo__full">Paul Smith Publications</span>
+                <img class="psp-foot-logo__img" src="/assets/img/logo/psp-full-navy.svg?v=<?= $v('/assets/img/logo/psp-full-navy.svg') ?>" width="5814" height="1490" alt="PSP, Paul Smith Publications" loading="lazy">
             </a>
             <p class="kit-footer__tagline">Websites, software and dashboards, built around your business.</p>
         </div>
