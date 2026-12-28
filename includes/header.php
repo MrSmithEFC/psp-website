@@ -22,9 +22,12 @@ $v = fn(string $file) => (string)@filemtime(dirname(__DIR__) . $file);
     <title><?= e(psp_page_title($page, $config)) ?></title>
     <meta name="description" content="<?= e($page['description']) ?>">
 <?php seo_head($page, $config); ?>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600<?= !empty($page['extra_fonts']) ? '&' . e($page['extra_fonts']) : '' ?>&display=swap">
+    <?php /* Lettering is served from our own site (assets/fonts, OFL fonts), so visitors' browsers never contact Google.
+             A page can add one extra set with $page['extra_fonts'] = 'home' (file assets/fonts/home.css). */ ?>
+    <link rel="stylesheet" href="/assets/fonts/site.css?v=<?= $v('/assets/fonts/site.css') ?>">
+<?php $xf = preg_replace('/[^a-z0-9-]/', '', (string)($page['extra_fonts'] ?? '')); if ($xf !== '' && is_file(dirname(__DIR__) . '/assets/fonts/' . $xf . '.css')): ?>
+    <link rel="stylesheet" href="/assets/fonts/<?= $xf ?>.css?v=<?= $v('/assets/fonts/' . $xf . '.css') ?>">
+<?php endif; ?>
     <link rel="stylesheet" href="/assets/css/kit-theme.css?v=<?= $v('/assets/css/kit-theme.css') ?>">
     <link rel="stylesheet" href="/assets/css/kit.css?v=<?= $v('/assets/css/kit.css') ?>">
     <link rel="stylesheet" href="/assets/css/site.css?v=<?= $v('/assets/css/site.css') ?>">

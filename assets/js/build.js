@@ -90,7 +90,8 @@
     loaded[name] = true;
     var l = d.createElement('link');
     l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(name).replace(/%20/g, '+') + '&display=swap';
+    // our own copy of the font (assets/fonts/fam/<name>.css), so the visitor's browser never contacts Google
+    l.href = '/assets/fonts/fam/' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') + '.css';
     d.head.appendChild(l);
   }
   function stack(name, serif) { return '"' + name + '", ' + (serif ? 'Georgia, serif' : 'system-ui, Arial, sans-serif'); }

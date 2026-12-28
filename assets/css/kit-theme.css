@@ -44,7 +44,7 @@
   --kit-error:            #9B2C2C;  /* form error text and edge */
 
   /* ---- FONTS ------------------------------------------------------------------ */
-  --kit-font-heading:     'Cinzel', Georgia, 'Times New Roman', serif;   /* headings (Google Fonts) */
+  --kit-font-heading:     'Cinzel', Georgia, 'Times New Roman', serif;   /* headings (our own copy in assets/fonts) */
   --kit-font-body:        system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;   /* everything else */
   --kit-heading-case:     uppercase;   /* headings in CAPITAL letters (set to none for normal case) */
   --kit-heading-spacing:  .06em;       /* slight letter spacing on headings (0 = none) */

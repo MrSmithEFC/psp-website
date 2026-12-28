@@ -39,4 +39,10 @@ RewriteRule ^([a-z0-9-]+)/?$ $1.php [L]
   ExpiresByType image/png "access plus 30 days"
   ExpiresByType image/x-icon "access plus 30 days"
   ExpiresByType text/css "access plus 7 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# Our own copies of the fonts (assets/fonts)
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
 </IfModule>
