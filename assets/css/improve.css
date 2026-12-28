@@ -161,3 +161,16 @@
   .psp-packs.kit-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .psp-packs .psp-pack { padding-left: 10px; padding-right: 10px; }
 }
+
+/* ---------- Every phone and tablet, upright or on its side (28 Dec 2026) ----------
+   The rules above only covered screens up to 700px, so a phone turned sideways, a tablet, or Safari's
+   "Request Desktop Website" still had sections sliding up while the page was moving. On any touch screen
+   things now only fade in. !important because the resting positions are set by longer rules in site.css. */
+@media (hover: none), (max-width: 960px) {
+  main, .kit-footer { overflow-x: clip; }
+  .kit-split > *, .kit-contact > *, .kit-footer__grid > * { min-width: 0; }
+  .psp-reveal, .psp-dash .psp-dash__grid > *, .psp-dash .psp-dash__toast { transform: none !important; }
+  .psp-dash .psp-dash__bars i { transform: none !important; animation: none !important; }
+  .psp-teaser.psp-play .psp-teaser__arrow { animation: none; }
+  .psp-hh *, .kit-hero__content > * { animation: none !important; }
+}
