@@ -174,3 +174,8 @@
   .psp-teaser.psp-play .psp-teaser__arrow { animation: none; }
   .psp-hh *, .kit-hero__content > * { animation: none !important; }
 }
+
+/* Menu underline: a whole pixel, centred on its diamond, so it is equally thin at every width (28 Dec 2026) */
+@media (min-width: 961px) {
+  .kit-nav__list > li > a[aria-current="page"]::after { height: 1px; }
+}
