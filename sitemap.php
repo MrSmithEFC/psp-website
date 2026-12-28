@@ -13,4 +13,9 @@ foreach (psp_pages() as $path => $info) {
     $prio = $path === '/' ? '1.0' : (in_array($path, ['/privacy', '/terms'], true) ? '0.3' : '0.8');
     echo '  <url><loc>' . e($url . $path) . '</loc><lastmod>' . date('Y-m-d', filemtime($file)) . '</lastmod><priority>' . $prio . "</priority></url>\n";
 }
+// Professions with an example website of their own (includes/professions.php)
+require_once __DIR__ . '/includes/professions.php';
+foreach (psp_professions() as $p) {
+    if (psp_profession_made($p)) echo '  <url><loc>' . e($url . '/websites-for/' . $p['s']) . '</loc><lastmod>' . date('Y-m-d', filemtime(__DIR__ . '/includes/professions.json')) . "</lastmod><priority>0.6</priority></url>\n";
+}
 echo "</urlset>\n";

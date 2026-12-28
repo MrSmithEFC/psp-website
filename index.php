@@ -1,7 +1,8 @@
 <?php
-$page = ['title' => 'Websites, software and dashboards', 'description' => 'Paul Smith Publications designs and builds websites, software and dashboards around your business, paid for in simple time tokens.', 'nav' => 'home', 'extra_fonts' => 'home'];
+$page = ['title' => 'Websites, software and dashboards', 'description' => 'Paul Smith Publications designs and builds websites, software and dashboards around your business, paid for in simple time tokens.', 'nav' => 'home', 'extra_fonts' => 'home', 'scripts' => ['/assets/js/professions.js']];
 require __DIR__ . '/includes/header.php';
 require_once __DIR__ . '/includes/home-extras.php';
+require_once __DIR__ . '/includes/business-finder.php';
 ?>
 <section class="psp-hh" aria-labelledby="hero-title">
     <div class="psp-hh__media"><img src="/assets/img/hero.jpg" alt="" width="1920" height="1280"></div>
@@ -39,6 +40,7 @@ require_once __DIR__ . '/includes/home-extras.php';
 <section class="kit-section kit-section--alt psp-ex3-band">
 <div class="kit-container">
     <?php section_head('Pick a look you love', 'Websites with dashboards to match', 'A few of our 250 example websites, each with its dashboard in the same colours. Or keep your own colours: everything still matches.'); ?>
+    <div class="psp-navy psp-finder-box"><?php profession_finder('What do you do?', false); ?></div>
     <?php home_examples(); ?>
     <p class="psp-swipe-hint" aria-hidden="true">Swipe to see more →</p>
     <div class="kit-btn-row"><a class="kit-btn kit-btn--outline" href="/websites#examples">Browse all 250 examples</a></div>

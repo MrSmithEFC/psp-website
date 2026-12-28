@@ -75,7 +75,7 @@ $v = fn(string $file) => (string)@filemtime(dirname(__DIR__) . $file);
                         <svg class="kit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg><span class="kit-sr-only">Services menu</span>
                     </button>
                     <?php psp_mega_menu('kit-sub-services', 'Our services', [
-                        ['web', 'Websites', '/websites', '250 example sites across 25 kinds of business'],
+                        ['web', 'Websites', '/websites', 'See example websites for what you do'],
                         ['code', 'Software', '/software', 'Add-ons built around the way you work'],
                         ['dash', 'Dashboards', '/dashboards', 'One login for everything you run'],
                         ['pack', 'The Package', '/package', 'All three, planned and built as one'],

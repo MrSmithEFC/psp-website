@@ -56,19 +56,6 @@ function example_shown_as(string $code): ?array
     return ['code' => $m[1], 'cat' => $m[1], 'job' => '', 'name' => $category];
 }
 
-/**
- * Extra examples made for one job, shown as a direct link in "Find your business" when its words are typed
- * (28 Dec 2026: golf professionals). Only those already uploaded: [['w' => word, 't' => link text, 'u' => address], ...].
- */
-function example_specials(): array
-{
-    $out = [];
-    foreach ([['11-11', 'golf', 'See the golf professional example website']] as [$code, $word, $text]) {
-        if ($x = example_lookup($code)) $out[] = ['w' => $word, 't' => $text, 'u' => $x['url']];
-    }
-    return $out;
-}
-
 /** "Electrical testing (EICR)" becomes electrical-testing-eicr. The same rule is in the examples' make_jobs.py. */
 function example_job_slug(string $name): string
 {

@@ -30,18 +30,33 @@ function psp_job_types_ok($d): ?array {
     return count($list) >= 10 ? ['kind' => 'job-types', 'list' => $list, 'cats' => $cats] : null;
 }
 
-/** Jobs this website knows that his dashboard's list may not have yet. Each also takes its words off any other job. */
-const PSP_JOB_EXTRAS = [
-    ['n' => 'Golf professional', 'c' => '11', 'w' => ['golfprofessional', 'golfpro', 'pgapro', 'pgaprofessional', 'golfcoach', 'golfinstructor', 'golfteacher', 'golflessons', 'golflesson', 'golftuition', 'golfcoaching', 'golfacademy', 'clubfitting']],
-];
+/** This website's own copy of the shared profession list (includes/professions.json, see includes/professions.php). */
+function psp_profession_map(): array {
+    static $map = null;
+    if ($map === null) $map = json_decode((string)@file_get_contents(__DIR__ . '/professions.json'), true) ?: [];
+    return $map;
+}
+
+/**
+ * Puts the shared professions together with the dashboard's list, which may not have the newest ones yet. For a profession
+ * on both, the shared words come first and the dashboard's own extra words are kept, unless they now belong to another job.
+ * Each job gets 'p': its words as people type them ("dog groomer"), for the search (assets/js/jobmatch.js).
+ */
 function psp_job_extras(array $d): array {
-    if (!$d['list']) return $d;
-    foreach (PSP_JOB_EXTRAS as $x) {
-        if (in_array(mb_strtolower($x['n']), array_map(fn($j) => mb_strtolower($j['n']), $d['list']), true)) continue;
-        foreach ($d['list'] as &$j) $j['w'] = array_values(array_diff($j['w'], $x['w']));
-        unset($j);
-        $d['list'][] = $x;
+    $key = fn(string $w) => preg_replace('/[^a-z0-9]/', '', mb_strtolower($w));
+    $map = psp_profession_map();
+    $owner = [];
+    foreach ($map as $m) foreach (array_merge([$m['n']], $m['w']) as $w) $owner[$key($w)][mb_strtolower($m['n'])] = true;
+    $list = [];
+    foreach ($d['list'] as $j) $list[mb_strtolower($j['n'])] = $j;
+    foreach ($map as $m) {
+        $k = mb_strtolower($m['n']);
+        $extra = array_filter($list[$k]['w'] ?? [], fn($w) => !isset($owner[$w]));
+        $list[$k] = ['n' => $m['n'], 'c' => $m['c'], 'w' => array_values(array_unique(array_merge([$key($m['n'])], array_map($key, $m['w']), $extra))), 'p' => array_values(array_merge($m['w'], $extra))];
     }
+    foreach ($list as &$j) $j['p'] ??= $j['w'];
+    unset($j);
+    $d['list'] = array_values($list);
     usort($d['list'], fn($a, $b) => strcasecmp($a['n'], $b['n']));
     return $d;
 }

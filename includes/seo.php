@@ -20,7 +20,7 @@ function psp_path(): string {
 function psp_pages(): array {
     return [
         '/'               => ['Home', 'What we do, in short'],
-        '/websites'       => ['Websites', 'Websites built around your business, with example websites for 25 kinds of business'],
+        '/websites'       => ['Websites', 'Websites built around your business, with example websites for hundreds of jobs, trades and professions'],
         '/software'       => ['Software', 'Software shaped around the way you work'],
         '/dashboards'     => ['Dashboards', 'One dashboard for everything you run, replacing separate subscriptions'],
         '/package'        => ['The Package', 'Website, software and dashboard planned and built as one system'],

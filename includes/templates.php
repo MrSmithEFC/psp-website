@@ -2,7 +2,8 @@
 // The 250 example website templates, plus extras made for one job (11-11, golf professionals): code, name, colour palette and fonts.
 // Made from "Best Websites by Category - with Templates v2.xlsx" (Templates sheet).
 // bg = background, tx = text, pr = primary, ac = accent, pa = panel; hf/bf = heading/body font.
-return [
+// The other websites made for one job (18-11, 03-11...) are in templates-made.json, written by scripts/update-professions.py.
+return array_merge([
     ['c' => '01-01', 'n' => 'Oakmoss Stone', 'bg' => '#1A2013', 'tx' => '#F2F4F0', 'pr' => '#9FCA72', 'ac' => '#C9CA40', 'pa' => '#2C3621', 'hf' => 'DM Serif Display', 'bf' => 'Mulish'],
     ['c' => '01-02', 'n' => 'Meadow Stone', 'bg' => '#201813', 'tx' => '#F4F2F0', 'pr' => '#D39469', 'ac' => '#4ED3C9', 'pa' => '#362921', 'hf' => 'EB Garamond', 'bf' => 'Lexend'],
     ['c' => '01-03', 'n' => 'Copper Folio', 'bg' => '#FAFCFC', 'tx' => '#192927', 'pr' => '#308779', 'ac' => '#D83CA0', 'pa' => '#E7F3F1', 'hf' => 'Manrope', 'bf' => 'Nunito Sans'],
@@ -254,4 +255,4 @@ return [
     ['c' => '25-08', 'n' => 'Fable Crest', 'bg' => '#FCFAFC', 'tx' => '#291928', 'pr' => '#8E1685', 'ac' => '#47E452', 'pa' => '#F3E7F2', 'hf' => 'Bebas Neue', 'bf' => 'Work Sans'],
     ['c' => '25-09', 'n' => 'Sorrel Field', 'bg' => '#FCFBFA', 'tx' => '#292319', 'pr' => '#71552B', 'ac' => '#5B8DD5', 'pa' => '#F3EEE7', 'hf' => 'Barlow Condensed', 'bf' => 'Lexend'],
     ['c' => '25-10', 'n' => 'Marlow Folio', 'bg' => '#FAFCFB', 'tx' => '#192922', 'pr' => '#299564', 'ac' => '#CA3BC1', 'pa' => '#E7F3EE', 'hf' => 'Cinzel', 'bf' => 'Open Sans'],
-];
+], json_decode((string)@file_get_contents(__DIR__ . '/templates-made.json'), true) ?: []);

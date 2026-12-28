@@ -22,7 +22,7 @@ if (empty($_SESSION['csrf'])) {
 }
 
 $errors = [];
-$old = ['name' => '', 'business' => '', 'business_job' => '', 'email' => '', 'phone' => '', 'services' => $liked ? ['Websites'] : [], 'budget' => '', 'heard_about' => '', 'message' => ''];
+$old = ['name' => '', 'business' => '', 'business_job' => psp_job_clean((string)($_GET['job'] ?? '')), 'email' => '', 'phone' => '', 'services' => $liked ? ['Websites'] : [], 'budget' => '', 'heard_about' => '', 'message' => ''];
 
 // Arriving from an example website's "Like this website?" button: /contact?example=01-01
 if ($liked) {

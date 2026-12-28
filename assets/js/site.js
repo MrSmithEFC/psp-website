@@ -269,177 +269,35 @@
   }, 0);
 })();
 
-/* "Find your business" box on the Websites page (includes/business-finder.php).
-   Matches what you type against keywords for each of the 25 categories (the same
-   scoring as includes/business-search.php) and shows the best as buttons.
-   No exact match: the nearest 2-3, plus "Book a free call". Pressing a button
-   scrolls to that category and lights it up. */
-(function () {
-  var form = document.querySelector('.psp-finder');
-  if (!form) return;
-  var data; try { data = JSON.parse(form.getAttribute('data-finder')); } catch (e) { return; }
-  var input = form.querySelector('.psp-finder__input');
-  var out = form.querySelector('.psp-finder__results');
-  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function norm(s) {
-    s = s.toLowerCase().replace(/&/g, ' and ').replace(/'/g, '');
-    if (s.normalize) s = s.normalize('NFD').replace(/[̀-ͯ]/g, '');
-    s = s.replace(/[^a-z0-9]+/g, ' ').trim();
-    return s.split(' ').map(function (w) { return (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) ? w.slice(0, -1) : w; }).join(' ');
-  }
-  function lev(a, b) {
-    var m = a.length, n = b.length, prev = [], cur, i, j;
-    for (j = 0; j <= n; j++) prev[j] = j;
-    for (i = 1; i <= m; i++) {
-      cur = [i];
-      for (j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-      prev = cur;
-    }
-    return prev[n];
-  }
-  function sim(a, b) { var max = Math.max(a.length, b.length); return max ? 1 - lev(a, b) / max : 0; }
-  function score(q, kw) {
-    if (q === kw) return 100;
-    var words = kw.split(' '), i, j, best;
-    if (words.indexOf(q) !== -1) return 92;
-    if (q.length >= 2 && kw.indexOf(q) === 0) return 85;
-    for (i = 0; i < words.length; i++) if (q.length >= 3 && words[i].indexOf(q) === 0) return 80;
-    if ((' ' + q + ' ').indexOf(' ' + kw + ' ') !== -1) return 60 + 30 * kw.length / q.length;
-    best = sim(q, kw);
-    for (i = 0; i < words.length; i++) best = Math.max(best, sim(q, words[i]));
-    var qw = q.split(' ');
-    for (j = 0; j < qw.length; j++) if (qw[j].length >= 3) for (i = 0; i < words.length; i++) best = Math.max(best, sim(qw[j], words[i]) - 0.05);
-    return best >= 0.7 ? 30 + best * 30 : 0;
-  }
-  data.forEach(function (c) { c.nk = c.k.map(norm); c.nj = (c.j || []).map(norm); });
-  var specials; try { specials = JSON.parse(form.getAttribute('data-specials')) || []; } catch (e) { specials = []; }
-  function matches(typed) {                       /* the keywords decide; job names ("funeral director") only when they have no real match */
-    var a = matchIn(typed, 'nk'); if (a.length && a[0].s >= 70) return a;
-    var b = matchIn(typed, 'nj').filter(function (h) { return h.s >= 80; });
-    return b.length ? b : a;
-  }
-  function matchIn(typed, key) {
-    var q = norm(typed), list = [];
-    if (q.length < 2) return [];
-    data.forEach(function (c, i) {
-      var best = 0;
-      for (var k = 0; k < c[key].length && best < 100; k++) best = Math.max(best, score(q, c[key][k]));
-      if (best > 0) list.push({ c: c, i: i, s: best });
+/* The profession list and its search, shared by every "What do you do?" box. Loaded the first time someone clicks into one:
+   /job-list holds the names, assets/js/jobmatch.js finds the job in "I'm a plummer" or "I fix cars".
+   pspJobs().then(function (jobs) { jobs.find(typed, limit) }) gives [{ j: job, s: score }]; 55 or more is a match. */
+window.pspJobs = (function () {
+  var me = document.currentScript, ver = me && me.src.indexOf('?') > 0 ? me.src.slice(me.src.indexOf('?')) : '', wait = null;
+  return function () {
+    if (wait) return wait;
+    wait = Promise.all([
+      fetch('/job-list', { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); }),
+      new Promise(function (ok, no) { var s = document.createElement('script'); s.src = '/assets/js/jobmatch.js' + ver; s.onload = ok; s.onerror = no; document.head.appendChild(s); })
+    ]).then(function (got) {
+      var m = window.PSP_JOBMATCH.make(got[0].list);
+      return { list: got[0].list, find: function (text, limit) { return m.find(text, limit, true); } };
     });
-    list.sort(function (a, b) { return b.s - a.s || a.i - b.i; });
-    return list.slice(0, 3);
-  }
-  function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; }
-  function go(n) {
-    var card = document.getElementById('cat-' + n);
-    if (!card) return;
-    document.querySelectorAll('.psp-example--found').forEach(function (x) { x.classList.remove('psp-example--found'); });
-    card.classList.add('psp-in');
-    card.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
-    card.classList.add('psp-example--found');
-    card.focus({ preventScroll: true });
-    if (history.replaceState) history.replaceState(null, '', '#cat-' + n);
-  }
-  function show() {
-    var typed = input.value.trim();
-    out.innerHTML = '';
-    if (norm(typed).length < 2) return;
-    var hits = matches(typed);
-    var top = hits.length ? hits[0].s : 0;
-    var good = hits.filter(function (h) { return h.s >= 70 && h.s >= top - 5; });
-    var list = good.length ? good : hits;
-    if (list.length) {
-      out.appendChild(el('p', 'psp-finder__title', good.length ? (good.length > 1 ? 'Best matches' : 'Best match') : 'No exact match. Nearest matches:'));
-      var box = el('div', 'psp-finder__buttons');
-      specials.forEach(function (x) {              /* an example made for exactly this job (golf professionals) */
-        if (!new RegExp('\\b' + x.w, 'i').test(typed)) return;
-        var s = el('a', 'kit-btn psp-finder__special', x.t); s.href = x.u; s.target = '_blank'; s.rel = 'noopener';
-        s.appendChild(el('span', 'kit-sr-only', ' (opens in a new tab)'));
-        box.appendChild(s);
-      });
-      list.forEach(function (h) {
-        var a = el('a', 'kit-btn psp-finder__hit');
-        a.href = '#cat-' + h.c.n;
-        a.appendChild(el('span', 'psp-finder__num', h.c.n));
-        a.appendChild(document.createTextNode(' ' + h.c.t));
-        box.appendChild(a);
-      });
-      out.appendChild(box);
-    } else {
-      out.appendChild(el('p', 'psp-finder__title', 'We build for many more businesses than these.'));
-    }
-    var call = el('p', 'psp-finder__call', good.length ? 'Not quite right? ' : 'Not sure which fits? ');
-    var btn = el('a', 'kit-btn kit-btn--outline-on-dark kit-btn--small', 'Book a free call');
-    btn.href = '/contact';
-    call.appendChild(btn);
-    out.appendChild(call);
-  }
-  var t;
-  input.addEventListener('input', function () { clearTimeout(t); t = setTimeout(show, 120); });
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var hits = matches(input.value.trim());
-    show();
-    if (hits.length && hits[0].s >= 70) go(hits[0].c.n);
-  });
-  out.addEventListener('click', function (e) {
-    var a = e.target.closest('.psp-finder__hit');
-    if (!a) return;
-    e.preventDefault();
-    go(a.getAttribute('href').slice(5));
-  });
-  // Arrived with a search already done (JavaScript was off when sent, or a shared link)
-  var first = out.querySelector('.psp-finder__hit');
-  if (first && document.querySelector('.psp-example--found')) setTimeout(function () { go(first.getAttribute('href').slice(5)); }, 300);
+    wait.catch(function () { wait = null; });      /* a dropped connection: try again next time */
+    return wait;
+  };
 })();
+
 /* "What do you do?" box on the forms (Mr Smith 16 Dec 2026). The visitor starts typing their job and picks it from
-   the list (loaded from /job-list the first time they click into the box). Typo-friendly: the same scoring as the
-   dashboard's job search. Not on the list? They just keep their own words. Up/down arrows and Enter work too. */
+   the list (pspJobs above). Typo-friendly. Not on the list? They just keep their own words. Up/down arrows and Enter work too. */
 (function () {
   var inputs = document.querySelectorAll('input[data-jobpick]');
   if (!inputs.length) return;
-  var data = null, loading = null;
-  function load(url) {
-    if (data || loading) return loading;
-    loading = fetch(url, { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); })
-      .then(function (d) { data = d && d.list ? d : { list: [], cats: {} }; })
-      .catch(function () { data = { list: [], cats: {} }; });
-    return loading;
-  }
-  function key(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]/g, ''); }
-  function dist(a, b) {
-    var n = a.length, m = b.length, r = [], i, j;
-    for (i = 0; i <= n; i++) r[i] = [i];
-    for (j = 0; j <= m; j++) r[0][j] = j;
-    for (i = 1; i <= n; i++) for (j = 1; j <= m; j++) {
-      var c = a[i - 1] === b[j - 1] ? 0 : 1;
-      r[i][j] = Math.min(r[i - 1][j] + 1, r[i][j - 1] + 1, r[i - 1][j - 1] + c);
-      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) r[i][j] = Math.min(r[i][j], r[i - 2][j - 2] + 1);
-    }
-    return r[n][m];
-  }
-  function score(q, w) {
-    if (!w) return 0;
-    if (q === w) return 100;
-    if (w.indexOf(q) === 0) return 90;
-    if (q.length >= 3 && w.indexOf(q) >= 0) return 80;
-    if (w.length >= 4 && q.indexOf(w) >= 0) return 75;
-    var allow = q.length <= 4 ? 1 : (q.length <= 8 ? 2 : 3);
-    var dd = Math.min(dist(q, w), w.length > q.length ? dist(q, w.slice(0, q.length)) : 99);
-    return (dd <= allow && q.length >= 3) ? 70 - dd * 5 : 0;
-  }
+  var jobs = null;
+  function load() { return window.pspJobs().then(function (j) { jobs = j; }, function () { jobs = { find: function () { return []; } }; }); }
   function find(raw) {
-    var q = key(raw), hits = [];
-    if (!data || q.length < 2) return hits;
-    data.list.forEach(function (j) {
-      var best = 0;
-      j.w.forEach(function (w) { best = Math.max(best, score(q, w)); });
-      if (best) hits.push({ j: j, s: best });
-    });
-    hits.sort(function (a, b) { return b.s - a.s || a.j.n.length - b.j.n.length || (a.j.n < b.j.n ? -1 : 1); });
-    if (hits.length && hits[0].s >= 90) hits = hits.filter(function (h) { return h.s >= 70; });
-    return hits.slice(0, 7);
+    var hits = jobs.find(raw, 7);
+    return hits.filter(function (h) { return h.s >= 55 && h.s >= hits[0].s - 40; });
   }
   inputs.forEach(function (input, n) {
     var box = document.createElement('div');
@@ -461,7 +319,7 @@
       var raw = input.value.trim();
       box.innerHTML = ''; note.textContent = '';
       if (raw.length < 2) { close(); return; }
-      if (!data) { load(input.getAttribute('data-jobpick')).then(show); return; }
+      if (!jobs) { load().then(show); return; }
       hits = find(raw); at = -1;
       if (!hits.length) { close(); note.textContent = 'Not on our list? That\'s fine, keep your own words.'; return; }
       hits.forEach(function (h) {
@@ -474,7 +332,7 @@
       });
       box.hidden = false; input.setAttribute('aria-expanded', 'true');
     }
-    input.addEventListener('focus', function () { load(input.getAttribute('data-jobpick')); });
+    input.addEventListener('focus', load);
     input.addEventListener('input', show);
     input.addEventListener('keydown', function (ev) {
       if (box.hidden) return;

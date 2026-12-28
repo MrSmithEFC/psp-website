@@ -179,3 +179,120 @@
 @media (min-width: 961px) {
   .kit-nav__list > li > a[aria-current="page"]::after { height: 1px; }
 }
+
+/* ---------- Professions first (28 Dec 2026) ----------
+   Websites page: a big "What do you do?" search, popular professions, then every profession under quiet headings or A to Z.
+   Profession pages (/websites-for/plumber): designs for one job. Colours: cream #F3EEDC on navy #24344F (10.7:1),
+   navy #172338 on cream (13.6:1), brass #B8935A for edges only. Links are underlined, pressed buttons carry a tick. */
+.psp-finder--jobs { max-width: 820px; margin-bottom: 56px; }
+.psp-finder--jobs .psp-finder__label { font-size: clamp(22px, 3vw, 30px); letter-spacing: .06em; text-align: center; margin-bottom: 16px; }
+.psp-finder--jobs .psp-finder__row { position: relative; }
+.psp-finder__glass { position: absolute; left: 20px; top: 50%; width: 24px; height: 24px; margin-top: -12px; fill: none; stroke: #172338; stroke-width: 2.4; stroke-linecap: round; pointer-events: none; }
+.psp-finder--jobs .psp-finder__input { font-size: 20px; padding: 18px 20px 18px 56px; border-width: 3px; }
+.psp-finder--jobs .psp-finder__go { padding-left: 32px; padding-right: 32px; font-size: 16px; }
+.psp-finder--jobs .psp-finder__help { text-align: center; font-size: 16px; }
+.psp-finder--jobs .psp-finder__results { background: #F3EEDC; color: #172338; border: 3px solid #B8935A; padding: 18px; }
+.psp-finder--jobs .psp-finder__title { color: #172338; font-size: 17px; }
+.psp-finder__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.kit-page .psp-finder a.psp-finder__job { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 12px 16px; border: 1px solid #24344F; border-radius: 10px; background: #FFFDF6; color: #172338; text-decoration: none; }
+.psp-finder__job b { font-size: 19px; }
+.psp-finder__job span { grid-column: 1; font-size: 15px; color: #44506A; }
+.psp-finder__job::after { content: "\2192"; grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 22px; }
+.kit-page .psp-finder a.psp-finder__job:hover, .kit-page .psp-finder a.psp-finder__job:focus-visible { background: #24344F; color: #F3EEDC; outline: 3px solid #B8935A; outline-offset: 2px; }
+.psp-finder__job:hover span, .psp-finder__job:focus-visible span { color: #F3EEDC; }
+.psp-finder--jobs .psp-finder__call { color: #172338; font-size: 16px; }
+.kit-page .psp-finder--jobs .psp-finder__call a { color: #172338; font-weight: 700; text-decoration: underline; border: 0; padding: 8px 0; }
+.psp-popular { margin-top: 26px; text-align: center; }
+.psp-popular__title { margin: 0 0 12px; font-family: var(--kit-font-heading); font-size: 16px; letter-spacing: .16em; text-transform: uppercase; color: #F3EEDC; }
+.psp-popular ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.kit-page .psp-popular a { display: flex; align-items: center; min-height: 46px; padding: 8px 18px; border: 2px solid #F3EEDC; border-radius: 999px; color: #F3EEDC; font-size: 17px; font-weight: 600; text-decoration: none; }
+.kit-page .psp-popular a:hover, .kit-page .psp-popular a:focus-visible { background: #F3EEDC; color: #172338; }
+
+.psp-jobs { scroll-margin-top: 110px; }
+.psp-jobs__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.psp-jobs__top .kit-h3 { margin: 0; }
+.psp-jobs__views { display: flex; border: 2px solid #F3EEDC; border-radius: 999px; overflow: hidden; }
+.psp-jobs__views[hidden] { display: none; }
+.psp-jobs__views button { font: inherit; font-size: 16px; font-weight: 600; min-height: 46px; padding: 8px 20px; border: 0; background: transparent; color: #F3EEDC; cursor: pointer; }
+.psp-jobs__views button[aria-pressed="true"] { background: #F3EEDC; color: #172338; }
+.psp-jobs__views button[aria-pressed="true"]::before { content: "\2713\00a0"; }
+.psp-jobs__views button:focus-visible { outline: 3px solid #B8935A; outline-offset: -5px; }
+.psp-jobs__groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.psp-jobs__groups[hidden] { display: none; }
+.psp-jobs__group { border: 1px solid rgba(243, 238, 220, .35); border-radius: 10px; background: rgba(243, 238, 220, .05); padding: 20px 22px 16px; scroll-margin-top: 120px; }
+.psp-jobs__group h4, .psp-jobs__letter h4 { margin: 0 0 8px; font-family: var(--kit-font-heading); font-weight: 400; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: #DDD5BC; }
+.psp-jobs__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
+.kit-page .psp-jobs__list a { display: flex; align-items: center; min-height: 44px; padding: 6px 0; font-size: 17px; line-height: 1.3; font-weight: 600; color: #F3EEDC; border: 0; text-decoration: underline; text-decoration-color: rgba(243, 238, 220, .45); text-decoration-thickness: 1px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.kit-page .psp-jobs__list a:hover, .kit-page .psp-jobs__list a:focus-visible { text-decoration-color: currentColor; text-decoration-thickness: 3px; }
+.psp-jobs a:focus-visible, .psp-popular a:focus-visible, .psp-for a:focus-visible { outline: 3px solid #B8935A; outline-offset: 3px; }
+.psp-jobs__group summary { display: flex; align-items: center; min-height: 46px; margin-top: 6px; cursor: pointer; font-size: 16px; color: #F3EEDC; list-style: none; border-top: 1px solid rgba(243, 238, 220, .3); }
+.psp-jobs__group summary::-webkit-details-marker { display: none; }
+.psp-jobs__group summary::before { content: "+"; width: 24px; font-size: 22px; font-weight: 700; }
+.psp-jobs__group details[open] summary::before { content: "\2212"; }
+.psp-jobs__group summary:focus-visible { outline: 3px solid #B8935A; }
+.psp-jobs__group details[open] .psp-jobs__more, .psp-jobs__group details:not([open]) .psp-jobs__less { display: none; }
+.psp-jobs__group--you { color: #172338; }
+.psp-navy .psp-jobs__group--you h4 { color: #24344F; }
+.psp-jobs__group--you p { margin: 0 0 16px; }
+.psp-jobs__letters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+.kit-page .psp-jobs__letters a { display: flex; align-items: center; justify-content: center; min-width: 46px; min-height: 46px; padding: 0 8px; border: 2px solid #F3EEDC; border-radius: 8px; color: #F3EEDC; font-size: 18px; font-weight: 700; text-decoration: none; }
+.kit-page .psp-jobs__letters a:hover { background: #F3EEDC; color: #172338; }
+.psp-jobs__letter { border-top: 1px solid rgba(243, 238, 220, .35); padding: 18px 0 14px; scroll-margin-top: 110px; }
+.psp-jobs__letter h4 { font-size: 26px; color: #F3EEDC; }
+.psp-jobs__letter .psp-jobs__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.kit-page .psp-jobs__up { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: #DDD5BC; }
+
+.psp-for .kit-section-head { margin-bottom: 28px; }
+.psp-for__back { margin: 0 0 20px; }
+.kit-page .psp-for__back a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 17px; font-weight: 600; }
+.psp-made { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 32px; align-items: center; margin: 0 0 28px; padding: 20px; border-radius: 12px; border: 3px solid #B8935A; background: #F3EEDC; color: #172338; }
+.psp-made:last-of-type { margin-bottom: 64px; }
+.psp-made__pic { display: block; border-radius: 8px; overflow: hidden; aspect-ratio: 683 / 430; background: #24344F; }
+.psp-made__pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.psp-navy .psp-made .kit-h3 { color: #24344F; margin: 0 0 8px; }
+.kit-page .psp-navy .psp-made a.kit-btn { background: #24344F; color: #F3EEDC; border-color: #24344F; }
+.kit-page .psp-navy .psp-made a.kit-btn--outline { background: transparent; color: #24344F; }
+.psp-designs { list-style: none; margin: 0 0 32px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.psp-design { display: flex; flex-direction: column; border: 1px solid rgba(243, 238, 220, .4); border-radius: 10px; background: rgba(243, 238, 220, .06); overflow: hidden; }
+.kit-page .psp-design__link { display: block; flex: 1; color: #F3EEDC; border: 0; text-decoration: none; }
+.psp-design__pic { display: block; aspect-ratio: 683 / 430; overflow: hidden; background: #F3EEDC; }
+.psp-design__pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.psp-design__plain { position: relative; display: flex; align-items: center; justify-content: center; height: 100%; padding: 16px; text-align: center; font-family: var(--kit-font-heading); font-size: 24px; background: #F3EEDC; color: #24344F; }
+.psp-design__plain i { position: absolute; left: 0; right: 0; top: 0; height: 18%; }
+.psp-design__name { display: block; padding: 14px 18px 0; font-size: 19px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.psp-design__link:hover .psp-design__name { text-decoration-thickness: 3px; }
+.psp-design__line { display: block; padding: 4px 18px 6px; font-size: 16px; color: #E6DFC8; }
+.kit-page .psp-design__add { display: flex; align-items: center; min-height: 48px; margin: 0 18px; border: 0; border-top: 1px solid rgba(243, 238, 220, .3); font-size: 16px; color: #F3EEDC; text-decoration: underline; text-underline-offset: 4px; }
+.psp-for__any { margin-top: 64px; }
+.psp-for__cta { margin-top: 30px; }
+
+@media (max-width: 1000px) {
+  .psp-jobs__groups, .psp-designs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .psp-jobs__letter .psp-jobs__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .psp-finder--jobs { margin-bottom: 40px; }
+  .psp-finder--jobs .psp-finder__input { font-size: 18px; padding: 15px 12px 15px 46px; }
+  .psp-finder__glass { left: 16px; width: 20px; height: 20px; margin-top: -10px; }
+  .psp-finder--jobs .psp-finder__go { padding-left: 20px; padding-right: 20px; }
+  .psp-popular ul { gap: 8px; }
+  .kit-page .psp-popular a { font-size: 16px; padding: 8px 14px; }
+  .psp-jobs__groups { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .psp-jobs__group { padding: 16px 16px 10px; }
+  .psp-jobs__letter .psp-jobs__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .psp-jobs__views { width: 100%; }
+  .psp-jobs__views button { flex: 1; padding: 8px 6px; }
+  .psp-made { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 12px; }
+  .psp-made:last-of-type { margin-bottom: 48px; }
+}
+@media (max-width: 600px) { .psp-designs { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+.psp-design--own { grid-column: span 2; justify-content: center; align-items: flex-start; gap: 12px; padding: 28px; background: #F3EEDC; color: #172338; }
+.psp-design--own b { font-size: 22px; line-height: 1.3; }
+.psp-design--own span { font-size: 17px; max-width: 46ch; }
+.kit-page .psp-navy .psp-design--own a.kit-btn { background: #24344F; color: #F3EEDC; border-color: #24344F; }
+@media (max-width: 600px) { .psp-design--own { grid-column: auto; padding: 22px 18px; } }
+.psp-jobs__note { margin: 28px auto 0; max-width: 60ch; text-align: center; font-size: 17px; color: #E6DFC8; }
+/* the same search on the home page, in its own navy panel */
+.psp-finder-box { border-radius: 14px; padding: 34px 24px; margin: 0 0 40px; }
+.psp-finder-box .psp-finder--jobs { margin-bottom: 0; }
+@media (max-width: 700px) { .psp-finder-box { padding: 24px 14px; margin-bottom: 28px; } }

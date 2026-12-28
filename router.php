@@ -5,6 +5,8 @@ if (preg_match('#^/(includes|private-data|\.git)(/|$)#', $path)) { http_response
 $map = ['/robots.txt' => 'robots.php', '/sitemap.xml' => 'sitemap.php', '/llms.txt' => 'llms.php'];
 if (isset($map[$path])) { require __DIR__ . '/' . $map[$path]; return true; }
 if ($path !== '/' && is_file(__DIR__ . $path)) return false;
+if (preg_match('#^/websites-for/([a-z0-9-]+)/?$#', $path, $m)) { $_GET['job'] = $m[1]; require __DIR__ . '/websites-for.php'; return true; }
+if (is_file(__DIR__ . rtrim($path, '/') . '/index.html')) { readfile(__DIR__ . rtrim($path, '/') . '/index.html'); return true; }
 $name = trim($path, '/');
 if ($name === '') { require __DIR__ . '/index.php'; return true; }
 if (preg_match('/^[a-z0-9-]+$/', $name) && is_file(__DIR__ . "/$name.php")) { require __DIR__ . "/$name.php"; return true; }

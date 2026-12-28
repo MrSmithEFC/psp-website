@@ -18,6 +18,9 @@ RewriteRule ^robots\.txt$ robots.php [L]
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
 RewriteRule ^llms\.txt$ llms.php [L]
 
+# One page for each profession: /websites-for/plumber
+RewriteRule ^websites-for/([a-z0-9-]+)/?$ websites-for.php?job=$1 [L]
+
 # Clean addresses: /websites serves websites.php
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

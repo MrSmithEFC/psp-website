@@ -62,3 +62,11 @@ counter also adds up how many visitors from each place send an enquiry (steps na
 your own). The website itself keeps and sends nothing about where somebody came from, only their own answer to "How did you hear about
 us?" (`includes/lead-source.php`). Don't add referrer, UTM or advert details to an enquiry: that needs the visitor's permission first.
 The 250 example websites have their own files and aren't counted.
+
+## Professions first
+
+Visitors find examples by profession. Every profession has a page: `/websites-for/plumber` (`websites-for.php`).
+Example numbers, folders and addresses are unchanged. Before building an upload, refresh the list and check it:
+
+    python3 scripts/update-professions.py
+    php scripts/check-professions.php
