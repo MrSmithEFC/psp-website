@@ -52,7 +52,7 @@ for folder in sorted(os.listdir(base)):
     text = open(made, encoding='utf-8').read() if os.path.exists(made) else ''
     colours, fonts = look(text), re.search(r'^FONTS?:(.*)$', text, re.M | re.I)
     if not colours or not fonts: print('NO COLOURS OR FONTS in made-for.txt:', folder); continue
-    f = [re.sub(r'\(.*?\)|\b(Bold|\d{3})\b| and .*| in .*', '', x).strip() for x in re.sub(r'\([^)]*\)', '', fonts[1]).split(',')]
+    f = [re.sub(r'\(.*?\)|\b(Bold|\d{3})\b| and .*| in .*', '', x).strip() for x in re.sub(r'\([^)]*\)', '', fonts[1].replace('+', ',')).split(',')]
     f = [x for x in f if re.fullmatch(r'[A-Z][A-Za-z0-9 ]+', x) and 'licence' not in x.lower()]
     if not f: print('NO FONT NAME:', folder); continue
     extra.append({'c': code, 'n': folder[6:], **colours, 'hf': f[0], 'bf': f[1] if len(f) > 1 else f[0]})
@@ -60,3 +60,5 @@ for folder in sorted(os.listdir(base)):
 with open(os.path.join(HERE, 'includes/templates-made.json'), 'w', encoding='utf-8') as f:
     f.write('[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in extra) + '\n]\n')
 print(len(extra), 'looks for websites made for one job')
+lost = {m for j in out for m in j['m']} - have - {x['c'] for x in extra}
+if lost: sys.exit('STOP: no colours or fonts for ' + ', '.join(sorted(lost)) + '. Put them right before committing.')

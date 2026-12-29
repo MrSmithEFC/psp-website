@@ -25,7 +25,6 @@ $others = array_values(array_filter($here, fn($x) => substr($x['code'], 0, 2) !=
 $seed = crc32($slug) % 97;
 usort($others, fn($a, $b) => crc32($seed . $a['code']) <=> crc32($seed . $b['code']));
 $as = $job['as'];                              // in this job's own words
-$asOther = $as !== '' ? $as : $job['c'];       // or its category's, on another trade's design
 $features = (require __DIR__ . '/includes/examples.php')[(int)$job['c'] - 1][2];
 $palettes = array_column(require __DIR__ . '/includes/templates.php', null, 'c');
 
@@ -69,7 +68,7 @@ page_hero('Websites', $name . ' websites', 'Pick the look you like best. We\'ll 
 <?php endif; ?>
 <?php if ($usual): ?>
     <?php section_head($made ? 'More to choose from' : 'Start here', $as !== '' ? 'See each design as: ' . $name : 'Designs that suit this job',
-        $as !== '' ? 'The pictures show the design. Open one and it fills with words and photos for this job.' : 'These were made for a business like yours. Open one to have a look around.'); ?>
+        $as !== '' ? 'The pictures show the design. Open one and it fills with words and photos for this job.' : 'These were made for businesses close to yours. Open one to have a look around, and we\'ll write yours for you.'); ?>
     <ul class="psp-designs"><?php foreach ($usual as $x) $card($x, $as, $as !== '' ? 'Opens as: ' . $name : 'Example ' . $x['code']); ?>
         <li class="psp-design psp-design--own"><b>Have your own colours or logo?</b><span>Pick any design you like the shape of. We'll put it in your colours, with your own photos.</span><a class="kit-btn" href="/contact?job=<?= rawurlencode($name) ?>">Tell us about yours</a></li>
     </ul>
@@ -79,9 +78,9 @@ page_hero('Websites', $name . ' websites', 'Pick the look you like best. We\'ll 
 <?php endif; ?>
 <?php if ($others): ?>
     <div class="psp-for__any">
-    <?php section_head('Any look you like', 'You\'re not limited to those', 'Every one of our designs can be shown for your kind of work. Here are some from other trades.'); ?>
-    <ul class="psp-designs" id="psp-any"><?php foreach (array_slice($others, 0, 6) as $x) $card($x, $asOther, $as !== '' ? 'Opens as: ' . $name : 'Opens with words for your kind of work'); ?></ul>
-    <template id="psp-any-more"><?php foreach (array_slice($others, 6) as $x) $card($x, $asOther, $as !== '' ? 'Opens as: ' . $name : 'Opens with words for your kind of work'); ?></template>
+    <?php section_head('Any look you like', 'You\'re not limited to those', $as !== '' ? 'Every one of our designs can be shown for your kind of work. Here are some from other trades.' : 'We can build yours from any of our designs. Here are some from other trades.'); ?>
+    <ul class="psp-designs" id="psp-any"><?php foreach (array_slice($others, 0, 6) as $x) $card($x, $as, $as !== '' ? 'Opens as: ' . $name : 'Example ' . $x['code']); ?></ul>
+    <template id="psp-any-more"><?php foreach (array_slice($others, 6) as $x) $card($x, $as, $as !== '' ? 'Opens as: ' . $name : 'Example ' . $x['code']); ?></template>
     <div class="kit-btn-row"><a class="kit-btn kit-btn--outline" id="psp-any-button" href="/examples/">Show more designs</a></div>
     </div>
 <?php endif; ?>
