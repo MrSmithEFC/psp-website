@@ -298,3 +298,8 @@
 .psp-finder-box { border-radius: 14px; padding: 34px 24px; margin: 0 0 40px; }
 .psp-finder-box .psp-finder--jobs { margin-bottom: 0; }
 @media (max-width: 700px) { .psp-finder-box { padding: 24px 14px; margin-bottom: 28px; } }
+
+/* About page: "Why Publications?" in A note from Paul. Cream card (#FBF8EE), brass-gold left bar (#B8935A, decoration only), navy words (#24344F on cream: about 11 to 1). */
+.psp-about-why { background: #FBF8EE; border: 1px solid #D9CFB3; border-left: 4px solid #B8935A; padding: 20px 24px; margin: 28px 0; }
+.psp-about-why__title { font-family: var(--kit-font-heading); color: #24344F; font-size: 20px; letter-spacing: .06em; margin: 0 0 8px; }
+.psp-about-why p { color: #24344F; margin: 0; }
