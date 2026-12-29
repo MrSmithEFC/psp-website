@@ -68,7 +68,7 @@ page_hero('Websites', $name . ' websites', 'Pick the look you like best. We\'ll 
 <?php endif; ?>
 <?php if ($usual): ?>
     <?php section_head($made ? 'More to choose from' : 'Start here', $as !== '' ? 'See each design as: ' . $name : 'Designs that suit this job',
-        $as !== '' ? 'The pictures show the design. Open one and it fills with words and photos for this job.' : 'These were made for businesses close to yours. Open one to have a look around, and we\'ll write yours for you.'); ?>
+        $as !== '' ? 'The pictures show the design. Open one and it fills with words for this job. Then press its switch to see the photos.' : 'These were made for businesses close to yours. Open one to have a look around, and we\'ll write yours for you.'); ?>
     <ul class="psp-designs"><?php foreach ($usual as $x) $card($x, $as, $as !== '' ? 'Opens as: ' . $name : 'Example ' . $x['code']); ?>
         <li class="psp-design psp-design--own"><b>Have your own colours or logo?</b><span>Pick any design you like the shape of. We'll put it in your colours, with your own photos.</span><a class="kit-btn" href="/contact?job=<?= rawurlencode($name) ?>">Tell us about yours</a></li>
     </ul>
