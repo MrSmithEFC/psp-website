@@ -25,7 +25,14 @@ $others = array_values(array_filter($here, fn($x) => substr($x['code'], 0, 2) !=
 $seed = crc32($slug) % 97;
 usort($others, fn($a, $b) => crc32($seed . $a['code']) <=> crc32($seed . $b['code']));
 $as = $job['as'];                              // in this job's own words
-$features = (require __DIR__ . '/includes/examples.php')[(int)$job['c'] - 1][2];
+$cards = psp_profession_cards($as);           // the pictures taken as this job: only these are shown first
+$pictured = [];
+foreach ($cards as $code => $pic) if (isset($here[$code])) $pictured[] = ['thumb' => $pic, 'code' => $code] + $here[$code];
+if ($pictured) $usual = array_values(array_filter($usual, fn($x) => !isset($cards[$x['code']])));
+$rest = $pictured ? array_merge($usual, array_values(array_filter($others, fn($x) => !isset($cards[$x['code']])))) : $others;
+// The type-of-work list names one trade's extras (Gas Safe, MOTs), so a job with words of its own gets the general one.
+$features = $pictured || $made ? ['Your services and prices, set out clearly', 'Bookings, orders or enquiries, whichever suits you', 'Your own photos and customer reviews']
+    : (require __DIR__ . '/includes/examples.php')[(int)$job['c'] - 1][2];
 $palettes = array_column(require __DIR__ . '/includes/templates.php', null, 'c');
 
 $page = ['title' => $name . ' websites', 'nav' => 'websites', 'scripts' => ['/assets/js/professions.js'],
@@ -45,7 +52,7 @@ $card = function (array $x, string $as, string $line) use ($name, $palettes): vo
         </li>
 <?php };
 require __DIR__ . '/includes/header.php';
-page_hero('Websites', $name . ' websites', 'Pick the look you like best. We\'ll build yours around your own business, in your own words.', 'real/websites.jpg');
+page_hero('Websites', $name . ' websites', 'Pick the look you like best. We\'ll build yours around your own business, in your own words.', 'package.jpg');
 ?>
 <section class="kit-section psp-navy psp-examples-band psp-for" id="examples">
 <div class="kit-container">
@@ -66,21 +73,23 @@ page_hero('Websites', $name . ' websites', 'Pick the look you like best. We\'ll 
     </article>
     <?php endforeach; ?>
 <?php endif; ?>
-<?php if ($usual): ?>
+<?php if ($pictured || $usual): ?>
     <?php section_head($made ? 'More to choose from' : 'Start here', $as !== '' ? 'See each design as: ' . $name : 'Designs that suit this job',
-        $as !== '' ? 'The pictures show the design. Open one and it fills with words for this job. Then press its switch to see the photos.' : 'These were made for businesses close to yours. Open one to have a look around, and we\'ll write yours for you.'); ?>
-    <ul class="psp-designs"><?php foreach ($usual as $x) $card($x, $as, $as !== '' ? 'Opens as: ' . $name : 'Example ' . $x['code']); ?>
-        <li class="psp-design psp-design--own"><b>Have your own colours or logo?</b><span>Pick any design you like the shape of. We'll put it in your colours, with your own photos.</span><a class="kit-btn" href="/contact?job=<?= rawurlencode($name) ?>">Tell us about yours</a></li>
+        $pictured ? 'Each picture shows a design filled in for this job. Open one, then press its switch to see the photos.'
+        : ($as !== '' ? 'The pictures show the design. Open one and it fills with words for this job. Then press its switch to see the photos.' : 'These were made for businesses close to yours. Open one to have a look around, and we\'ll write yours for you.')); ?>
+    <ul class="psp-designs"><?php foreach ($pictured ?: $usual as $x) $card($x, $as, $as !== '' ? 'Opens as: ' . $name : 'Example ' . $x['code']); ?>
+        <li class="psp-design psp-design--own<?= $pictured && count($pictured) % 3 === 0 ? ' psp-design--wide' : '' ?>"><b>Have your own colours or logo?</b><span>Pick any design you like the shape of. We'll put it in your colours, with your own photos.</span><a class="kit-btn" href="/contact?job=<?= rawurlencode($name) ?>">Tell us about yours</a></li>
     </ul>
 <?php elseif (!$made): ?>
     <?php section_head('Start here', 'Let\'s talk about yours', 'Tell us about your business and we\'ll show you designs to suit it.'); ?>
     <div class="kit-btn-row"><a class="kit-btn" href="/contact?job=<?= rawurlencode($name) ?>">Tell us about your business</a></div>
 <?php endif; ?>
-<?php if ($others): ?>
+<?php if ($rest): ?>
     <div class="psp-for__any">
-    <?php section_head('Any look you like', 'You\'re not limited to those', $as !== '' ? 'Every one of our designs can be shown for your kind of work. Here are some from other trades.' : 'We can build yours from any of our designs. Here are some from other trades.'); ?>
-    <ul class="psp-designs" id="psp-any"><?php foreach (array_slice($others, 0, 6) as $x) $card($x, $as, $as !== '' ? 'Opens as: ' . $name : 'Example ' . $x['code']); ?></ul>
-    <template id="psp-any-more"><?php foreach (array_slice($others, 6) as $x) $card($x, $as, $as !== '' ? 'Opens as: ' . $name : 'Example ' . $x['code']); ?></template>
+    <?php // Pictured in their own trades, so they only appear when somebody asks for them.
+    section_head('Any look you like', 'You\'re not limited to those', $as !== '' ? 'Every one of our designs can be shown for your kind of work. The others are pictured in their own trades, and change to yours when you open them.' : 'We can build yours from any of our designs. The others are pictured in their own trades.'); ?>
+    <ul class="psp-designs" id="psp-any"></ul>
+    <template id="psp-any-more"><?php foreach ($rest as $x) $card($x, $as, $as !== '' ? 'Opens as: ' . $name : 'Example ' . $x['code']); ?></template>
     <div class="kit-btn-row"><a class="kit-btn kit-btn--outline" id="psp-any-button" href="/examples/">Show more designs</a></div>
     </div>
 <?php endif; ?>

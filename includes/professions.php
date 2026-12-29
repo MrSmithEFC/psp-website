@@ -50,13 +50,16 @@ function psp_professions(): array
     if ($out !== null) return $out;
     $map = [];
     foreach (psp_profession_map() as $j) $map[$j['n']] = $j;
+    // Jobs whose own words are on this server now, so new ones join in as soon as the examples are uploaded.
+    $words = array_flip(array_map(fn($f) => basename($f, '.js'), glob(dirname(__DIR__) . '/examples/_psp/as/[0-9][0-9]-*.js') ?: []));
     $out = [];
     foreach (psp_job_types()['list'] as $j) {
         $m = $map[$j['n']] ?? null;
         $slug = str_replace(' ', '-', PspJobMatch::plain($j['n']));   // cafe, childrens-dentist
         if ($slug === '' || isset($out[$slug])) continue;
         $cat = $m['c'] ?? $j['c'];
-        $out[$slug] = ['n' => $j['n'], 'c' => $cat, 'w' => $j['p'] ?? $j['w'], 's' => $slug, 'as' => !empty($m['o']) ? $cat . '-' . example_job_slug($j['n']) : '', 'made' => $m['m'] ?? []];
+        $as = $cat . '-' . example_job_slug($j['n']);
+        $out[$slug] = ['n' => $j['n'], 'c' => $cat, 'w' => $j['p'] ?? $j['w'], 's' => $slug, 'as' => !empty($m['o']) || isset($words[$as]) ? $as : '', 'made' => $m['m'] ?? []];
     }
     return $out;
 }
@@ -93,6 +96,20 @@ function psp_profession_made(array $p): array
     [$code, $end] = PSP_PROFESSION_OPENS[$p['n']] ?? ['', ''];
     $out = array_values(array_filter(array_map(fn($c) => $here[$c] ?? null, $p['made'])));
     foreach ($out as &$x) if ($x['code'] === $code) $x['url'] .= $end;
+    return $out;
+}
+
+/**
+ * Card pictures of the general designs taken as this profession (Mr Smith 29 Dec 2026: typing "window fitter" must not show
+ * plumbers): examples/images/jobs-cards/<as>/<example>.webp. Returns [example => picture address]; empty when there are none.
+ */
+function psp_profession_cards(string $as): array
+{
+    $out = [];
+    if ($as === '') return $out;
+    foreach (glob(dirname(__DIR__) . '/examples/images/jobs-cards/' . $as . '/[0-9][0-9]-[0-9][0-9].webp') ?: [] as $f) {
+        $out[basename($f, '.webp')] = '/examples/images/jobs-cards/' . $as . '/' . basename($f) . '?v=' . filemtime($f);
+    }
     return $out;
 }
 
