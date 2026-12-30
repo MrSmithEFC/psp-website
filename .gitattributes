@@ -1,0 +1,5 @@
+# Files that never go into the upload zips for the host
+README.md export-ignore
+router.php export-ignore
+scripts export-ignore
+.gitattributes export-ignore
