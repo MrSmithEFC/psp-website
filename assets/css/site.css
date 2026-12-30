@@ -727,6 +727,11 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-shot figcaption p { margin: 0; }
 @media (hover: none) { .psp-shot__zoom { opacity: 1; transform: none; } }
 @media (max-width: 960px) { .psp-gallery--3 { grid-template-columns: repeat(2, 1fr); } }
+/* Rows of 2: swap every other pair, so dark screens never sit above each other. */
+@media (min-width: 601px) and (max-width: 960px) {
+  .psp-gallery--3 .psp-shot { order: calc(var(--i) * 2); }
+  .psp-gallery--3 .psp-shot:nth-child(4n+1) { order: calc(var(--i) * 2 + 3); }
+}
 @media (max-width: 600px) { .psp-gallery--3, .psp-gallery--2 { grid-template-columns: 1fr; } }
 
 /* Full-size viewer */

@@ -319,8 +319,8 @@ function dash_gallery(): void {
     $items = require __DIR__ . '/dash-gallery.php';
     $cols = count($items) % 3 === 0 || count($items) > 4 ? 3 : 2; ?>
 <div class="kit-grid psp-gallery psp-gallery--<?= $cols ?>">
-<?php foreach ($items as $it): $full = '/assets/img/dash/' . $it['img'] . '.jpg'; ?>
-    <figure class="kit-card psp-shot">
+<?php foreach ($items as $i => $it): $full = '/assets/img/dash/' . $it['img'] . '.jpg'; ?>
+    <figure class="kit-card psp-shot" style="--i:<?= (int)$i ?>">
         <a class="psp-shot__link" href="<?= e($full) ?>" data-psp-zoom data-caption="<?= e($it['title']) ?>" aria-label="Enlarge: <?= e($it['title']) ?>">
             <img src="/assets/img/dash/<?= e($it['img']) ?>-thumb.jpg" alt="Dashboard screen: <?= e($it['title']) ?>" width="960" height="600" loading="lazy">
             <span class="psp-shot__zoom" aria-hidden="true">Click to enlarge</span>
