@@ -6,6 +6,7 @@ require_once __DIR__ . '/includes/price-list.php';
 $config['token_packs'] = psp_token_packs($config['token_packs']);
 require_once __DIR__ . '/includes/parts.php';
 require_once __DIR__ . '/includes/seo.php';
+require_once __DIR__ . '/includes/professions.php';
 header('Content-Type: text/plain; charset=utf-8');
 if (!psp_is_live($config)) header('X-Robots-Tag: noindex, nofollow');
 $url = rtrim($config['site_url'], '/');
@@ -17,6 +18,7 @@ echo "> {$config['site_name']} ({$config['short_name']}) is a UK business led by
 echo "## Key facts\n\n";
 echo "- Based in the UK; works with businesses across the {$config['area_served']} by phone and video call\n";
 echo "- Services: websites, custom software, business dashboards, or all three planned together (The Package)\n";
+echo "- Example websites to look at: " . psp_example_count() . ", for hundreds of jobs, trades and professions\n";
 echo "- First consultation: free, by phone or video call, no obligation\n";
 echo "- How it works: get in touch, free consultation, written plan costed in tokens, buy tokens, work begins\n";
 echo "- Token packs: " . implode('; ', array_map(fn($p) => $p['tokens'] . ' for ' . $p['price'], $config['token_packs'])) . " (not VAT registered)\n";

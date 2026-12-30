@@ -61,7 +61,7 @@ are on `/privacy`. Since 28 Dec 2026 the
 counter also adds up how many visitors from each place send an enquiry (steps named "Sent ...": the contact page's thank-you, and Build
 your own). The website itself keeps and sends nothing about where somebody came from, only their own answer to "How did you hear about
 us?" (`includes/lead-source.php`). Don't add referrer, UTM or advert details to an enquiry: that needs the visitor's permission first.
-The 250 example websites have their own files and aren't counted.
+The example websites have their own files and aren't counted.
 
 ## Professions first
 

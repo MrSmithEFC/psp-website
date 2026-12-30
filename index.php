@@ -27,7 +27,7 @@ require_once __DIR__ . '/includes/business-finder.php';
     <?php section_head('What we build', 'Three services'); ?>
     <div class="kit-grid kit-grid--3">
         <?php
-        service_card('Websites', 'Fast, clear websites that win you enquiries and are easy to keep up to date. 250 examples to start from.', '/websites', 'real/websites.jpg', 'A website that works as hard as you do');
+        service_card('Websites', 'Fast, clear websites that win you enquiries and are easy to keep up to date. ' . psp_example_count() . ' examples to start from.', '/websites', 'real/websites.jpg', 'A website that works as hard as you do');
         service_card('Software', 'Ready-made add-ons that replace the apps you rent, bought once with tokens.', '/software', 'real/software.jpg', 'Software shaped around your business');
         service_card('Dashboards', 'One login for everything you run. Yours to use forever, with no monthly software subscriptions. You just pay for hosting.', '/dashboards', 'real/dashboards.jpg', 'Everything you run, in one place');
         ?>
@@ -39,11 +39,11 @@ require_once __DIR__ . '/includes/business-finder.php';
 
 <section class="kit-section kit-section--alt psp-ex3-band">
 <div class="kit-container">
-    <?php section_head('Pick a look you love', 'Websites with dashboards to match', 'A few of our 250 example websites, each with its dashboard in the same colours. Or keep your own colours: everything still matches.'); ?>
+    <?php section_head('Pick a look you love', 'Websites with dashboards to match', 'A few of our ' . psp_example_count() . ' example websites, each with its dashboard in the same colours. Or keep your own colours: everything still matches.'); ?>
     <div class="psp-navy psp-finder-box"><?php profession_finder('What do you do?', false); ?></div>
     <?php home_examples(); ?>
     <p class="psp-swipe-hint" aria-hidden="true">Swipe to see more →</p>
-    <div class="kit-btn-row"><a class="kit-btn kit-btn--outline" href="/websites#examples">Browse all 250 examples</a></div>
+    <div class="kit-btn-row"><a class="kit-btn kit-btn--outline" href="/websites#examples">Browse all <?= psp_example_count() ?> examples</a></div>
 </div>
 </section>
 

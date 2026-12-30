@@ -1,5 +1,5 @@
 <?php
-// The 250 example website templates, plus extras made for one job (11-11, golf professionals): code, name, colour palette and fonts.
+// The first 250 example website templates, plus extras made for one job (11-11, golf professionals): code, name, colour palette and fonts.
 // Made from "Best Websites by Category - with Templates v2.xlsx" (Templates sheet).
 // bg = background, tx = text, pr = primary, ac = accent, pa = panel; hf/bf = heading/body font.
 // The other websites made for one job (18-11, 03-11...) are in templates-made.json, written by scripts/update-professions.py.

@@ -4,6 +4,7 @@
 session_start();
 $config = require __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/example-lookup.php';
+require_once __DIR__ . '/includes/professions.php';   // how many examples there are
 require_once __DIR__ . '/includes/build-preview.php';
 
 $categories = require __DIR__ . '/includes/examples.php';
@@ -286,7 +287,7 @@ page_hero('Build your own', 'See your project come together', 'Three simple step
 <section class="kit-section psp-build-steps-wrap">
 <div class="kit-container">
     <ol class="psp-build-steps" aria-label="The three steps">
-        <li><a href="#stage-1"><span class="psp-build-steps__n">1</span><span><b>Pick your website</b><small>Choose from 250 examples</small></span></a></li>
+        <li><a href="#stage-1"><span class="psp-build-steps__n">1</span><span><b>Pick your website</b><small>Choose from <?= psp_example_count() ?> examples</small></span></a></li>
         <li><a href="#stage-2"><span class="psp-build-steps__n">2</span><span><b>See your dashboard</b><small>In the same colours</small></span></a></li>
         <li><a href="#stage-3"><span class="psp-build-steps__n">3</span><span><b>Add your business</b><small>We put your own content in</small></span></a></li>
     </ol>

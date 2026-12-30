@@ -83,6 +83,15 @@ function psp_examples_here(): array
     return $out;
 }
 
+/**
+ * How many example websites there are to look at: counted from the examples on this server, so the number on the pages
+ * looks after itself when more are uploaded. Without the examples (a preview on a PC) it counts the list in templates.php.
+ */
+function psp_example_count(): int
+{
+    return count(psp_examples_here()) ?: count(require __DIR__ . '/templates.php');
+}
+
 /** Examples that serve several jobs and can open on the right one: profession => [example, address ending]. */
 const PSP_PROFESSION_OPENS = [
     'Mosque' => ['24-11', '?for=mosque'], 'Temple' => ['24-11', '?for=hindu'], 'Tennis club' => ['24-12', '?for=tennis'],
