@@ -22,7 +22,7 @@ echo "- Example websites to look at: " . psp_example_count() . ", for hundreds o
 echo "- First consultation: free, by phone or video call, no obligation\n";
 echo "- How it works: get in touch, free consultation, written plan costed in tokens, buy tokens, work begins\n";
 echo "- Token packs: " . implode('; ', array_map(fn($p) => $p['tokens'] . ' for ' . $p['price'], $config['token_packs'])) . " (not VAT registered)\n";
-echo "- Clients see every token used and get a summary email each evening\n";
+echo "- Clients see every token used and get a summary email on the evening of any day tokens are used\n";
 echo "- Clients own their words, photos, logo and customer records, and the pages made only for them\n";
 echo "- Dashboards and add-ons are made and hosted by {$config['short_name']}: bought once and the client's to use with no end date and no monthly software subscription, for as long as the hosting is paid for\n";
 echo "- Websites and dashboards are hosted on UK servers\n";

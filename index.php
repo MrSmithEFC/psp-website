@@ -97,7 +97,7 @@ require_once __DIR__ . '/includes/business-finder.php';
             <span class="kit-label">Tokens</span>
             <h2 class="kit-h2">Simple, fair tokens</h2>
             <?= wave() ?>
-            <p class="psp-lead">One token is 30 minutes of work. You buy tokens up front, see each one used, and get a summary every evening. No surprise invoices.</p>
+            <p class="psp-lead">One token is 30 minutes of work. You buy tokens up front, see each one used, and get an evening summary on any day we use them. No surprise invoices.</p>
             <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn kit-btn--outline" href="/how-it-works">How tokens work</a><a class="kit-btn kit-btn--outline" href="/prices">See every price</a></div>
         </div>
         <div><?php token_prices($config); ?></div>

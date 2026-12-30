@@ -46,7 +46,7 @@ function steps(): void { ?>
     <li class="kit-step"><span class="kit-step__number" aria-hidden="true">2</span><div><h3 class="kit-h3 kit-step__title">Free consultation</h3><p class="kit-step__text">A phone or video call. We talk it through and map out how it should work.</p></div></li>
     <li class="kit-step"><span class="kit-step__number" aria-hidden="true">3</span><div><h3 class="kit-h3 kit-step__title">Your plan and costing</h3><p class="kit-step__text">A written plan of what we'll build, estimated in tokens.</p></div></li>
     <li class="kit-step"><span class="kit-step__number" aria-hidden="true">4</span><div><h3 class="kit-h3 kit-step__title">Buy tokens</h3><p class="kit-step__text">Choose a pack in your client account.</p></div></li>
-    <li class="kit-step"><span class="kit-step__number" aria-hidden="true">5</span><div><h3 class="kit-h3 kit-step__title">Work begins</h3><p class="kit-step__text">See every token used, with a summary each evening.</p></div></li>
+    <li class="kit-step"><span class="kit-step__number" aria-hidden="true">5</span><div><h3 class="kit-h3 kit-step__title">Work begins</h3><p class="kit-step__text">See every token used, with a summary that evening.</p></div></li>
 </ol>
 <?php }
 

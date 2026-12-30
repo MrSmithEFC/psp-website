@@ -66,7 +66,7 @@ page_hero('Software', 'Software shaped around your business', 'Not the other way
     <article class="kit-card kit-corners">
         <span class="kit-corners__marks" aria-hidden="true"></span>
         <h3 class="kit-h3 kit-card__title">PSP Tokens</h3>
-        <p class="kit-card__text">Pre-paid time tracking for client work. Clients buy tokens, see every one used, and get an evening summary. It's what we use ourselves, and it can be set up in your own brand.</p>
+        <p class="kit-card__text">Pre-paid time tracking for client work. Clients buy tokens, see every one used, and get an evening summary on any day they're used. It's what we use ourselves, and it can be set up in your own brand.</p>
     </article>
 </div>
 </section>

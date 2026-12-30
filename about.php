@@ -61,7 +61,7 @@ page_hero('About', 'The architect behind it', 'We design it properly first, then
         </article>
         <article class="psp-light-card">
             <h3 class="kit-h3 psp-light-card__title"><svg class="kit-icon psp-light-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M7 15h4"/></svg>Clear costs</h3>
-            <p>You see the plan and its cost in tokens before anything starts, and every token used afterwards, with a summary each evening. You only ever pay for time spent.</p>
+            <p>You see the plan and its cost in tokens before anything starts, and every token used afterwards, with an evening summary on any day we use them. You only pay for the work we do and the set prices you've agreed, such as add-ons and hosting.</p>
         </article>
     </div>
 </div>
@@ -69,7 +69,7 @@ page_hero('About', 'The architect behind it', 'We design it properly first, then
 
 <section class="kit-section kit-section--alt">
 <div class="kit-container">
-    <?php section_head('Our standards', 'Planned, built, tested, supported', 'Every system is designed by Paul and built by our team, with Paul overseeing every stage from first plan to final check.'); ?>
+    <?php section_head('Our standards', 'Planned, built, tested, supported', 'Every system is designed by Paul and built by us, with Paul overseeing every stage from first plan to final check.'); ?>
     <div class="kit-grid kit-grid--4 psp-light-grid">
         <article class="psp-light-card">
             <h3 class="kit-h3 psp-light-card__title"><svg class="kit-icon psp-light-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg>Planned</h3>

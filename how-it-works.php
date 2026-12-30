@@ -20,7 +20,7 @@ page_hero('How it works', 'From first chat to first build', 'Five simple steps, 
             <?php psp_list([
                 'Buy tokens up front in your client account.',
                 'See the tokens used each day and your balance.',
-                'Get a summary email every evening with what was done.',
+                'Get a summary email in the evening, on any day we use your tokens.',
                 'We\'ll let you know before you run low.',
             ]); ?>
             <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn kit-btn--outline" href="/estimate">Estimate my project</a><a class="kit-btn kit-btn--outline" href="/faq">Questions and answers</a></div>
