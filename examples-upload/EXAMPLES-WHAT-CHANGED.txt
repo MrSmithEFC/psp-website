@@ -1,0 +1,8 @@
+Example websites, small update, 30 December 2026
+Upload: psp-examples-CHANGES-latest.zip (about 11 MB)
+Extract it in the preview website's own folder (the one with index.php in it), and replace files when asked.
+What's new:
+- A copyright notice at the bottom of every example page, with a link to the prices page.
+- Rewired Partners taken out for now.
+- Hidden markers in every page and design, so a copy can be traced back to you.
+- Known website-copying programs are turned away.
