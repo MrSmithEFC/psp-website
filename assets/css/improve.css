@@ -303,3 +303,7 @@
 .psp-about-why { background: #FBF8EE; border: 1px solid #D9CFB3; border-left: 4px solid #B8935A; padding: 20px 24px; margin: 28px 0; }
 .psp-about-why__title { font-family: var(--kit-font-heading); color: #24344F; font-size: 20px; letter-spacing: .06em; margin: 0 0 8px; }
 .psp-about-why p { color: #24344F; margin: 0; }
+
+/* Trust strip (every page): "Yours to use forever" with the hosting said right beneath it (30 Dec 2026) */
+.psp-trust__list small { display: block; margin-top: 3px; font-family: var(--kit-font-body, inherit); font-size: 15px; letter-spacing: 0; text-transform: none; color: #F3EEDC; }
+@media (max-width: 600px) { .psp-trust__list small { font-size: 14px; line-height: 1.3; } }

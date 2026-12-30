@@ -29,7 +29,7 @@ require_once __DIR__ . '/includes/business-finder.php';
         <?php
         service_card('Websites', 'Fast, clear websites that win you enquiries and are easy to keep up to date. 250 examples to start from.', '/websites', 'real/websites.jpg', 'A website that works as hard as you do');
         service_card('Software', 'Ready-made add-ons that replace the apps you rent, bought once with tokens.', '/software', 'real/software.jpg', 'Software shaped around your business');
-        service_card('Dashboards', 'One login for everything you run. Replace separate subscriptions with one place that\'s yours.', '/dashboards', 'real/dashboards.jpg', 'Everything you run, in one place');
+        service_card('Dashboards', 'One login for everything you run. Yours to use forever, with no monthly software subscriptions. You just pay for hosting.', '/dashboards', 'real/dashboards.jpg', 'Everything you run, in one place');
         ?>
     </div>
     <p class="psp-swipe-hint" aria-hidden="true">Swipe to see all three →</p>

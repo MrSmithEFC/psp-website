@@ -15,9 +15,9 @@ return [
         ['Can I get a refund?', 'Tokens are not refunded through your client account. If something has gone wrong, please contact us and we will put it right.'],
     ],
     'Ownership' => [
-        ['Who owns what you build?', 'You do. Once paid for, your website content and the software built specifically for you belong to you. Our own products, such as our token system, are licensed to you rather than sold outright.'],
-        ['What if I want to move on?', 'Because the work belongs to you, you can take it with you. We will help you move it to its new home.'],
-        ['Will I be locked into monthly subscriptions?', 'No. The point of a system built for you is that you stop renting your business back each month. You will still have modest running costs such as hosting, and we will set those out clearly in your plan.'],
+        ['Who owns what you build?', 'Your words, photos, logo and customer records are always yours. Once paid for, so are the words, pictures and pages we make only for you. Our website designs, dashboard and add-ons are made for many businesses, so they stay ours, but they are yours to use forever. No monthly software subscriptions. You just pay for hosting. We host every dashboard ourselves and look after it for you, so there is no software for you to look after and we do not hand over a copy of it. If you would like something kept only for you, tell us before we start and we will agree it in your plan.'],
+        ['What if I want to move on?', 'You can take your website and your customer records with you, and we can help you move them to their new home using tokens. Your dashboard and add-ons stay with us, because we host them, but you can carry on using them for as long as you pay for the hosting. If you would rather stop, we will give you a copy of your records.'],
+        ['Will I be locked into monthly subscriptions?', 'No. The point of a system built for you is that you stop renting your business back each month. Your dashboard and add-ons are bought once and you just pay for hosting. Your plan sets out that and any other running costs, such as text messages or card fees.'],
     ],
     'Working together' => [
         ['Is the first consultation really free?', 'Yes. It is a phone or video call, whichever suits you, and there is no obligation. You will come away with a clearer picture of what is possible.'],
@@ -28,7 +28,7 @@ return [
         ['Do you work with businesses outside your area?', 'Yes. We are based in the UK and work with businesses across the country by phone and video call.'],
     ],
     'Hosting, support and privacy' => [
-        ['Where will my website live?', 'Our websites are hosted on UK servers. If you already have hosting you are happy with, we can talk about using that instead.'],
+        ['Where will my website live?', 'Our websites are hosted on UK servers. If you already have hosting you are happy with, we can talk about using that for your website instead. Dashboards and add-ons are always hosted by us, so we can look after them properly.'],
         ['Do you look after it afterwards?', 'Yes. We stay with you, improving what we have built and adding features as your business grows, using tokens in the same clear way.'],
         ['Is my information safe with you?', 'This website is hosted in the UK and uses no tracking cookies. We only use the details you send us for the reason you sent them. Read more in our <a class="kit-text-link" href="/privacy">privacy notice</a>.'],
     ],

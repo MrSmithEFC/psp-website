@@ -23,7 +23,7 @@
       out('message').textContent = count === 0
         ? 'Tick the tools you use to see your total.'
         : 'That\'s ' + money(month * 36) + ' over three years on ' + count + ' separate tool' + (count === 1 ? '' : 's') +
-          ', and none of it is yours. We could plan them as one system that you own, so that money builds something for your business instead.';
+          ', and the bills carry on every month. We could plan them as one system, bought once and yours to use forever, so that money builds something for your business instead. You\'d just pay for hosting.';
     };
     sv.addEventListener('input', update);
     sv.addEventListener('change', update);

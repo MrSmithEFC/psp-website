@@ -1,7 +1,7 @@
 <?php
-$page = ['title' => 'Dashboards', 'description' => 'One login for everything you run. A business dashboard built around you replaces separate subscriptions with one place that is yours to keep.', 'nav' => 'dashboards'];
+$page = ['title' => 'Dashboards', 'description' => 'One login for everything you run. A business dashboard built around you replaces separate subscriptions with one place that is yours to use, with no monthly software subscriptions.', 'nav' => 'dashboards'];
 require __DIR__ . '/includes/header.php';
-page_hero('Dashboards', 'Everything you run, in one place', 'One login for everything you run. Replace separate subscriptions with one place that\'s yours.', 'real/dashboards.jpg');
+page_hero('Dashboards', 'Everything you run, in one place', 'One login for everything you run, and it\'s yours to use forever. No monthly software subscriptions. You just pay for hosting.', 'real/dashboards.jpg');
 ?>
 <section class="kit-intro">
     <div class="kit-container kit-intro__inner">
@@ -37,7 +37,7 @@ page_hero('Dashboards', 'Everything you run, in one place', 'One login for every
         </article>
         <article class="kit-card psp-cream-card">
             <h3 class="kit-h3 kit-card__title">After</h3>
-            <?php psp_list(['One dashboard, one login', 'All your information in one place', 'Built for your business and owned by you']); ?>
+            <?php psp_list(['One dashboard, one login', 'All your information in one place', 'Built for your business, with no monthly software subscriptions']); ?>
         </article>
     </div>
 </div>

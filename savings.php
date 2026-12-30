@@ -1,7 +1,7 @@
 <?php
 $page = [
     'title' => 'Subscription savings calculator',
-    'description' => 'Tick the apps and subscriptions your business pays for and see what they cost you every year, compared with owning one system built around you.',
+    'description' => 'Tick the apps and subscriptions your business pays for and see what they cost you every year, compared with one system built around you and bought once.',
     'nav' => 'savings',
     'scripts' => ['/assets/js/tools.js'],
 ];
@@ -55,7 +55,7 @@ page_hero('Savings calculator', 'What are your subscriptions costing you?', 'Tic
 
 <section class="kit-section kit-section--alt">
 <div class="kit-container">
-    <?php section_head('Why it adds up', 'Rent it forever, or own it once', ''); ?>
+    <?php section_head('Why it adds up', 'Rent it forever, or buy it once', ''); ?>
     <div class="kit-grid kit-grid--3 psp-light-grid">
         <article class="psp-light-card">
             <h3 class="kit-h3 psp-light-card__title"><svg class="kit-icon psp-light-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg>Subscriptions never end</h3>
@@ -66,8 +66,8 @@ page_hero('Savings calculator', 'What are your subscriptions costing you?', 'Tic
             <p>We plan your website, software and dashboard together, so information is entered once and appears everywhere it's needed.</p>
         </article>
         <article class="psp-light-card">
-            <h3 class="kit-h3 psp-light-card__title"><svg class="kit-icon psp-light-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg>Yours to keep</h3>
-            <p>What we build for you belongs to you. You'll still have modest running costs such as hosting, and your plan sets them out clearly.</p>
+            <h3 class="kit-h3 psp-light-card__title"><svg class="kit-icon psp-light-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg>Yours to use forever</h3>
+            <p>No monthly software subscriptions. You just pay for hosting, and your plan sets out that and any other running costs clearly.</p>
         </article>
     </div>
 </div>

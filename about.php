@@ -56,8 +56,8 @@ page_hero('About', 'The architect behind it', 'We design it properly first, then
             <p>Off-the-shelf tools make you work their way. A system designed for your business works your way, and can change when the way you work changes.</p>
         </article>
         <article class="psp-light-card">
-            <h3 class="kit-h3 psp-light-card__title"><svg class="kit-icon psp-light-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg>Yours to keep</h3>
-            <p>What we build for you is yours. You're not renting your own business back each month from a string of providers.</p>
+            <h3 class="kit-h3 psp-light-card__title"><svg class="kit-icon psp-light-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg>Yours to use</h3>
+            <p>Your words, photos and customer records always belong to you, and your dashboard and add-ons are yours to use for as long as you like. You just pay for hosting, instead of renting your own business back each month from a string of providers.</p>
         </article>
         <article class="psp-light-card">
             <h3 class="kit-h3 psp-light-card__title"><svg class="kit-icon psp-light-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M7 15h4"/></svg>Clear costs</h3>
@@ -98,7 +98,7 @@ page_hero('About', 'The architect behind it', 'We design it properly first, then
         <p>I've spent my working life looking at how things are put together. It's simply the way my mind works. Whatever I'm looking at, I want to know how it works: what each part does, how the parts connect, and why. Anyone can copy something. But until you truly understand it, you can't make it better, and you can't build it to fit a business that works differently. That way of seeing things has shaped everything I've done, including more than 25 years in marketing, where I learned first-hand what brings customers in and what keeps them coming back.</p>
         <p>Again and again, I met the same problem: good businesses held back by systems that were never designed, just added one at a time. A booking app here, a payments service there, a spreadsheet to hold it all together.</p>
         <p>So I set out to do it properly. That's why we design every detail of the systems we build. Every section of your dashboard is there for a reason: to make the most of each part of your business, and to tell you exactly what you need to know, when you need to know it.</p>
-        <p>Paul Smith Publications exists to give growing businesses what larger companies take for granted: a system designed around how they work, built properly, and owned by them.</p>
+        <p>Paul Smith Publications exists to give growing businesses what larger companies take for granted: a system designed around how they work, built properly, and theirs to use for as long as they need it.</p>
         <div class="psp-about-why">
             <h3 class="kit-h3 psp-about-why__title">Why Publications?</h3>
             <p>Because a website, a newspaper or a guide that's always up to date all have to be published. We build it, then we publish it.</p>
