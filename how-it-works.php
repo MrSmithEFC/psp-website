@@ -15,7 +15,7 @@ page_hero('How it works', 'From first chat to first build', 'Five simple steps, 
         <div class="kit-split__body">
             <span class="kit-label">Tokens</span>
             <h2 class="kit-h2">Tokens</h2>
-            <?= wave() ?>
+            <?= title_line() ?>
             <p class="psp-lead">One token is 30 minutes of work. Larger packs cost less per token.</p>
             <?php psp_list([
                 'Buy tokens up front in your client account.',
@@ -34,7 +34,7 @@ page_hero('How it works', 'From first chat to first build', 'Five simple steps, 
     <div class="kit-container kit-intro__inner">
         <span class="kit-label">Clients</span>
         <h2 class="kit-h2">Already a client?</h2>
-        <?= wave() ?>
+        <?= title_line() ?>
         <p class="kit-intro__text">Log in to see your tokens, balance and daily summaries.</p>
         <div class="kit-btn-row"><a class="kit-btn" href="<?= e($config['client_login']) ?>">Client login</a><a class="kit-btn kit-btn--outline" href="/build-your-own">Build your own</a></div>
     </div>

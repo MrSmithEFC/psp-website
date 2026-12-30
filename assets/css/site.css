@@ -281,9 +281,8 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
   .kit-card:hover { transform: none; }
 }
 
-/* Wavy dividers are always centred (Mr Smith, 4 Dec 2026), so the small label
+/* Title lines are always centred (Mr Smith, 4 Dec 2026), so the small label
    and heading above them are centred too in the side-by-side sections. */
-.kit-wave { margin-left: auto; margin-right: auto; }
 .kit-split__body > .kit-label, .kit-split__body > .kit-h2 { display: block; text-align: center; }
 
 /* Website examples: glowing navy section with cream-outlined cards (option D, chosen 4 Dec 2026) */
@@ -292,7 +291,7 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
   color: var(--kit-on-main);
 }
 .psp-examples-band .kit-section-head .kit-h2 { color: var(--kit-on-main); text-shadow: 0 0 28px var(--psp-glow); }
-.psp-examples-band .kit-section-head .kit-h2::after { background: var(--kit-on-main); }
+.psp-examples-band { --kit-title-line: var(--kit-on-main); }
 .psp-examples-band .kit-label,
 .psp-examples-band .kit-section-head__intro { color: var(--kit-on-main-soft); }
 .psp-examples-band .psp-example {
@@ -326,11 +325,11 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-navy .kit-h2, .psp-navy .kit-h3, .psp-navy .kit-card__title, .psp-navy .kit-panel__title,
 .psp-navy .kit-prices__title, .psp-navy .kit-price__amount, .psp-navy .kit-404__code { color: var(--kit-on-main); }
 .psp-navy .kit-h2 { text-shadow: 0 0 28px var(--psp-glow); }
-.psp-navy .kit-section-head .kit-h2::after, .psp-navy .kit-prices__title::after { background: var(--kit-on-main); }
+.psp-navy { --kit-title-line: var(--kit-on-main); }
+.psp-navy .kit-prices__title::after { background: var(--kit-on-main); }
 .psp-navy .kit-label, .psp-navy .kit-section-head__intro, .psp-navy .kit-price__time,
 .psp-navy .kit-prices__notes, .psp-navy .kit-field__hint, .psp-navy .kit-details__label,
 .psp-navy .psp-example__number { color: var(--kit-on-main-soft); }
-.psp-navy .kit-wave { color: var(--kit-on-main); }
 .psp-navy a:not(.kit-btn), .psp-navy .kit-text-link { color: var(--kit-on-main); border-bottom-color: var(--kit-on-main); }
 .psp-navy .kit-card, .psp-navy .kit-panel, .psp-navy .kit-prices {
   background: rgba(243, 238, 220, .05);
@@ -1317,8 +1316,7 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .kit-page .kit-btn--on-dark:hover, .kit-page a.kit-btn--on-dark:hover {
   background: var(--psp-accent-hover); border-color: var(--psp-accent-hover); color: var(--psp-on-accent);
 }
-/* Wavy dividers, link underlines and card corners */
-.kit-wave, .kit-wave--on-dark { color: var(--psp-accent); }
+/* Link underlines and card corners */
 .kit-text-link, .kit-page a.kit-text-link { border-bottom-color: var(--psp-accent); }
 .kit-corners__marks::before, .kit-corners__marks::after { border-color: var(--psp-accent); }
 /* Small icons: gold on navy only (on cream they stay navy, gold is too faint there) */
@@ -1755,7 +1753,8 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 @media (max-width: 900px) { .psp-hh__in { grid-template-columns: minmax(0, 1fr); } }
 .psp-hh__label { font-size: 13px; letter-spacing: .26em; text-transform: uppercase; color: #B8935A; font-weight: 700; }
 .psp-hh__title { font-family: var(--kit-font-heading); text-transform: uppercase; letter-spacing: .05em; font-size: clamp(30px, 3.2vw, 46px); line-height: 1.15; margin: 12px 0 14px; font-weight: 600; color: #F3EEDC; }
-.psp-hh .kit-wave { display: block; color: #B8935A; margin: 0 0 18px; }
+.psp-hh { --kit-title-line: var(--kit-on-main); }
+.psp-hh .kit-line { margin-left: 0; }   /* the Home title starts on the left, so its line does too */
 .psp-hh__lead { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; max-width: 42ch; color: rgba(243,238,220,.92); margin: 0 0 24px; }
 .psp-hh__ticks { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; color: rgba(243,238,220,.92); }
 .psp-hh__ticks li::before { content: ""; display: inline-block; width: 10px; height: 5px; border-left: 2px solid #B8935A; border-bottom: 2px solid #B8935A; transform: rotate(-45deg); margin: 0 9px 4px 0; }

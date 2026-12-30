@@ -6,7 +6,7 @@ page_hero('Dashboards', 'Everything you run, in one place', 'One login for every
 <section class="kit-intro">
     <div class="kit-container kit-intro__inner">
         <h2 class="kit-h2 psp-tagline"><span>You see it your way.</span> <span>We organise it.</span> <span>Your way.</span></h2>
-        <?= wave() ?>
+        <?= title_line() ?>
         <p class="kit-intro__text">Everyone sees things differently. PSP builds dashboards that allow you to organise everything how you see it. Then we just organise it for you.</p>
     </div>
 </section>
@@ -17,7 +17,7 @@ page_hero('Dashboards', 'Everything you run, in one place', 'One login for every
         <div class="kit-split__body">
             <span class="kit-label">Dashboards</span>
             <h2 class="kit-h2">The problem</h2>
-            <?= wave() ?>
+            <?= title_line() ?>
             <p>Most businesses end up paying for a different service for every job. A salon might pay one company for bookings, another for payments, another for reminders, another for reviews and another for marketing.</p>
             <p>That's five logins, five monthly bills, and information that never quite matches up.</p>
         </div>
@@ -60,7 +60,7 @@ page_hero('Dashboards', 'Everything you run, in one place', 'One login for every
 <section class="kit-intro">
     <div class="kit-container kit-intro__inner">
         <h2 class="kit-h2">Better with the rest</h2>
-        <?= wave() ?>
+        <?= title_line() ?>
         <p class="kit-intro__text">A dashboard is the control room for your website and software. See <a class="kit-text-link" href="/package">the package</a>.</p>
         <div class="kit-btn-row"><a class="kit-btn" href="/contact">Book a free consultation</a></div>
     </div>

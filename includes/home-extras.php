@@ -96,7 +96,7 @@ function first_client(array $config): void {
     <div class="kit-split__body">
         <span class="kit-label">Our first client</span>
         <h2 class="kit-h2"><?= e($fc['name']) ?></h2>
-        <?= wave() ?>
+        <?= title_line() ?>
         <p>Jodi Amber runs a hair colour and custom extensions studio. Like most salons, she was using a separate booking system, with everything else kept somewhere else.</p>
         <p>We built her website and her own dashboard as one system, in her own rust brown and cream colours:</p>
         <?php psp_list(['Online bookings that wait for her OK', 'Deposits taken when clients book', 'Client records with Hair Journey photos', 'Help tips on every page while she learns']); ?>
@@ -125,7 +125,7 @@ function home_ai(): void {
     <div class="kit-split__body">
         <span class="kit-label">Your own AI</span>
         <h2 class="kit-h2">Bring the AI you already use</h2>
-        <?= wave() ?>
+        <?= title_line() ?>
         <p class="psp-lead">Every dashboard has an AI assistant button in its menu. Choose the one you like and it's one click away, signed in to your own account, whenever you need a hand.</p>
         <?php psp_list([
             'Write emails, posts and replies to customers in seconds',

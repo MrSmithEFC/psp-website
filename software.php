@@ -9,7 +9,7 @@ page_hero('Software', 'Software shaped around your business', 'Not the other way
         <div class="kit-split__body">
             <span class="kit-label">Software</span>
             <h2 class="kit-h2">Built for you</h2>
-            <?= wave() ?>
+            <?= title_line() ?>
             <p>Bookings, reminders, email campaigns, invoices, job tracking and more: ready-made add-ons for the jobs you'd normally rent a separate app for. Each one is bought once with tokens, plugs into your dashboard and already knows your clients. Need something different? We can build that too.</p>
             <p>We start by mapping your business: who does what, what information moves where, and what slows you down. Then we design the software around that, so it's simple to use from day one.</p>
         </div>
@@ -74,7 +74,7 @@ page_hero('Software', 'Software shaped around your business', 'Not the other way
 <section class="kit-intro">
     <div class="kit-container kit-intro__inner">
         <h2 class="kit-h2">Part of something bigger</h2>
-        <?= wave() ?>
+        <?= title_line() ?>
         <p class="kit-intro__text">Software works best alongside a website that brings customers in and a dashboard to run it from. See <a class="kit-text-link" href="/package">the package</a>.</p>
         <div class="kit-btn-row"><a class="kit-btn" href="/contact">Book a free consultation</a><a class="kit-btn kit-btn--outline" href="/build-your-own">Build your own</a></div>
     </div>

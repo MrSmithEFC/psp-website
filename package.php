@@ -40,7 +40,7 @@ page_hero('The Package', 'One plan. One system. One point of contact.', 'Your we
         <div class="kit-split__body">
             <span class="kit-label">The Package</span>
             <h2 class="kit-h2">Why together works better</h2>
-            <?= wave() ?>
+            <?= title_line() ?>
             <?php psp_list([
                 'Everything connects: a booking on your website appears in your dashboard straight away.',
                 'Nothing is entered twice, and nothing is paid for twice.',

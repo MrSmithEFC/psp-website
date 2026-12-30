@@ -27,7 +27,7 @@
   --kit-text-soft:      #44506A;   /* secondary text: notes, labels, small print */
   --kit-heading:        #24344F;   /* headings */
   --kit-link:           #24344F;   /* links and highlights */
-  --kit-accent:         #24344F;   /* thin decorative lines: wavy divider, rules under headings, step connectors */
+  --kit-accent:         #24344F;   /* thin decorative lines: lines under titles, step connectors */
   --kit-border-colour:  #D6CDB2;   /* card borders and dividing lines */
   --kit-leader-colour:  #BFB496;   /* the dotted line between a price and its name */
 

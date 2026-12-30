@@ -5,8 +5,9 @@ if (!function_exists('e')) {
     function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 }
 
-function wave(string $extra = ''): string {
-    return '<svg class="kit-wave' . ($extra ? ' ' . $extra : '') . '" viewBox="0 0 120 14" aria-hidden="true" focusable="false"><path d="M1 7 Q 8.5 1 16 7 T 31 7 T 46 7 T 61 7 T 76 7 T 91 7 T 106 7 T 119 7"/></svg>';
+/** The short straight line under a page or section title. Size and colour: "Title line" in kit.css. */
+function title_line(): string {
+    return '<span class="kit-line" aria-hidden="true"></span>';
 }
 
 /** Inner-page banner. With $image it's the photo banner (dark wash over the photo); without, the plain one. */
@@ -18,7 +19,7 @@ function page_hero(string $label, string $title, string $text, ?string $image = 
         <div class="kit-hero__content">
             <span class="kit-label"><?= e($label) ?></span>
             <h1 class="kit-h1" id="hero-title"><?= e($title) ?></h1>
-            <?= wave() ?>
+            <?= title_line() ?>
             <p class="kit-hero__text"><?= e($text) ?></p>
         </div>
     </div>

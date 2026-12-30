@@ -10,7 +10,7 @@ require_once __DIR__ . '/includes/business-finder.php';
         <div class="psp-hh__words">
             <span class="psp-hh__label">PSP · Paul Smith Publications</span>
             <h1 class="psp-hh__title" id="hero-title">Websites, software and dashboards, built for your business</h1>
-            <?= wave() ?>
+            <?= title_line() ?>
             <p class="psp-hh__lead">You know your business. We build the systems around it, so you stop paying for tools that don't talk to each other.</p>
             <div class="kit-btn-row kit-btn-row--left">
                 <a class="kit-btn" href="/contact">Book a free consultation</a>
@@ -96,7 +96,7 @@ require_once __DIR__ . '/includes/business-finder.php';
         <div class="kit-split__body">
             <span class="kit-label">Tokens</span>
             <h2 class="kit-h2">Simple, fair tokens</h2>
-            <?= wave() ?>
+            <?= title_line() ?>
             <p class="psp-lead">One token is 30 minutes of work. You buy tokens up front, see each one used, and get an evening summary on any day we use them. No surprise invoices.</p>
             <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn kit-btn--outline" href="/how-it-works">How tokens work</a><a class="kit-btn kit-btn--outline" href="/prices">See every price</a></div>
         </div>
@@ -112,7 +112,7 @@ require_once __DIR__ . '/includes/business-finder.php';
         <div class="kit-split__body">
             <span class="kit-label">About</span>
             <h2 class="kit-h2">The architect behind it</h2>
-            <?= wave() ?>
+            <?= title_line() ?>
             <p>Paul Smith Publications is led by Paul Smith, a systems architect. We see how a service is built and plan yours carefully before anything is built. Then we build it carefully, test it thoroughly and support it as your business grows.</p>
             <div class="kit-btn-row kit-btn-row--left"><a class="kit-btn kit-btn--outline" href="/about">More about us</a></div>
         </div>

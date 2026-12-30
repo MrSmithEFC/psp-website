@@ -85,31 +85,25 @@
 
 .kit-section-head { text-align: center; max-width: 720px; margin: 0 auto var(--kit-space-l); }
 .kit-section-head--left { text-align: left; margin-left: 0; }
-.kit-section-head .kit-h2::after {          /* short rule under the heading */
+.kit-section-head__intro { color: var(--kit-text-soft); font-size: 17px; margin: 20px 0 0; }
+
+/* ---------- Title line: the short straight line under every page and section title ----------
+   One size and position everywhere (Mr Smith, 30 Dec 2026, replacing the wavy line).
+   Navy blue on cream or white; dark sections set --kit-title-line to cream. */
+.kit-line,
+.kit-section-head .kit-h2::after,
+.kit-cta .kit-h2::after {
   content: "";
   display: block;
   width: 48px;
   height: 2px;
   margin: 18px auto 0;
-  background: var(--kit-accent);
+  background: var(--kit-title-line, var(--kit-accent));
 }
+.kit-line { margin-bottom: 20px; }
 .kit-section-head--left .kit-h2::after { margin-left: 0; }
-.kit-section-head__intro { color: var(--kit-text-soft); font-size: 17px; margin: 20px 0 0; }
-
-/* ---------- Wavy divider (an inline SVG; colour = --kit-accent) ---------- */
-.kit-wave {
-  display: block;
-  width: 120px;
-  height: 14px;
-  margin: 22px auto;
-  color: var(--kit-accent);
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-}
-.kit-wave--on-dark { color: var(--kit-on-main); }
-.kit-wave--left { margin-left: 0; }
+.kit-hero--photo, .kit-cta { --kit-title-line: var(--kit-on-main); }
+.kit-cta--light { --kit-title-line: var(--kit-accent); }
 
 /* ---------- Buttons ---------- */
 .kit-btn {
@@ -376,7 +370,6 @@
 }
 .kit-hero--photo .kit-h1 { color: var(--kit-on-main); }
 .kit-hero--photo .kit-label { color: var(--kit-on-main-soft); }
-.kit-hero--photo .kit-wave { color: var(--kit-on-main); }
 /* With a placeholder: move its size label to a corner, clear of the words */
 .kit-hero__media .kit-photo__label { position: absolute; right: 16px; bottom: 12px; }
 
@@ -496,7 +489,7 @@ img.kit-photo { object-fit: cover; height: auto; }
 .kit-panel__title { margin-bottom: 20px; }
 
 /* ==========================================================================
-   INTRO BLOCK (heading, wavy divider, sub-line, short text)
+   INTRO BLOCK (heading, title line, sub-line, short text)
    ========================================================================== */
 .kit-intro { text-align: center; padding: var(--kit-space-xl) 0; }
 .kit-intro__inner { max-width: calc(var(--kit-text-width) + 2 * var(--kit-gutter)); }
@@ -840,7 +833,7 @@ img.kit-photo { object-fit: cover; height: auto; }
    ========================================================================== */
 .kit-cta { background: var(--kit-main); color: var(--kit-on-main); text-align: center; padding: var(--kit-space-xl) 0; }
 .kit-cta .kit-h2 { color: var(--kit-on-main); }
-.kit-cta__text { max-width: 560px; margin: 16px auto 0; color: var(--kit-on-main-soft); font-size: 17px; }
+.kit-cta__text { max-width: 560px; margin: 20px auto 0; color: var(--kit-on-main-soft); font-size: 17px; }
 /* Lighter version: page colours instead of the main colour */
 .kit-cta--light { background: var(--kit-page-bg-alt); color: var(--kit-text); }
 .kit-cta--light .kit-h2 { color: var(--kit-heading); }
