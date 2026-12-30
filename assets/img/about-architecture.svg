@@ -54,7 +54,7 @@
   <!-- dashboard -->
   <rect x="300" y="740" width="200" height="100" rx="4" transform="translate(0 0)"/>
   <g stroke-opacity=".7" stroke-width="1.5"><path d="M322 760V800M322 800H370"/><path d="M330 796V784M342 796V776M354 796V768M366 796V780"/></g>
-  <text x="438" y="788" fill="#F3EEDC" stroke="none" font-size="15" letter-spacing="3">DASHBOARD</text>
+  <text x="433" y="787" fill="#F3EEDC" stroke="none" font-size="13.5" letter-spacing="1.6">DASHBOARD</text>
   <path d="M390 812H484" stroke-opacity=".45" stroke-width="1"/>
 
   <!-- dimension marks -->
