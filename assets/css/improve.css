@@ -338,3 +338,50 @@
   .psp-jobs__group:nth-child(odd):has(+ .psp-jobs__group details[open]),
   .psp-jobs__group:nth-child(odd):has(details[open]) + .psp-jobs__group { align-self: start; }
 }
+
+/* "See the difference" (30 Dec 2026, his read-through): labels above the picture, never on it, and an After worth showing off.
+   Everything on the new site is sized from the picture's own width (cqw), so it looks the same at every size. */
+@font-face { font-family: 'Archivo Black'; font-weight: 400; font-display: swap; src: url(../fonts/files/archivo-black-400-normal.woff2) format('woff2'); }
+.psp-ba__labels { display: flex; justify-content: space-between; margin: 0 0 12px; }
+.psp-ba__labels span { padding: 6px 16px; border-radius: 4px; background: #24344F; color: #F3EEDC; font-size: 15px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.psp-ba__frame { --pos: 42%; container-type: inline-size; }
+.psp-ba__new { bottom: -1px; display: flex; flex-direction: column; background: #FFFFFF; color: #1B2430; font-size: 1.45cqw; line-height: 1.4; }
+.psp-new__nav { flex: none; display: flex; align-items: center; gap: 2em; padding: .9em 2em; }
+.psp-new__nav b { margin-right: auto; font: 400 1.5em/1 'Archivo Black', Arial, sans-serif; color: #1B2430; }
+.psp-new__nav b small { display: block; margin-top: .3em; font: 600 .5em/1 var(--kit-font-body); letter-spacing: .3em; text-transform: uppercase; color: #55606E; }
+.psp-new__nav i { font-style: normal; font-weight: 500; }
+.psp-new__nav em, .psp-new__hero u, .psp-new__foot u { font-style: normal; text-decoration: none; font-weight: 700; border-radius: .35em; padding: .65em 1.2em; background: #FFB81C; color: #1B2430; white-space: nowrap; }
+.psp-new__menu { display: none; width: 6cqw; height: 4.2cqw; border: solid #1B2430; border-width: .7cqw 0; position: relative; }
+.psp-new__menu::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; margin-top: -.35cqw; height: .7cqw; background: #1B2430; }
+.psp-new__hero { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: flex-end; padding: 0 3.5em; background: var(--photo) center 24% / cover; }
+.psp-new__panel { width: 25em; padding: 1.2em 1.7em 1.4em; border-radius: .6em; background: #1B2430; color: #FFFFFF; }
+.psp-new__panel span { display: block; font-size: .9em; font-weight: 600; color: #FFD27A; }
+.psp-new__panel strong { display: block; margin: .25em 0 .35em; font: 400 2.35em/1.08 'Archivo Black', Arial, sans-serif; }
+.psp-new__panel p { margin: 0 0 1em; color: #FFFFFF; font-size: 1.05em; line-height: 1.4; }
+.psp-new__panel u { display: inline-block; }
+.psp-new__cards { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4em; padding: 1.4em 2em 0; }
+.psp-new__cards div { border-radius: .5em; overflow: hidden; background: #F1F3F6; }
+.psp-new__cards img { display: block; width: 100%; height: 8.3em; object-fit: cover; }
+.psp-new__cards i { display: block; padding: .5em .9em; font-style: normal; font-weight: 700; }
+.psp-new__foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 2em; padding: 1em 2em; }
+.psp-new__foot p { margin: 0; font-size: 1.1em; line-height: 1.4; }
+.psp-new__foot b { color: #A65B00; letter-spacing: .1em; }
+.psp-new__foot small { margin-left: .5em; font-size: .85em; color: #55606E; }
+.psp-new__foot u { background: #1B2430; color: #FFFFFF; }
+@media (max-width: 600px) {   /* phones: a taller picture, with the new site laid out as it would be on a phone */
+  .psp-ba__frame { aspect-ratio: 3 / 4; }
+  .psp-ba__new { font-size: 3.3cqw; }
+  .psp-new__nav { padding: .9em 1.1em; }
+  .psp-new__nav i, .psp-new__nav em, .psp-new__foot u { display: none; }
+  .psp-new__menu { display: block; }
+  .psp-new__hero { align-items: flex-end; padding: 0; }
+  .psp-new__hero { background-size: 100% auto; background-position: 50% 0; background-repeat: no-repeat; background-color: #1B2430; }
+  .psp-new__panel { width: 100%; padding: 1em 1.1em 1.2em; border-radius: 0; }
+  .psp-new__panel strong { font-size: 1.85em; }
+  .psp-new__panel p { margin-bottom: 1em; }
+  .psp-new__cards { gap: .6em; padding: .9em 1.1em 0; }
+  .psp-new__cards img { height: 5em; }
+  .psp-new__cards i { padding: .4em .3em; text-align: center; font-size: .92em; }
+  .psp-new__foot { padding: .8em 1.1em; }
+  .psp-new__foot small { display: block; margin: 0; }
+}

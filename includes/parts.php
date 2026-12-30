@@ -254,9 +254,10 @@ function photo_teaser(): void { ?>
 </div>
 <?php }
 
-/** 5. Before and after: drag the handle across an old site to reveal the new one. */
+/** 5. Before and after: drag the handle across an old site to reveal the new one. The labels sit above the picture so they never cover either website. */
 function before_after(): void { ?>
 <div class="psp-ba psp-fx" data-psp-ba>
+    <div class="psp-ba__labels"><span>Before</span><span>After</span></div>
     <div class="psp-ba__frame">
         <div class="psp-ba__old" aria-hidden="true">
             <div class="psp-old__marquee">*** WELCOME TO OUR WEBSITE *** BEST PRICES IN TOWN *** CALL NOW ***</div>
@@ -272,16 +273,19 @@ function before_after(): void { ?>
             </div>
         </div>
         <div class="psp-ba__new" aria-hidden="true">
-            <div class="psp-new__nav"><b>SMITH &amp; SONS</b><i>Projects</i><i>Services</i><i>Contact</i><em>Get a quote</em></div>
-            <div class="psp-new__hero"><span>Builders you can trust</span><strong>QUALITY BUILDS, ON TIME</strong><u>Get a free quote</u></div>
-            <div class="psp-new__cards"><i>Extensions</i><i>Renovations</i><i>New builds</i></div>
+            <div class="psp-new__nav"><b>Smith &amp; Sons<small>Building</small></b><i>Projects</i><i>Services</i><i>Reviews</i><i>Contact</i><em>Get a quote</em><span class="psp-new__menu"></span></div>
+            <div class="psp-new__hero" style="--photo:url('/assets/img/before-after/house.jpg')">
+                <div class="psp-new__panel"><span>Family builders since 1987</span><strong>Quality builds, on&nbsp;time</strong><p>From first drawing to final clean.</p><u>Get a free quote</u></div>
+            </div>
+            <div class="psp-new__cards">
+                <?php foreach (['extension' => 'Extensions', 'kitchen' => 'Renovations', 'new-build' => 'New builds'] as $pic => $name): ?><div><img src="/assets/img/before-after/<?= $pic ?>.jpg" alt="" width="640" height="400" loading="lazy"><i><?= $name ?></i></div><?php endforeach; ?>
+            </div>
+            <div class="psp-new__foot"><p><b>&#9733;&#9733;&#9733;&#9733;&#9733;</b> "Tidy, friendly and finished when they said." <small>Sample review</small></p><u>See our projects</u></div>
         </div>
-        <span class="psp-ba__label psp-ba__label--old">Before</span>
-        <span class="psp-ba__label psp-ba__label--new">After</span>
         <span class="psp-ba__handle" aria-hidden="true"><span>&#9664; &#9654;</span></span>
     </div>
     <label class="kit-sr-only" for="psp-ba-range">Slide to compare the old and new website</label>
-    <input class="psp-ba__range" id="psp-ba-range" type="range" min="0" max="100" value="50">
+    <input class="psp-ba__range" id="psp-ba-range" type="range" min="0" max="100" value="42">
 </div>
 <?php }
 

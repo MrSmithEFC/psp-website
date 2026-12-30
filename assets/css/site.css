@@ -612,21 +612,6 @@ img.kit-photo { display: block; object-fit: cover; height: auto; background: var
 .psp-old__main p { margin: 0 0 8px; }
 .psp-old__flash { color: #FF00FF; font-weight: bold; }
 .psp-old__counter { display: inline-block; background: #000; color: #00FF00; font-family: monospace; padding: 2px 6px; }
-/* The new site: clean PSP style */
-.psp-ba__new { background: var(--kit-page-bg); color: var(--kit-text); font-size: clamp(10px, 1.3vw, 14px); }
-.psp-new__nav { display: flex; align-items: center; gap: 1.6em; padding: .9em 1.6em; border-bottom: 1px solid var(--kit-border-colour); }
-.psp-new__nav b { margin-right: auto; font-family: var(--kit-font-heading); font-weight: 400; letter-spacing: .12em; color: var(--kit-heading); }
-.psp-new__nav i { font-style: normal; letter-spacing: .1em; text-transform: uppercase; font-size: .85em; }
-.psp-new__nav em { font-style: normal; background: var(--kit-main); color: var(--kit-on-main); padding: .4em 1em; font-size: .8em; letter-spacing: .12em; text-transform: uppercase; }
-.psp-new__hero { margin: 1.4em; padding: 2.4em 1em; text-align: center; border-radius: 4px; color: var(--kit-on-main); background: linear-gradient(rgba(23, 35, 56, .62), rgba(23, 35, 56, .62)), url('/assets/img/package.jpg') center / cover; display: flex; flex-direction: column; align-items: center; gap: .5em; }
-.psp-new__hero span { font-size: .8em; letter-spacing: .25em; text-transform: uppercase; opacity: .85; }
-.psp-new__hero strong { font-family: var(--kit-font-heading); font-weight: 400; font-size: 2em; letter-spacing: .08em; }
-.psp-new__hero u { text-decoration: none; background: var(--kit-on-main); color: var(--kit-main); padding: .5em 1.2em; font-size: .8em; letter-spacing: .14em; text-transform: uppercase; margin-top: .4em; }
-.psp-new__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; margin: 0 1.4em; }
-.psp-new__cards i { font-style: normal; text-align: center; padding: 1.6em .5em; border: 1px solid var(--kit-border-colour); background: var(--kit-page-bg-alt); font-family: var(--kit-font-heading); letter-spacing: .08em; text-transform: uppercase; color: var(--kit-heading); }
-.psp-ba__label { position: absolute; top: 12px; padding: 4px 12px; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; background: rgba(23, 35, 56, .85); color: #F3EEDC; border-radius: 2px; pointer-events: none; }
-.psp-ba__label--old { left: 12px; }
-.psp-ba__label--new { right: 12px; }
 .psp-ba__handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #F3EEDC; box-shadow: 0 0 16px rgba(243, 238, 220, .8), 0 0 0 1px rgba(23, 35, 56, .4); pointer-events: none; }
 .psp-ba__handle span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--kit-main); color: #F3EEDC; font-size: 12px; letter-spacing: 2px; border: 2px solid #F3EEDC; box-shadow: 0 0 24px -2px rgba(243, 238, 220, .6); }
 /* The real control: an invisible slider over the whole picture */

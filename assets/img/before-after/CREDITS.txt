@@ -1,0 +1,5 @@
+"See the difference" slider on the Websites page. Pixabay photos already used in our example websites (free under the Pixabay Content Licence).
+house.jpg      = example 01-04, first home page photo
+extension.jpg  = example 01-04, second home page photo
+kitchen.jpg    = example 01-05, home page banner
+new-build.jpg  = by jarmoluk, https://pixabay.com/photos/building-professional-employee-2762237/
