@@ -1,0 +1,11 @@
+/* Step inside the word: giant letters are windows onto the photo, and you fly through one of them */
+.wow-inside { height: min(86vh, 800px); min-height: 440px; overflow: hidden; background: var(--w-brand); cursor: pointer; }
+.wow-inside > img { position: absolute; inset: -3%; width: 106%; height: 106%; max-width: none; object-fit: cover; transition: opacity .5s; }
+.wow-inside canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.in-line { position: absolute; left: 0; right: 0; top: clamp(20px, 6vh, 56px); text-align: center; padding: 0 20px; color: var(--w-on-brand); font-size: clamp(1.05rem, 2vw, 1.35rem); transition: opacity .35s; pointer-events: none; }
+.in-room { position: absolute; left: clamp(0px, 5vw, 70px); bottom: clamp(0px, 5vw, 60px); width: min(470px, 100%); background: var(--w-bg); color: var(--w-ink); padding: clamp(20px, 3vw, 34px); opacity: 0; transform: translateY(40px); visibility: hidden; transition: opacity .5s, transform .6s, visibility 0s .6s; }
+.in-room h2 { font: 600 clamp(1.7rem, 3.6vw, 2.6rem)/1.08 var(--w-head); margin: 0 0 .35em; color: var(--w-title); }
+.in-room p { margin: 0; }
+.in-in .in-room { opacity: 1; transform: none; visibility: visible; transition-delay: .15s; }
+.in-in .in-line { opacity: 0; }
+.wow[data-wow="inside"] > .wow-head { display: none; }

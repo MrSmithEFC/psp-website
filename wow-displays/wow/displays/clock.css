@@ -1,0 +1,12 @@
+/* A day here: turn the hands of the clock and the day goes by */
+.wow-clock { height: clamp(560px, 62vw, 760px); overflow: hidden; background: #111; color: #fff; }
+.ck-pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s; max-width: none; } .ck-pic.is-on { opacity: 1; }
+.ck-sky { position: absolute; inset: 0; mix-blend-mode: multiply; }
+.ck-in { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; padding: 0 clamp(16px, 6vw, 90px); gap: clamp(16px, 4vw, 60px); }
+.ck-face { position: relative; width: min(46vw, 470px); aspect-ratio: 1; flex: none; cursor: grab; border-radius: 50%; filter: drop-shadow(0 26px 34px rgba(0,0,0,.5)); } .ck-face:active { cursor: grabbing; }
+.ck-face svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.ck-face text { font: 600 17px var(--w-head); fill: var(--w-ink); text-anchor: middle; }
+.ck-note { width: min(440px, 100%); background: var(--w-bg); color: var(--w-ink); padding: clamp(18px, 2.6vw, 32px); min-height: 12.5em; order: -1; align-self: flex-end; margin-bottom: clamp(16px, 5vw, 60px); margin-right: auto; }
+.ck-note time { font: 600 clamp(2rem, 4.2vw, 3.2rem)/1 var(--w-head); color: var(--w-title); font-variant-numeric: tabular-nums; display: block; }
+.ck-note h3 { font: 600 clamp(1.25rem, 2.2vw, 1.6rem)/1.15 var(--w-head); margin: .5em 0 .25em; } .ck-note p { margin: 0; }
+@media (max-width: 760px) { .wow-clock { height: 660px; } .ck-in { flex-direction: column; justify-content: space-between; padding: 26px 0 0; } .ck-face { width: min(76vw, 320px); } .ck-note { order: 1; width: 100%; margin: 0; min-height: 11.8em; } }

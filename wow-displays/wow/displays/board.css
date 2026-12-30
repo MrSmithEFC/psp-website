@@ -1,0 +1,7 @@
+/* The departure board: a wall of little flaps that rattle round to each letter */
+.wow-board { background: linear-gradient(#3b4048, #1b1e23 8%, #17191d 92%, #0c0d0f); padding: clamp(14px, 2.4vw, 30px); max-width: 1240px; margin: 0 auto; }
+.bo-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; color: #fff; padding: 0 2px 12px; }
+.bo-top b { font: 600 clamp(1.15rem, 2.6vw, 1.9rem)/1.1 var(--w-head); } .bo-top time { font: 600 clamp(1.15rem, 2.6vw, 1.9rem)/1 var(--w-body); font-variant-numeric: tabular-nums; color: #ffd257; white-space: nowrap; }
+.bo-face { position: relative; } .bo-face canvas { display: block; width: 100%; }
+.bo-row { position: absolute; left: 0; right: 0; background: none; border: 0; padding: 0; cursor: pointer; } .wow-stage .bo-row:focus-visible { outline-color: #ffd257; outline-offset: 0; }
+@media (min-width: 1240px) { .wow-board { border-radius: 6px; } }

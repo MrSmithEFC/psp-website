@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSP wow displays</title>
+<meta name="claude:search" content="A browsable collection of interactive ways to show content on websites: a shop window of hanging cards, a page-turning magazine, front doors that open, a kaleidoscope and more. Open one, play with it by touch or mouse, and see it in the colours of 250 example websites. Navy and cream, picture led.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="wow/wow.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<main id="all">
+  <header class="top"><div class="in">
+    <div>
+      <h1>Websites people remember</h1>
+      <p>A growing collection of displays that do something nobody expects. Each one takes on the colours and lettering of the website it goes into.</p>
+      <a class="go" href="#window">Start with your shop window</a>
+    </div>
+    <a class="shot" href="#window"><img src="covers/window.jpg" alt="Property cards hanging on steel cables in an estate agent's window"><span>The Shop Window, from your idea on 22 December</span></a>
+  </div></header>
+  <div class="in kinds" id="kinds"></div>
+  <section class="price"><div class="in"><h2>Suggested token prices</h2>
+    <p>These are only suggestions for you to change. Each display has its own price, and a set costs less than buying the same ones separately.</p>
+    <div class="sets" id="sets"></div></div></section>
+</main>
+<main id="one" hidden>
+  <div class="strip"><div class="in">
+    <a href="#all">All displays</a><strong id="oneName"></strong>
+    <label for="look"><span>Shown in the look of</span><select id="look"></select></label>
+    <button type="button" id="shuffle">Try another look</button>
+  </div></div>
+  <div id="slot"></div>
+  <section class="about"><div class="in" id="about"></div><div class="in pager" id="pager"></div></section>
+</main>
+<script src="looks.js"></script>
+<script src="catalogue.js"></script>
+<script src="wow/wow.js"></script>
+<script src="gallery.js"></script>
+</body>
+</html>

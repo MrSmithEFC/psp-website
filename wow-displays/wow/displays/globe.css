@@ -1,0 +1,7 @@
+/* The snow globe: pick it up and shake it */
+.wow-globe { height: clamp(560px, 60vw, 720px); overflow: hidden; background: radial-gradient(56% 50% at 50% 42%, color-mix(in srgb, var(--w-brand) 55%, #fff), color-mix(in srgb, var(--w-brand) 88%, #000) 78%, color-mix(in srgb, var(--w-brand) 66%, #000)); }
+.gl-shelf { position: absolute; left: 0; right: 0; bottom: 0; height: 15%; background: repeating-linear-gradient(1deg, rgba(50,24,6,.2) 0 2px, transparent 2px 13px), linear-gradient(#b57b45, #8d5727); box-shadow: 0 -2px 0 rgba(255,255,255,.3); }
+.gl-toy { position: absolute; left: 50%; bottom: 5%; width: var(--gw); height: calc(var(--gw) * 1.2); margin-left: calc(var(--gw) / -2); cursor: grab; will-change: transform; } .gl-toy:active { cursor: grabbing; }
+.gl-toy canvas { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--gw)); } .gl-toy svg { position: absolute; left: 0; bottom: 0; width: 100%; filter: drop-shadow(0 16px 12px rgba(0,0,0,.45)); }
+.gl-name { position: absolute; left: 24%; right: 24%; bottom: 6.500%; text-align: center; font: 600 clamp(1rem, calc(var(--gw) * .045), 1.35rem)/1.1 var(--w-head); color: #3b2508; height: 2.2em; display: flex; align-items: center; justify-content: center; text-wrap: balance; }
+.gl-say { max-width: 600px; margin: 0 auto; text-align: center; padding: 20px 20px 0; min-height: 4.8em; }

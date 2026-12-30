@@ -1,0 +1,15 @@
+/* What's underneath: a block of layers that lifts apart */
+.wow-cutaway { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px; gap: 10px 30px; }
+.cu-view { height: clamp(430px, 50vw, 620px); perspective: 2200px; position: relative; cursor: ew-resize; overflow: hidden; }
+.cu-block { position: absolute; left: 50%; top: 52%; width: 0; height: 0; transform-style: preserve-3d; }
+.cu-lay { position: absolute; transform-style: preserve-3d; width: var(--cs); height: var(--cs); left: calc(var(--cs) / -2); top: calc(var(--cs) / -2); cursor: pointer; }
+.cu-lay i { position: absolute; background-size: cover; }
+.cu-lay .t { inset: 0; } .cu-lay .s { left: 0; top: 100%; width: 100%; height: var(--th); transform-origin: 50% 0; transform: rotateX(-90deg); } .cu-lay .e { left: 100%; top: 0; height: 100%; width: var(--th); transform-origin: 0 50%; transform: rotateY(90deg); }
+.cu-lay .w { right: 100%; top: 0; height: 100%; width: var(--th); transform-origin: 100% 50%; transform: rotateY(-90deg); } .cu-lay .n { left: 0; bottom: 100%; width: 100%; height: var(--th); transform-origin: 50% 100%; transform: rotateX(90deg); }
+.cu-lay i::after { content: ''; position: absolute; inset: 0; background: #000; opacity: 0; } .cu-lay .s::after { opacity: .2; } .cu-lay .e::after, .cu-lay .n::after { opacity: .42; } .cu-lay .w::after { opacity: .3; }
+.cu-lay.is-dim .t { filter: saturate(.35) brightness(.86); } .cu-lay.is-on .t { box-shadow: inset 0 0 0 5px var(--w-title), inset 0 0 0 8px var(--w-bg); }
+.cu-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid color-mix(in srgb, var(--w-ink) 30%, transparent); }
+.cu-list button { width: 100%; text-align: left; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--w-ink) 30%, transparent); background: none; color: inherit; font: inherit; padding: 13px 12px; min-height: 48px; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0 12px; }
+.cu-list b { font: 600 1.25rem/1.2 var(--w-head); } .cu-list span { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s; } .cu-list span > span { overflow: hidden; display: block; }
+.cu-list button[aria-expanded="true"] { background: var(--w-panel); } .cu-list button[aria-expanded="true"] span { grid-template-rows: 1fr; }
+@media (max-width: 760px) { .wow-cutaway { grid-template-columns: minmax(0, 1fr); } .cu-view { height: 400px; } }
